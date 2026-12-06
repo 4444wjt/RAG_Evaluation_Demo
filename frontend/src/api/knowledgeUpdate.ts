@@ -8,7 +8,7 @@ export type KUSource = {
 export type KUVersion = { timestamp: string; captured_at: string };
 export type KUSnapshot = KUVersion & { source_id: string; sha256: string; size: number; text: string };
 /** Empty selection, explicit absence and unread text are distinct states. */
-export type KUSnapshotInput = { version: string; text: string | null; snapshot?: KUSnapshot };
+export type KUSnapshotInput = { version: string; text: string | null; snapshot?: KUSnapshot; fileName?: string };
 export type KUSourceInput = { source: KUSource; old: KUSnapshotInput; new: KUSnapshotInput };
 export type KUCitation = { source_id: string; quote: string; line_start: number; line_end: number };
 export type KUItemInput = {
@@ -25,6 +25,30 @@ export type KUReport = {
   input_errors: unknown[]; [key: string]: unknown;
 };
 export type KUBundle = { report: KUReport; handover: string; run: Record<string, unknown> };
+
+export type KUQuantitySelection = { article: number; fragment: number; kind: 'attributed-rule' | 'reported-behavior' };
+type SourceLine = { line: number; text: string };
+type Issue = { code: string; message: string; line?: number };
+export type KUItemReview = {
+  schema_version: 'knowledge-item-review/v1'; item_id: string; source_id: string; mode: KUMode;
+  run_fingerprint: string; old_sha256: string; new_sha256: string;
+  old_version: string | null; new_version: string | null; draft: string; new_text: string;
+  item_status: 'PENDING_REVIEW'; semantic_evaluation: 'NOT_EVALUATED'; publication_approved: false;
+  line_hints: { citation_index: number; text: string; old: SourceLine; new: SourceLine }[];
+  rule: {
+    status: 'findings' | 'no_error_found' | 'invalid_input' | 'review'; diagnostics: Issue[];
+    result: { findings: { title: string; text: string; detail: string }[] } | null;
+  };
+  articles: number[]; fragments: string[];
+  quantity: null | {
+    diagnostics: Issue[];
+    claims: {
+      status: 'difference_found' | 'no_difference_in_checked_scope' | 'review_required';
+      reasonCodes: string[]; differences: { slotIndex: number; sourceValue: string; claimValue: string }[];
+      checkedSlots: { slotIndex: number; unit: string }[]; sourceCandidates: SourceLine[];
+    }[];
+  };
+};
 
 export class KUError extends Error {
   constructor(message: string, public status = 0, public code = '', public diagnostic?: unknown) { super(message); this.name = 'KUError'; }
@@ -90,7 +114,7 @@ export function makeKUInput(taskId: string, sources: KUSourceInput[], items: KUI
       if (previous !== undefined && previous !== path) throw new KUError(`来源「${row.source.title}」（ID：${id}）生成的路径与 ${previous} 大小写冲突。`);
       paths.set(folded, path);
       files[path] = value.text;
-      return { path, version_tag: value.version };
+      return { path, version_tag: value.fileName ? `file:${value.fileName}` : value.version };
     };
     return { source_id: id, old: descriptor('old'), new: descriptor('new') };
   });
@@ -101,9 +125,13 @@ export function makeKUInput(taskId: string, sources: KUSourceInput[], items: KUI
   return input;
 }
 
-function statusMessage(status: number): string {
+function statusMessage(status: number, code: string, detail: unknown): string {
   switch (status) {
-    case 404: return '本站未开启知识更新功能，或所选来源 / 版本不存在。';
+    case 404:
+      if (record(detail) && detail.detail === '知识更新功能未开启。') return '本站未开启知识更新。本机使用时，请重新打开桌面启动器后重试。';
+      if (code === 'UNKNOWN_SOURCE') return '所选来源不存在，请重新选择来源。';
+      if (code === 'UNKNOWN_VERSION') return '所选历史版本不存在，请重新选择版本或粘贴原文。';
+      return '请求的知识更新资源不存在，请检查所选来源和版本。';
     case 503: return '采集服务尚未接入，请手动粘贴文本。';
     case 502: return '采集服务读取失败，请重试；读取失败不表示来源已删除。';
     case 413: return '请求超过 8 MiB，请减少输入文本。';
@@ -128,7 +156,7 @@ async function request<T>(path: string, body: unknown, signal: AbortSignal | und
       try { diagnostic = await response.json(); } catch { /* Keep the HTTP status when the response has no JSON. */ }
       const detail = record(diagnostic) && record(diagnostic.detail) ? diagnostic.detail : diagnostic;
       const code = record(detail) && typeof detail.code === 'string' ? detail.code : `HTTP_${response.status}`;
-      throw new KUError(statusMessage(response.status), response.status, code, diagnostic);
+      throw new KUError(statusMessage(response.status, code, detail), response.status, code, diagnostic);
     }
     const result = await read(response);
     if (controller.signal.aborted) throw new Error('aborted');
@@ -171,6 +199,26 @@ export async function runKU(mode: KUMode, input: KUInput, signal?: AbortSignal):
   const data = await json(mode, input, signal);
   if (!record(data) || !record(data.report) || !record(data.run) || typeof data.handover !== 'string' || data.report.mode !== mode || data.report.run_status !== 'COMPLETED' || !record(data.report.summary) || !record(data.report.bindings) || !Array.isArray(data.report.sources) || !Array.isArray(data.report.items)) throw new KUError('服务没有返回完整的本次检查结果。', 0, 'RESPONSE', data);
   return data as KUBundle;
+}
+
+export async function reviewKUItem(mode: KUMode, input: KUInput, itemId: string, fingerprint: string,
+  selection?: KUQuantitySelection, signal?: AbortSignal): Promise<KUItemReview> {
+  const query = new URLSearchParams({ mode, item_id: itemId, run_fingerprint: fingerprint });
+  if (selection) {
+    query.set('article', String(selection.article));
+    query.set('fragment', String(selection.fragment));
+    query.set('kind', selection.kind);
+  }
+  const data = await json('item-review?' + query, input, signal);
+  if (!record(data) || data.schema_version !== 'knowledge-item-review/v1' || data.item_id !== itemId ||
+      data.mode !== mode || data.run_fingerprint !== fingerprint || data.item_status !== 'PENDING_REVIEW' ||
+      data.publication_approved !== false || data.semantic_evaluation !== 'NOT_EVALUATED' ||
+      typeof data.new_text !== 'string' || typeof data.draft !== 'string' || !record(data.rule) ||
+      !Array.isArray(data.line_hints) || !Array.isArray(data.articles) || !Array.isArray(data.fragments) ||
+      (selection ? !record(data.quantity) || !Array.isArray(data.quantity.claims) : data.quantity !== null)) {
+    throw new KUError('核对结果与当前条目或运行记录不一致，请重新扫描。', 0, 'RESPONSE');
+  }
+  return data as KUItemReview;
 }
 
 export async function exportKU(mode: KUMode, input: KUInput, signal?: AbortSignal): Promise<{ blob: Blob; filename: string }> {

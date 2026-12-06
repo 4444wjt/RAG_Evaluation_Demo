@@ -1,0 +1,72 @@
+{
+  "adopted_method": "v2",
+  "frozen_sha256": "ae4ec33ff2367ef7aedb44c4937351059d72da95ddb33a160974c684894c1f84",
+  "blind_score_sha256": "01f230d4843b76ae115ec668a1e30c9a776f6f46f2dc7958576c244a7ca45bbd",
+  "results": {
+    "outputs/08-changes/model-changes.json": "3f1d69d8f7e8ea1c73ba5945e58cf01ceab1d90ec921adb4c1fb98f7f1f96ab7",
+    "outputs/09-documents/document-checks.json": "c2f8591d8f3106dbb75364e5565d4e3fb33dd199ba0ad9c6b87f6905dee208cb",
+    "outputs/10-lookback/lookback.json": "f8272f4288ae6bfa04dbb90a0a9617b7b97f9c5ef600cc8b4a87b6cc22122310"
+  },
+  "duplex": [
+    {
+      "guid": "1hOSvn6df7F8_7GcBWlRGQ",
+      "alias": "门A",
+      "old": {
+        "entity_id": 6652,
+        "width_mm": 1250,
+        "status": "explicit"
+      },
+      "new": {
+        "entity_id": 6652,
+        "width_mm": 1150,
+        "status": "explicit"
+      }
+    },
+    {
+      "guid": "1hOSvn6df7F8_7GcBWlRH8",
+      "alias": "门B",
+      "old": {
+        "entity_id": 6757,
+        "width_mm": 1250,
+        "status": "explicit"
+      },
+      "new": {
+        "entity_id": 6757,
+        "width_mm": 1250,
+        "status": "explicit"
+      }
+    }
+  ],
+  "duplex_step_changes": {
+    "added": [],
+    "deleted": [],
+    "changed": [
+      6652
+    ]
+  },
+  "bastide_D1_fields_mm": {
+    "before": {
+      "width_mm": "1900.0000",
+      "clear_width_mm": "830.0000",
+      "overall_width_mm": null
+    },
+    "after": {
+      "width_mm": "1900.0000",
+      "clear_width_mm": "860.0000",
+      "overall_width_mm": null
+    }
+  },
+  "duplex_document_results": {
+    "R1": "wrong",
+    "R2": "wrong",
+    "R3": "correct",
+    "R4": "correct"
+  },
+  "bastide_document_results": {
+    "before-width_mm": "correct",
+    "before-clear_width_mm": "correct",
+    "after-width_mm": "correct",
+    "after-clear_width_mm": "correct"
+  },
+  "fresh_lookback_rows": 8
+}

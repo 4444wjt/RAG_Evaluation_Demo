@@ -1,0 +1,11 @@
+.bim-performance { gap: 14px; }
+.bim-perf-table td span, .bim-perf-table td strong { display: block; }
+.bim-perf-table td span, .bim-perf-downloads > span { color: var(--text-secondary); font-size: 13px; }
+.bim-perf-table td strong { font-size: 16px; font-weight: 600; white-space: nowrap; }
+.bim-perf-table td b { color: var(--text-primary); font-size: 17px; white-space: nowrap; }
+.bim-perf-notes { display: grid; gap: 9px; margin: 0; }
+.bim-perf-notes > div { display: grid; grid-template-columns: 7em minmax(0,1fr); gap: 10px; }
+.bim-perf-notes dt { font-weight: 600; }
+.bim-perf-notes dd { margin: 0; color: var(--text-secondary); }
+.bim-perf-notes dt, .bim-perf-notes dd { font-size: 14px; line-height: 1.65; }
+.bim-perf-downloads { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; padding-top: 8px; border-top: 1px solid var(--border-subtle); }

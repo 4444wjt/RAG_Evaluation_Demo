@@ -29,6 +29,11 @@ describe('knowledge update step routes', () => {
     expect(labHash('audit', false)).toBe('#/lab/audit');
   });
 
+  it('opens the editorial review directly from either workbench entry', () => {
+    expect(parseLabHash('#/lab/editorial')).toEqual({ target: 'lab', view: 'editorial' });
+    expect(parseLabHash('#/lab/demo/editorial')).toEqual({ target: 'demo', view: 'editorial' });
+  });
+
   it('labels every step', () => {
     expect(KU_STEPS.map((step) => KU_STEP_LABEL[step])).toEqual(['选来源与版本', '输入条目', '扫描差异', '人工修订', '复核', '下载']);
   });

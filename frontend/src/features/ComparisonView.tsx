@@ -72,7 +72,7 @@ function OriginalMetricsTable({ rows }: { rows: ResultRow[] }) {
 
   return <div className="comparison-table-scroll" tabIndex={0} role="region" aria-label="完整模型指标表，可横向滚动">
     <table className="comparison-table">
-      <caption className="comparison-sr-only">各模型的全部原始指标。百分比和秒仅作格式化展示；— 表示本次结果无此值，不等于 0。</caption>
+      <caption className="comparison-sr-only">各模型的全部原始指标。— 表示本次结果无此值。</caption>
       <thead>
         <tr>
           <th scope="col" className="comparison-model-cell">模型</th>
@@ -123,13 +123,13 @@ export function ComparisonView({ result }: { result: EvaluationResult | null }) 
 
       {mode === 'matrix' ? <section className="comparison-panel comparison-main-panel comparison-matrix-panel" aria-labelledby="comparison-matrix-title">
         <div className="comparison-panel-heading section-heading">
-          <div><h2 id="comparison-matrix-title">指标矩阵</h2><p>颜色越亮表现越好；幻觉率按越低越好着色。</p></div>
+          <div><h2 id="comparison-matrix-title" data-outline="指标矩阵">指标矩阵</h2><p>颜色越亮表现越好；幻觉率按越低越好着色。</p></div>
           <span className="comparison-source-note">Ragas 指标与风险统计</span>
         </div>
         <HeatMatrix rows={rows} />
       </section> : <section className="comparison-panel comparison-main-panel" aria-labelledby="comparison-ability-title">
         <div className="comparison-panel-heading section-heading">
-          <div><h2 id="comparison-ability-title">模型能力</h2><p>五项能力分别比较，百分比越高越好。</p></div>
+          <div><h2 id="comparison-ability-title" data-outline="模型能力">模型能力</h2><p>五项能力分别比较，百分比越高越好。</p></div>
           <span className="comparison-source-note">Ragas 指标</span>
         </div>
         <AbilityChart rows={rows} />
@@ -138,17 +138,17 @@ export function ComparisonView({ result }: { result: EvaluationResult | null }) 
 
       <div className={`comparison-support-grid${mode === 'matrix' ? ' is-single' : ''}`}>
         {mode === 'bars' && <section className="comparison-panel" aria-labelledby="comparison-risk-title">
-          <div className="comparison-panel-heading section-heading"><div><h2 id="comparison-risk-title">风险指标</h2><p>幻觉率越低越好；拒答准确率越高越好。</p></div></div>
+          <div className="comparison-panel-heading section-heading"><div><h2 id="comparison-risk-title" data-outline="风险指标">风险指标</h2><p>幻觉率越低越好；拒答准确率越高越好。</p></div></div>
           <RiskChart rows={rows} />
         </section>}
         <section className="comparison-panel" aria-labelledby="comparison-duration-title">
-          <div className="comparison-panel-heading section-heading"><div><h2 id="comparison-duration-title">评测耗时</h2><p>各模型本次评测总耗时，单位为秒。</p></div></div>
+          <div className="comparison-panel-heading section-heading"><div><h2 id="comparison-duration-title" data-outline="评测耗时">评测耗时</h2><p>各模型本次评测总耗时，单位为秒。</p></div></div>
           <DurationChart rows={rows} />
         </section>
       </div>
 
       <section className="comparison-panel comparison-table-panel" aria-labelledby="comparison-metrics-title">
-        <div className="comparison-panel-heading section-heading"><div><h2 id="comparison-metrics-title">完整指标</h2><p>保留全部原始指标与追踪字段，横向滚动查看更多。</p></div><span className="comparison-source-note"><span className="comparison-best-key">绿色</span>为本列最佳 · — 表示本次结果无此值，不等于 0</span></div>
+        <div className="comparison-panel-heading section-heading"><div><h2 id="comparison-metrics-title" data-outline="完整指标">完整指标</h2><p>保留全部原始指标与追踪字段，横向滚动查看更多。</p></div><span className="comparison-source-note"><span className="comparison-best-key">绿色</span>为本列最佳 · — 表示无此值</span></div>
         <OriginalMetricsTable rows={rows} />
       </section>
     </>}

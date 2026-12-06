@@ -1,0 +1,139 @@
+{
+  "changesCsvSha256": "75ee73b0a46d6f6c8aad34485f701b3144662e1d1daf3096625eb7ed16ca797f",
+  "pairs": [
+    {
+      "old": {
+        "revision": "685e6a1a616986f9218c14773cd6c6b0e8c3cb93",
+        "ifcSha256": "5518252ab339aef095df6308a97696fd35e0d2de57cd6166fa816931b5c92fcc",
+        "scheduleSha256": "f74ecba817690c8f1c8e101aee2ce45f9f92f5c92904d2c8a90c5f470a74fffb",
+        "header": "id,kind,host_wall,width_mm,height_mm,sill_mm,head_mm,from_wall_start_mm,clear_width_mm,mullions,frame,frame_size_mm,glazing,glass_area_m2",
+        "lines": [
+          {"line": 2, "raw": "D1,arched_door,MS,1900,3250,0,3250,5800,830,1,frame_white,60.0,glass_double,4.86"},
+          {"line": 8, "raw": "D2,door,TS,3000,2600,0,2600,1750,1400,1,steel_black,50.0,glass_double,7.0"},
+          {"line": 16, "raw": "D0,door,MN,1200,2400,0,2400,6150,1080,0,frame_white,60.0,glass_double,0.0"},
+          {"line": 23, "raw": "D3,door,KS,1850,2400,0,2400,1200,805,1,frame_white,60.0,glass_double,3.67"},
+          {"line": 24, "raw": "D4,door,KS,1850,2400,0,2400,5300,805,1,frame_white,60.0,glass_double,3.67"},
+          {"line": 29, "raw": "D5,door,ME,1000,2200,0,2200,2000,880,0,frame_white,60.0,glass_double,0.0"},
+          {"line": 31, "raw": "D6,door,PC,950,2100,0,2100,1200,830,0,frame_white,60.0,glass_double,0.0"},
+          {"line": 32, "raw": "D7,door,PC,950,2100,0,2100,6000,830,0,frame_white,60.0,glass_double,0.0"},
+          {"line": 33, "raw": "D8,door,PC,950,2100,0,2100,11525,830,0,frame_white,60.0,glass_double,0.0"},
+          {"line": 34, "raw": "D9,door,PB1,800,2100,0,2100,4000,680,0,frame_white,60.0,glass_double,0.0"},
+          {"line": 35, "raw": "D10,door,PB3,800,2100,0,2100,4000,680,0,frame_white,60.0,glass_double,0.0"}
+        ]
+      },
+      "new": {
+        "revision": "c43af46370c6642ead2779b68be93784976e4366",
+        "ifcSha256": "25d679e4786b567f47ee2765aba7c56300643d7393b26b99e3a637121af59da5",
+        "scheduleSha256": "08992c40a18f5dd883071c0c6586404edf0de99daa186eda6214e57b3d11aaeb",
+        "header": "id,kind,host_wall,width_mm,height_mm,sill_mm,head_mm,from_wall_start_mm,clear_width_mm,mullions,frame,frame_size_mm,glazing,glass_area_m2",
+        "lines": [
+          {"line": 2, "raw": "D1,arched_door,MS,1900,2950,0,2950,5800,830,1,frame_white,60.0,glass_double,4.37"},
+          {"line": 8, "raw": "D2,door,TS,3000,2600,0,2600,1750,1400,1,steel_black,50.0,glass_double,7.0"},
+          {"line": 16, "raw": "D0,door,MN,1200,2400,0,2400,6150,1080,0,frame_white,60.0,glass_double,0.0"},
+          {"line": 23, "raw": "D3,door,KS,1850,2400,0,2400,1200,805,1,frame_white,60.0,glass_double,3.67"},
+          {"line": 24, "raw": "D4,door,KS,1850,2400,0,2400,5300,805,1,frame_white,60.0,glass_double,3.67"},
+          {"line": 29, "raw": "D5,door,ME,1000,2200,0,2200,2000,880,0,frame_white,60.0,glass_double,0.0"},
+          {"line": 31, "raw": "D6,door,PC,950,2100,0,2100,1200,830,0,frame_white,60.0,glass_double,0.0"},
+          {"line": 32, "raw": "D7,door,PC,950,2100,0,2100,6000,830,0,frame_white,60.0,glass_double,0.0"},
+          {"line": 33, "raw": "D8,door,PC,950,2100,0,2100,11525,830,0,frame_white,60.0,glass_double,0.0"},
+          {"line": 34, "raw": "D9,door,PB1,800,2100,0,2100,4000,680,0,frame_white,60.0,glass_double,0.0"},
+          {"line": 35, "raw": "D10,door,PB3,800,2100,0,2100,4000,680,0,frame_white,60.0,glass_double,0.0"}
+        ]
+      },
+      "changes": [
+        {"element": "D1", "kind": "door", "dimension": "height", "before": 3250, "after": 2950, "tableBefore": 3250, "tableAfter": 2950, "oldLine": 2, "newLine": 2},
+        {"element": "D1", "kind": "door", "dimension": "clear_height", "before": 3130, "after": 2890, "tableBefore": null, "tableAfter": null, "oldLine": 2, "newLine": 2},
+        {"element": "D2", "kind": "door", "dimension": "clear_height", "before": 2500, "after": 2550, "tableBefore": null, "tableAfter": null, "oldLine": 8, "newLine": 8},
+        {"element": "D0", "kind": "door", "dimension": "clear_height", "before": 2280, "after": 2340, "tableBefore": null, "tableAfter": null, "oldLine": 16, "newLine": 16},
+        {"element": "D3", "kind": "door", "dimension": "clear_height", "before": 2280, "after": 2340, "tableBefore": null, "tableAfter": null, "oldLine": 23, "newLine": 23},
+        {"element": "D4", "kind": "door", "dimension": "clear_height", "before": 2280, "after": 2340, "tableBefore": null, "tableAfter": null, "oldLine": 24, "newLine": 24},
+        {"element": "D5", "kind": "door", "dimension": "clear_height", "before": 2080, "after": 2140, "tableBefore": null, "tableAfter": null, "oldLine": 29, "newLine": 29},
+        {"element": "D6", "kind": "door", "dimension": "clear_height", "before": 1980, "after": 2040, "tableBefore": null, "tableAfter": null, "oldLine": 31, "newLine": 31},
+        {"element": "D7", "kind": "door", "dimension": "clear_height", "before": 1980, "after": 2040, "tableBefore": null, "tableAfter": null, "oldLine": 32, "newLine": 32},
+        {"element": "D8", "kind": "door", "dimension": "clear_height", "before": 1980, "after": 2040, "tableBefore": null, "tableAfter": null, "oldLine": 33, "newLine": 33},
+        {"element": "D9", "kind": "door", "dimension": "clear_height", "before": 1980, "after": 2040, "tableBefore": null, "tableAfter": null, "oldLine": 34, "newLine": 34},
+        {"element": "D10", "kind": "door", "dimension": "clear_height", "before": 1980, "after": 2040, "tableBefore": null, "tableAfter": null, "oldLine": 35, "newLine": 35}
+      ]
+    },
+    {
+      "old": {
+        "revision": "181dcc2d404902d55092852d7b89d770e9c9ebdc",
+        "ifcSha256": "c77cc3c6da6f349f6481ec729a4605ee3a3f0172125af09580e2615e70241301",
+        "scheduleSha256": "08992c40a18f5dd883071c0c6586404edf0de99daa186eda6214e57b3d11aaeb",
+        "header": "id,kind,host_wall,width_mm,height_mm,sill_mm,head_mm,from_wall_start_mm,clear_width_mm,mullions,frame,frame_size_mm,glazing,glass_area_m2",
+        "lines": [
+          {"line": 2, "raw": "D1,arched_door,MS,1900,2950,0,2950,5800,830,1,frame_white,60.0,glass_double,4.37"},
+          {"line": 4, "raw": "N2,window,MS,1200,1600,800,2400,10800,1080,0,frame_white,60.0,glass_double,1.6"},
+          {"line": 5, "raw": "N3,window,MS,1200,1400,4400,5800,1500,1080,0,frame_white,60.0,glass_double,1.38"},
+          {"line": 6, "raw": "N4,window,MS,1200,1400,4400,5800,6150,1080,0,frame_white,60.0,glass_double,1.38"},
+          {"line": 8, "raw": "D2,door,TS,3000,2600,0,2600,1750,1400,1,steel_black,50.0,glass_double,7.0"},
+          {"line": 9, "raw": "N6,window,TS,1000,1300,4400,5700,2750,880,0,frame_white,60.0,glass_double,1.04"},
+          {"line": 10, "raw": "N7,window,TS,800,1000,7500,8500,2850,680,0,frame_white,60.0,glass_double,0.6"},
+          {"line": 12, "raw": "N9,window,TW,1000,1300,4400,5700,2750,880,0,frame_white,60.0,glass_double,1.04"},
+          {"line": 13, "raw": "N10,window,TW,800,1000,7500,8500,2850,680,0,frame_white,60.0,glass_double,0.6"},
+          {"line": 14, "raw": "N11,window,TN,1000,1300,4400,5700,2750,880,0,frame_white,60.0,glass_double,1.04"},
+          {"line": 15, "raw": "N12,window,TN,800,1000,7500,8500,2850,680,0,frame_white,60.0,glass_double,0.6"},
+          {"line": 17, "raw": "N13,window,MN,1200,1600,800,2400,2000,1080,0,frame_white,60.0,glass_double,1.6"},
+          {"line": 23, "raw": "D3,door,KS,1850,2400,0,2400,1200,805,1,frame_white,60.0,glass_double,3.67"},
+          {"line": 24, "raw": "D4,door,KS,1850,2400,0,2400,5300,805,1,frame_white,60.0,glass_double,3.67"}
+        ]
+      },
+      "new": {
+        "revision": "ff44456a25565eb271db92cf8848229dd21cd313",
+        "ifcSha256": "2edcc3483f20ed564fb21b9fd627ab02cfa56f55710b9c264d7688c154d9605c",
+        "scheduleSha256": "c631af730f7059c393ebcf9d23d3d165f62ebd8df28ed3380ae15b726900f85e",
+        "header": "id,kind,host_wall,width_mm,height_mm,sill_mm,head_mm,from_wall_start_mm,clear_width_mm,clear_height_mm,rooms,mullions,frame,frame_size_mm,glazing,glass_area_m2",
+        "lines": [
+          {"line": 2, "raw": "D1,arched_door,MS,1900,3050,0,3050,5800,860,2040,living terrace,1,frame_white,60.0,glass_double,4.65"},
+          {"line": 4, "raw": "N2,window,MS,1450,1600,800,2400,10675,1330,1480,dining terrace,0,frame_white,60.0,glass_double,1.97"},
+          {"line": 5, "raw": "N3,window,MS,1300,1400,4400,5800,1400,1180,1280,bed1,0,frame_white,60.0,glass_double,1.51"},
+          {"line": 6, "raw": "N4,window,MS,2050,1400,4400,5800,5725,1930,1280,bed2,0,frame_white,60.0,glass_double,2.47"},
+          {"line": 8, "raw": "D2,door,TS,3000,2600,0,2600,1750,1425,2550,hall terrace,1,steel_black,50.0,glass_double,7.12"},
+          {"line": 9, "raw": "N6,window,TS,1350,1300,4400,5700,2575,1230,1180,tower_bedroom,0,frame_white,60.0,glass_double,1.45"},
+          {"line": 10, "raw": "N7,window,TS,1300,1400,7500,8900,2600,1180,1280,study,0,frame_white,60.0,glass_double,1.51"},
+          {"line": 12, "raw": "N9,window,TW,1350,1300,4400,5700,2575,1230,1180,tower_bedroom,0,frame_white,60.0,glass_double,1.45"},
+          {"line": 13, "raw": "N10,window,TW,1300,1400,7500,8900,2600,1180,1280,study,0,frame_white,60.0,glass_double,1.51"},
+          {"line": 14, "raw": "N11,window,TN,1350,1300,4400,5700,2575,1230,1180,tower_bedroom,0,frame_white,60.0,glass_double,1.45"},
+          {"line": 15, "raw": "N12,window,TN,1300,1400,7500,8900,2600,1180,1280,study,0,frame_white,60.0,glass_double,1.51"},
+          {"line": 17, "raw": "N13,window,MN,1450,1600,800,2400,1875,1330,1480,dining,0,frame_white,60.0,glass_double,1.97"},
+          {"line": 23, "raw": "D3,door,KS,1850,2400,0,2400,1200,835,2340,kitchen,1,frame_white,60.0,glass_double,3.81"},
+          {"line": 24, "raw": "D4,door,KS,1850,2400,0,2400,5300,835,2340,kitchen,1,frame_white,60.0,glass_double,3.81"}
+        ]
+      },
+      "changes": [
+        {"element": "D1", "kind": "door", "dimension": "clear_width", "before": 830, "after": 860, "tableBefore": 830, "tableAfter": 860, "oldLine": 2, "newLine": 2},
+        {"element": "D1", "kind": "door", "dimension": "height", "before": 2950, "after": 3050, "tableBefore": 2950, "tableAfter": 3050, "oldLine": 2, "newLine": 2},
+        {"element": "N2", "kind": "window", "dimension": "clear_width", "before": 1080, "after": 1330, "tableBefore": 1080, "tableAfter": 1330, "oldLine": 4, "newLine": 4},
+        {"element": "N2", "kind": "window", "dimension": "width", "before": 1200, "after": 1450, "tableBefore": 1200, "tableAfter": 1450, "oldLine": 4, "newLine": 4},
+        {"element": "N3", "kind": "window", "dimension": "clear_width", "before": 1080, "after": 1180, "tableBefore": 1080, "tableAfter": 1180, "oldLine": 5, "newLine": 5},
+        {"element": "N3", "kind": "window", "dimension": "width", "before": 1200, "after": 1300, "tableBefore": 1200, "tableAfter": 1300, "oldLine": 5, "newLine": 5},
+        {"element": "N4", "kind": "window", "dimension": "clear_width", "before": 1080, "after": 1930, "tableBefore": 1080, "tableAfter": 1930, "oldLine": 6, "newLine": 6},
+        {"element": "N4", "kind": "window", "dimension": "width", "before": 1200, "after": 2050, "tableBefore": 1200, "tableAfter": 2050, "oldLine": 6, "newLine": 6},
+        {"element": "D2", "kind": "door", "dimension": "clear_width", "before": 1400, "after": 1425, "tableBefore": 1400, "tableAfter": 1425, "oldLine": 8, "newLine": 8},
+        {"element": "N6", "kind": "window", "dimension": "clear_width", "before": 880, "after": 1230, "tableBefore": 880, "tableAfter": 1230, "oldLine": 9, "newLine": 9},
+        {"element": "N6", "kind": "window", "dimension": "width", "before": 1000, "after": 1350, "tableBefore": 1000, "tableAfter": 1350, "oldLine": 9, "newLine": 9},
+        {"element": "N7", "kind": "window", "dimension": "clear_width", "before": 680, "after": 1180, "tableBefore": 680, "tableAfter": 1180, "oldLine": 10, "newLine": 10},
+        {"element": "N7", "kind": "window", "dimension": "height", "before": 1000, "after": 1400, "tableBefore": 1000, "tableAfter": 1400, "oldLine": 10, "newLine": 10},
+        {"element": "N7", "kind": "window", "dimension": "width", "before": 800, "after": 1300, "tableBefore": 800, "tableAfter": 1300, "oldLine": 10, "newLine": 10},
+        {"element": "N9", "kind": "window", "dimension": "clear_width", "before": 880, "after": 1230, "tableBefore": 880, "tableAfter": 1230, "oldLine": 12, "newLine": 12},
+        {"element": "N9", "kind": "window", "dimension": "width", "before": 1000, "after": 1350, "tableBefore": 1000, "tableAfter": 1350, "oldLine": 12, "newLine": 12},
+        {"element": "N10", "kind": "window", "dimension": "clear_width", "before": 680, "after": 1180, "tableBefore": 680, "tableAfter": 1180, "oldLine": 13, "newLine": 13},
+        {"element": "N10", "kind": "window", "dimension": "height", "before": 1000, "after": 1400, "tableBefore": 1000, "tableAfter": 1400, "oldLine": 13, "newLine": 13},
+        {"element": "N10", "kind": "window", "dimension": "width", "before": 800, "after": 1300, "tableBefore": 800, "tableAfter": 1300, "oldLine": 13, "newLine": 13},
+        {"element": "N11", "kind": "window", "dimension": "clear_width", "before": 880, "after": 1230, "tableBefore": 880, "tableAfter": 1230, "oldLine": 14, "newLine": 14},
+        {"element": "N11", "kind": "window", "dimension": "width", "before": 1000, "after": 1350, "tableBefore": 1000, "tableAfter": 1350, "oldLine": 14, "newLine": 14},
+        {"element": "N12", "kind": "window", "dimension": "clear_width", "before": 680, "after": 1180, "tableBefore": 680, "tableAfter": 1180, "oldLine": 15, "newLine": 15},
+        {"element": "N12", "kind": "window", "dimension": "height", "before": 1000, "after": 1400, "tableBefore": 1000, "tableAfter": 1400, "oldLine": 15, "newLine": 15},
+        {"element": "N12", "kind": "window", "dimension": "width", "before": 800, "after": 1300, "tableBefore": 800, "tableAfter": 1300, "oldLine": 15, "newLine": 15},
+        {"element": "N13", "kind": "window", "dimension": "clear_width", "before": 1080, "after": 1330, "tableBefore": 1080, "tableAfter": 1330, "oldLine": 17, "newLine": 17},
+        {"element": "N13", "kind": "window", "dimension": "width", "before": 1200, "after": 1450, "tableBefore": 1200, "tableAfter": 1450, "oldLine": 17, "newLine": 17},
+        {"element": "D3", "kind": "door", "dimension": "clear_width", "before": 805, "after": 835, "tableBefore": 805, "tableAfter": 835, "oldLine": 23, "newLine": 23},
+        {"element": "D4", "kind": "door", "dimension": "clear_width", "before": 805, "after": 835, "tableBefore": 805, "tableAfter": 835, "oldLine": 24, "newLine": 24},
+        {"element": "D1", "kind": "door", "dimension": "clear_height", "before": 2890, "after": 2040, "tableBefore": null, "tableAfter": 2040, "oldLine": 2, "newLine": 2},
+        {"element": "N7", "kind": "window", "dimension": "clear_height", "before": 880, "after": 1280, "tableBefore": null, "tableAfter": 1280, "oldLine": 10, "newLine": 10},
+        {"element": "N10", "kind": "window", "dimension": "clear_height", "before": 880, "after": 1280, "tableBefore": null, "tableAfter": 1280, "oldLine": 13, "newLine": 13},
+        {"element": "N12", "kind": "window", "dimension": "clear_height", "before": 880, "after": 1280, "tableBefore": null, "tableAfter": 1280, "oldLine": 15, "newLine": 15}
+      ]
+    }
+  ]
+}

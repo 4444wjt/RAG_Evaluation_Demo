@@ -76,7 +76,7 @@ export function FormalRunReplay() {
   return <section ref={ref} className={`formal-replay${animated ? ` replay-animated${running ? ' is-running' : ''}` : ''}`} aria-labelledby="formal-replay-title">
     <div className="formal-replay-inner" key={cycle}>
       <div className="formal-replay-head">
-        <div><h2 id="formal-replay-title">正式运行回放</h2><p className="formal-replay-source">{`来源：25 题正式运行 · 请求配置 ${replay.source.model} · ${runLabel}（冻结证据，非本页演示快照）`}</p></div>
+        <div><h2 id="formal-replay-title" data-outline="运行回放">正式运行回放</h2><p className="formal-replay-source">{`来源：25 题正式运行 · 请求配置 ${replay.source.model} · ${runLabel}`}</p></div>
         <ol className="formal-replay-steps" aria-label="回放步骤">{PHASES.map((phase) => <li key={phase.label} style={at(phase.at, { '--span': `${phase.span}ms` })}><b>{phase.label}</b>{phase.detail}</li>)}</ol>
       </div>
       <div className="formal-replay-body">
@@ -91,7 +91,6 @@ export function FormalRunReplay() {
           <p className="formal-replay-next" data-at style={at(4400)}>{`提示词调整后的重跑：${fixed.posFaithfulness}，PASS（另有源码变化，仍「${fixed.certainty.state}」）`}<a href={labHash('fix', true)}>查看修复验证<Icon name="arrow" size={13}/></a></p>
         </div>
       </div>
-      <p className="formal-replay-scope">图中连线与阴影用于展示题目得分和门槛差距，不表示时间趋势或均值算法。得分来自 Ragas；自研 Trace 不参与门禁计算。</p>
     </div>
   </section>;
 }

@@ -1,0 +1,17 @@
+/src/fixtures/bastide/D1.json -text
+/src/fixtures/bastide/schedule-comparison.json -text
+/src/fixtures/bim-v2/07-door-evidence.tgz -text
+/src/fixtures/bim-v2/archive.json -text
+/src/fixtures/bim-v2/case-summary.json -text
+/src/fixtures/bim-v2/document-checks.json -text
+/src/fixtures/bim-v2/lookback.json -text
+/src/fixtures/bim-v2/model-changes.json -text
+/src/fixtures/bim-v2/score.csv -text
+/src/fixtures/bim-v2/score.json -text
+/src/fixtures/bim-r2/score.json -text
+/src/fixtures/bim-r2/benchmark.json -text
+/src/fixtures/bim-r2/score-breakdown.csv -text
+/src/fixtures/bim-r2/bim-r2-with-rvv.tgz -text
+/src/fixtures/bim-performance/multicore.csv -text
+/src/fixtures/bim-performance/rvv-scan.csv -text
+/src/fixtures/bim-performance/bulk.csv -text

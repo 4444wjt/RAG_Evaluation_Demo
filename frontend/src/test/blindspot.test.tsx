@@ -19,8 +19,7 @@ describe('Blindspot historical workflow', () => {
     expect(within(results).getByText('1 / 10')).toBeInTheDocument();
     expect(within(results).getByText('10 / 10')).toBeInTheDocument();
     expect(within(results).getAllByText('0 / 5')).toHaveLength(2);
-    expect(screen.getByText('历史回放 · 不调用模型')).toBeInTheDocument();
-    expect(screen.getByText(/衍生变体并非独立样本/)).toBeInTheDocument();
+    expect(screen.getByText('历史回放')).toBeInTheDocument();
     expect(fetch).not.toHaveBeenCalled();
   });
 

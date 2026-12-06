@@ -15,6 +15,9 @@ export interface WorkspaceConfig {
   contextThreshold: number | null;
   docImport?: ImportedInput;
   testsetImport?: ImportedInput;
+  /** Local recognition metadata stays out of evaluation requests and saved model credentials. */
+  recognitionPath?: string;
+  recognitionSource?: ImportedInput;
 }
 
 export const initialConfig: WorkspaceConfig = {
@@ -90,7 +93,12 @@ export function runReducer(state: RunState, action: RunAction): RunState {
   }
 }
 
-export function fromRequest(request: EvaluateRequest): WorkspaceConfig {
+export function fromRequest(request: EvaluateRequest, current?: WorkspaceConfig): WorkspaceConfig {
+  // Only reuse an original already verified in this page, for exactly the same document.
+  const recognition = current?.docPath === request.doc_path && current?.recognitionPath && current.recognitionSource
+    ? { recognitionPath: current.recognitionPath, recognitionSource: current.recognitionSource,
+      ...(current.docImport?.relative_path === request.doc_path ? { docImport: current.docImport } : {}) }
+    : {};
   return {
     docPath: request.doc_path ?? '', testsetMode: request.benchmark ? 'benchmark' : request.testset_path ? 'custom' : 'auto',
     testsetPath: request.testset_path ?? initialConfig.testsetPath, benchmarkLimit: request.benchmark_limit,
@@ -98,5 +106,6 @@ export function fromRequest(request: EvaluateRequest): WorkspaceConfig {
     useDefaultThresholds: request.faith_threshold === null && request.ctx_prec_threshold === null,
     faithThreshold: request.faith_threshold,
     contextThreshold: request.ctx_prec_threshold,
+    ...recognition,
   };
 }

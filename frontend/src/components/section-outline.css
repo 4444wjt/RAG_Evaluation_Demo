@@ -1,0 +1,72 @@
+.section-outline {
+  --outline-above: 1;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  align-self: start;
+  box-sizing: border-box;
+  min-width: 0;
+  color: var(--text-primary);
+}
+.section-outline h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.section-outline h2 svg { color: var(--text-secondary); flex: none; }
+.section-outline ul { margin: 0; padding: 0; list-style: none; }
+.section-outline ul[hidden] { display: none; }
+.section-outline li > button, .section-outline .outline-fold {
+  display: block;
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+.section-outline li > button:hover, .section-outline .outline-fold:hover { background: var(--bg-control); color: var(--text-primary); }
+.section-outline li > button[aria-current="location"] {
+  background: var(--info-surface);
+  color: var(--text-primary);
+  box-shadow: inset 3px 0 var(--info);
+  font-weight: 650;
+}
+.section-outline button:focus-visible, main [data-outline]:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+main [data-outline][id] { scroll-margin-top: var(--section-outline-offset, 16px); }
+.workbench-outline {
+  width: 100%;
+  display: grid;
+  grid-template-columns: max-content minmax(0,1fr);
+  gap: 4px 18px;
+  padding: 10px 14px;
+  margin: 0 0 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--bg-workspace);
+}
+.workbench-outline .outline-bar-head { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; }
+.workbench-outline h2 { min-height: 32px; }
+.workbench-outline > ul { display: flex; flex-wrap: wrap; align-content: center; align-items: center; gap: 2px 4px; }
+.workbench-outline li > button { min-height: 34px; }
+.section-outline .outline-fold { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 2px 5px; font-size: 13px; }
+.outline-fold svg { transform: rotate(-90deg); }
+.outline-fold[aria-expanded="false"] svg { transform: rotate(90deg); }
+.workbench-outline:has(> ul[hidden]) .outline-bar-head { flex-direction: row; align-items: center; gap: 12px; }
+@media (max-width: 700px) {
+  .workbench-outline { display: block; padding: 6px 9px; }
+  .workbench-outline .outline-bar-head { flex-direction: row; align-items: center; justify-content: space-between; }
+  .workbench-outline:has(> ul[hidden]) .outline-bar-head { justify-content: space-between; }
+  .workbench-outline li > button { min-height: 40px; padding-inline: 8px; }
+  .workbench-outline .outline-fold { min-height: 36px; }
+  .workbench-outline > ul { max-height: 34dvh; overflow-y: auto; }
+}
+

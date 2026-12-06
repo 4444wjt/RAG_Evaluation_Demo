@@ -1,4 +1,3 @@
-import { BYOK } from '../config';
 import { useEffect, useId, useRef, useState } from 'react';
 import type { CSSProperties, DragEvent } from 'react';
 import { Icon } from '../components/Icon';
@@ -226,7 +225,7 @@ export function ParentContextView() {
   };
 
   const hint = locked ? PUBLIC_DEMO_MESSAGE
-    : busy ? BYOK ? '正在由服务端准备，期间不能更换文件。' : '正在由本机后端准备，期间不能更换文件。'
+    : busy ? '正在由本机后端准备，期间不能更换文件。'
       : reading ? '正在读取文件…'
         : filesProblem ?? `四份文件已就绪。资料上限 ${PARENT_CONTEXT_LIMIT_BYTES} UTF-8 字节，超过时整包待复核，不会截断。`;
   const facts = result?.facts;
@@ -235,8 +234,8 @@ export function ParentContextView() {
   return <div className="audit-view pc-view">
     <section className="audit-panel pc-panel" aria-labelledby={`${id}-title`}>
       <div className="audit-panel-head">
-        <div><h2 id={`${id}-title`}>导入四份文件，把命中段补全为完整父条</h2><p>{BYOK ? '上传四份文件，按原文补全命中段并预览父条，复核后下载。' : '导入四份文件，按原文补全命中段并预览父条，复核后下载。'}</p></div>
-        <span className="audit-chip pc-chip">{BYOK ? '云端处理 · 不调用模型' : '本地处理 · 不调用模型'}</span>
+        <div><h2 id={`${id}-title`} data-outline="资料说明">导入四份文件，把命中段补全为完整父条</h2><p>只在本机准备资料：不调用模型、不核验回答、不改变质量门禁。准备成功只表示等待你复核，不代表通过质量门禁。</p></div>
+        <span className="audit-chip pc-chip">本地处理 · 不调用模型</span>
       </div>
       {locked && <p className="readonly-notice"><Icon name="alert" size={16}/><span><strong>只读演示</strong>{PUBLIC_DEMO_MESSAGE}</span></p>}
 
@@ -248,7 +247,7 @@ export function ParentContextView() {
       </ol>
 
       <div className="pc-section-head">
-        <h3>四份文件</h3>
+        <h3 id="pc-input-files" data-outline="导入文件">四份文件</h3>
         <p className={`pc-total${total > PARENT_CONTEXT_MAX_BYTES ? ' is-over' : ''}`}>
           <span>{`已导入 ${loaded}/4 · 合计 `}<strong>{formatBytes(total)}</strong> / 8 MiB</span>
           <span className="pc-meter" aria-hidden="true"><span style={{ '--pc-fill': Math.min(1, total / PARENT_CONTEXT_MAX_BYTES) } as CSSProperties}/></span>
@@ -276,11 +275,11 @@ export function ParentContextView() {
 
       {result && <section className="pc-result" aria-labelledby={`${id}-result`} data-status={result.status}>
         <div className="pc-section-head">
-          <h3 id={`${id}-result`}>{prepared ? '资料已准备，等待复核' : '待复核：没有生成资料'}</h3>
+          <h3 id={`${id}-result`} data-outline="处理结果">{prepared ? '资料已准备，等待复核' : '待复核：没有生成资料'}</h3>
           <span className={`audit-chip ${prepared ? 'pc-chip' : 'audit-chip--warning'}`}>{result.status}</span>
         </div>
         {prepared && context && facts ? <>
-          <p className="pc-lead">{`命中 ${facts.retrieved} 段，依据上传原文补全为 ${facts.expanded} 段。`}四份文件已核对一致，请对照原文复核后下载。</p>
+          <p className="pc-lead">{`命中 ${facts.retrieved} 段，按原文补全为 ${facts.expanded} 段。`}这只说明四份文件彼此一致、命中段已补全为完整父条；不证明原文在法律全文中完整，也不代表通过质量门禁。</p>
           <dl className="audit-facts pc-facts">
             <div><dt>命中段</dt><dd>{facts.retrieved}<small>段</small></dd></div>
             <div><dt>补全后</dt><dd>{facts.expanded}<small>段</small></dd></div>
@@ -317,7 +316,7 @@ export function ParentContextView() {
       </section>}
 
       {result && <section className="pc-review" aria-labelledby={`${id}-review`}>
-        <h3 id={`${id}-review`}>人工复核</h3>
+        <h3 id={`${id}-review`} data-outline="人工复核">人工复核</h3>
         <p className="audit-note">复核人身份由你自填，记录不代表独立真人核验，也不产生门禁结论或人工标签。</p>
         <div className="pc-review-grid">
           <label className="pc-field"><span>复核人姓名或标识</span>
@@ -345,14 +344,14 @@ export function ParentContextView() {
       </section>}
 
       {result && <section className="pc-downloads" aria-labelledby={`${id}-downloads`}>
-        <h3 id={`${id}-downloads`}>本地下载</h3>
+        <h3 id={`${id}-downloads`} data-outline="下载">本地下载</h3>
         <div className="pc-download-actions">
           {prepared && <button type="button" className="btn btn-primary" disabled={!contextAllowed} onClick={downloadContext}><Icon name="file" size={15}/>下载资料 context.txt</button>}
           <button type="button" className="btn btn-secondary" disabled={downloadsPaused || reviewIssue !== null} onClick={downloadReview}><Icon name="pen" size={15}/>下载复核记录</button>
           <button type="button" className="btn btn-secondary" disabled={downloadsPaused} onClick={downloadReport}><Icon name="copy" size={15}/>下载报告 report.json</button>
         </div>
         <p className="audit-note">{downloadsPaused ? '正在读取新文件，下载暂不可用。' : prepared
-          ? contextAllowed ? BYOK ? '资料已在云端准备；复核表留在当前页面，不会上传，下载后保存在你的电脑。' : '资料和复核记录只保存在本机，复核表不会上传。' : '完成复核并选择“可用于后续处理”后，才能下载资料。'
+          ? contextAllowed ? '资料和复核记录只保存在本机，复核表不会上传。' : '完成复核并选择“可用于后续处理”后，才能下载资料。'
           : '待复核结果没有可用资料，不提供 context.txt；可以下载报告和“仍需核查”的复核记录。'}</p>
         <p className="pc-download-notice" role="status">{notice}</p>
       </section>}

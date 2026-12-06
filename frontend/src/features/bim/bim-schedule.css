@@ -1,0 +1,9 @@
+.bim-schedule-check { min-width: 0; border-top: 1px solid var(--border-subtle); padding-top: 12px; }
+.bim-schedule-check > summary { line-height: 1.7; }
+.bim-schedule-check > summary strong { color: var(--text-primary); font-size: 16px; }
+.bim-schedule-check > summary span { padding-inline-start: 12px; color: var(--text-secondary); font-size: 14px; }
+.bim-schedule-check > p, .bim-schedule-sources p { margin: 8px 0; color: var(--text-secondary); font-size: 14px; }
+.bim-schedule-sources { margin-top: 10px; }
+.bim-schedule-sources > div { padding: 6px 0; font-size: 14px; }
+.bim-schedule-sources > div > code:last-child, .bim-schedule-sources a + code { display: block; overflow-wrap: anywhere; }
+.bim-schedule-sources pre { margin: 0; padding: 6px; overflow-wrap: anywhere; white-space: pre-wrap; background: var(--bg-control); }

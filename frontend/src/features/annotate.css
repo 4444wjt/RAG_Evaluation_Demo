@@ -6,14 +6,14 @@
 .an-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); gap: 24px 40px; align-items: start; }
 /* The rules are framed as their own block, so they read as the rules of the task rather than loose notes. */
 .an-rules-block { display: grid; gap: 10px; padding: 16px 20px 18px; border: 1px solid var(--border-subtle); border-left: 3px solid var(--accent); border-radius: var(--radius-control); background: color-mix(in srgb, var(--accent) 5%, var(--bg-control)); }
-.an-rules-block h3 { display: flex; align-items: baseline; gap: 10px; margin: 0; font-size: 15px; font-weight: 600; color: var(--text-primary); }
-.an-rules-block h3 span { font-size: 13px; font-weight: 400; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.an-rules-block > p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--text-secondary); }
-.an-rules { display: grid; gap: 8px; max-width: 46em; margin: 0; padding-left: 22px; font-size: 14px; line-height: 1.75; color: var(--text-primary); }
+.an-rules-block h3 { display: flex; align-items: baseline; gap: 10px; margin: 0; font-size: 16px; font-weight: 600; color: var(--text-primary); }
+.an-rules-block h3 span { font-size: 14px; font-weight: 400; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.an-rules-block > p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+.an-rules { display: grid; gap: 8px; max-width: 46em; margin: 0; padding-left: 22px; font-size: 15px; line-height: 1.75; color: var(--text-primary); }
 .an-rules li::marker { color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .an-identity { display: grid; gap: 14px; align-content: start; padding-left: 24px; border-left: 1px solid var(--border-subtle); }
-.an-identity label > span, .an-note > span { display: block; margin-bottom: 6px; font-size: 13px; color: var(--text-secondary); }
-.an-check { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 1.6; cursor: pointer; }
+.an-identity label > span, .an-note > span { display: block; margin-bottom: 6px; font-size: 14px; color: var(--text-secondary); }
+.an-check { display: flex; align-items: flex-start; gap: 8px; font-size: 15px; line-height: 1.6; cursor: pointer; }
 .an-check input { width: auto; margin-top: 3px; }
 
 /* 标注区：左边读资料，右边下判断 */
@@ -21,8 +21,8 @@
 .an-context, .an-judge { display: grid; gap: 10px; align-content: start; min-width: 0; }
 .an-judge { gap: 14px; }
 .an-context .audit-kicker ~ .audit-kicker { margin-top: 10px; }
-.an-question { font-size: 14px; line-height: 1.75; color: var(--text-secondary); }
-.an-passages { display: grid; gap: 10px; margin: 0; padding-left: 22px; font-size: 14px; line-height: 1.85; }
+.an-question { font-size: 15px; line-height: 1.75; color: var(--text-secondary); }
+.an-passages { display: grid; gap: 10px; margin: 0; padding-left: 22px; font-size: 15px; line-height: 1.85; }
 .an-passages li { padding: 12px 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-control); overflow-wrap: anywhere; }
 .an-passages li::marker { color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .an-statement { margin: 0; padding: 16px 18px; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: var(--radius-control); background: color-mix(in srgb, var(--accent) 8%, var(--bg-control)); font-size: 16px; font-weight: 600; line-height: 1.75; overflow-wrap: anywhere; }
@@ -31,13 +31,13 @@
 .an-label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; align-items: baseline; padding: 11px 14px; text-align: left; color: var(--text-primary); background: var(--bg-control); border: 1px solid var(--border-subtle); border-radius: var(--radius-control); cursor: pointer; }
 .an-label:hover { border-color: var(--text-secondary); }
 .an-label.is-selected { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
-.an-label kbd { grid-row: span 2; padding: 0 6px; border: 1px solid var(--border-strong); border-radius: 4px; font-family: var(--font-mono); font-size: 13px; }
-.an-label small { font-size: 13px; line-height: 1.5; color: var(--text-secondary); }
+.an-label kbd { grid-row: span 2; padding: 0 6px; border: 1px solid var(--border-strong); border-radius: 4px; font-family: var(--font-mono); font-size: 14px; }
+.an-label small { font-size: 14px; line-height: 1.5; color: var(--text-secondary); }
 .an-note textarea { resize: vertical; }
 .an-nav { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .an-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 6px; padding-top: 18px; border-top: 1px solid var(--border-subtle); }
-.an-cell { min-height: 32px; padding: 0; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--text-secondary); background: transparent; border: 1px solid var(--border-subtle); border-radius: 4px; cursor: pointer; }
+.an-cell { min-height: 32px; padding: 0; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--text-secondary); background: transparent; border: 1px solid var(--border-subtle); border-radius: 4px; cursor: pointer; }
 .an-cell.is-done { color: var(--success); background: var(--success-surface); border-color: transparent; }
 .an-cell[aria-current='true'] { outline: 2px solid var(--accent); outline-offset: 1px; }
 
@@ -50,7 +50,7 @@
 }
 
 /* 颜色层次：正文中性，术语与判断按语义上色 */
-.an-kicker { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; }
+.an-kicker { font-size: 14px; font-weight: 600; letter-spacing: 0.02em; }
 .an-kicker--question { color: var(--text-secondary); }
 .an-kicker--source { color: var(--info); }
 .an-kicker--statement { color: var(--brand); }
@@ -60,7 +60,7 @@
 .an-term--missing { color: var(--warning); }
 .an-term--unsure { color: var(--text-secondary); }
 .an-term--source { color: var(--info); }
-.an-label strong { font-size: 15px; }
+.an-label strong { font-size: 16px; }
 .an-label--support strong { color: var(--success); }
 .an-label--contradict strong { color: var(--danger); }
 .an-label--missing strong { color: var(--warning); }

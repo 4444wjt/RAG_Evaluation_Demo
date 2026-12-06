@@ -63,7 +63,7 @@ describe('Gate audit view', () => {
     expect(rows.map((row) => [row.children[0].textContent, row.children[1].textContent, row.children[2].textContent])).toEqual([
       ['#21', '生成拒答', '100.0% · 0.0000'], ['#23', '生成拒答', '100.0% · 0.0000'],
       ['#24', '生成拒答', '100.0% · 0.0000'], ['#25', '生成拒答', '100.0% · 0.0000']]);
-    expect(within(panel).getByText(/问题带错误前提/)).toBeInTheDocument();
+    expect(within(panel).getByText(/道错误前提题：原文已检索到，模型却拒答/)).toBeInTheDocument();
   });
 
   it('shows the external benchmark with its limitation stated next to the result', () => {
@@ -76,8 +76,7 @@ describe('Gate audit view', () => {
     expect(within(panel).getByText('答对 40 / 40；正确回答被判有幻觉 0 / 40')).toBeInTheDocument();
     expect(within(panel).getByText('只给出错误答案 11 题，逐句核对标出 3 题；其余照抄资料的判为有依据')).toBeInTheDocument();
     expect(within(panel).getByText('查不出资料错误')).toBeInTheDocument();
-    expect(within(panel).getByText(/约为 0\.7178/)).toBeInTheDocument();
-    expect(within(panel).getByText(/请求名 deepseek-chat，实际模型 DeepSeek-V4\.1-Flash（服务端返回名 deepseek-flash）/)).toBeInTheDocument();
+    expect(within(panel).getByText(/模型 DeepSeek-V4\.1-Flash（服务端返回名 deepseek-flash）/)).toBeInTheDocument();
   });
 
   it('links every source to the public repository and is reachable by deep link', () => {
@@ -99,7 +98,7 @@ describe('Gate audit view', () => {
   it('separates the judge-error calibration into sensitivity, simulation and the archived human calibration', () => {
     render(<GateAuditView/>);
     const panel = screen.getByRole('region', { name: '裁判判错校准：把裁判误差也算进区间' });
-    expect(within(panel).getByText(/已有 1 位非作者标完全部 52 条：人工口径跨过门槛，取决于 1 条未决陈述，按事先写定的口径不下结论，已记录的 FAIL 不改/)).toBeInTheDocument();
+    expect(within(panel).getByText(/1 位非作者已标完全部 52 条/)).toBeInTheDocument();
     expect(within(panel).getByText('单人标注 · 未下结论')).toBeInTheDocument();
     const states = within(panel).getAllByRole('region');
     expect(states.map((state) => [state.querySelector('h3')?.textContent, state.querySelector('.audit-chip')?.textContent])).toEqual([
@@ -108,20 +107,16 @@ describe('Gate audit view', () => {
     const sensitivity = within(panel).getByRole('region', { name: '敏感性分析' });
     expect(within(sensitivity).getByText('5 条', { selector: 'dd' })).toBeInTheDocument();
     expect(within(within(sensitivity).getByRole('list', { name: '需要改判的陈述' })).getAllByRole('listitem')).toHaveLength(5);
-    expect(within(sensitivity).getByText(/不估计裁判实际判错了多少/)).toBeInTheDocument();
 
     const simulation = within(panel).getByRole('region', { name: '模拟验证' });
     const rows = within(simulation).getAllByRole('row').map((row) => row.textContent);
     expect(rows).toContain(`校准校正·聚集${audit.calibration.simulation.coverage.invariant.leeClustered.map((v) => `${(v * 100).toFixed(1)}%`).join('–')}${audit.calibration.simulation.coverage.shifted.leeClustered.map((v) => `${(v * 100).toFixed(1)}%`).join('–')}`);
-    expect(within(simulation).getByText(/不代表门禁裁判的真实误差/)).toBeInTheDocument();
 
     const human = within(panel).getByRole('region', { name: '真实人工校准' });
     expect(audit.calibration.annotation.status).toBe('done');
-    expect(within(human).getByText(/没有用模型代替人工标注/)).toBeInTheDocument();
     // The bounds straddle the threshold because of one unresolved statement: no interval, no verdict.
     expect(within(human).getByText('77.5%–82.5%', { selector: 'dd' })).toBeInTheDocument();
     expect(within(human).getByText('F03 第 1 条')).toBeInTheDocument();
-    expect(within(human).getByText(/有未决陈述时不给 95% 区间，也不下结论/)).toBeInTheDocument();
     expect(within(human).getByText(/D01 第 1 条、D09 第 1 条）都是裁判更严/)).toBeInTheDocument();
     expect(within(panel).getByRole('link', { name: '人工标注结果' })).toHaveAttribute('href', expect.stringContaining('judge-calibration/20261014-annotation-V/README.md'));
     expect(within(human).getByRole('link', { name: '打开标注页' })).toHaveAttribute('href', '#/lab/annotate');

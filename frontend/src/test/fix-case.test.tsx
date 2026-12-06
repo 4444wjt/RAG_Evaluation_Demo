@@ -76,8 +76,8 @@ describe('Fix case tour', () => {
     fireEvent.click(tab(/可复算/));
     const panel = within(tour()).getByRole('tabpanel');
     expect(within(panel).getByText('0.8607')).toBeInTheDocument();
-    expect(within(panel).getByText(/0.7286–0.9667 跨过 0.8/)).toBeInTheDocument();
-    expect(within(panel).getByText(/0.7992，门禁 FAIL/)).toBeInTheDocument();
+    expect(within(panel).getByText('区间 0.7286–0.9667')).toBeInTheDocument();
+    expect(within(panel).getByText(/作裁判重跑：0.7992/)).toBeInTheDocument();
     for (const link of within(panel).getAllByRole('link')) expect(link.getAttribute('href')).toContain(caseData.pinned.commit);
   });
 
@@ -116,11 +116,10 @@ describe('Fix case tour', () => {
     render(<FixCaseTour/>);
     fireEvent.click(tab(/可复算/));
     const panel = within(tour()).getByRole('tabpanel');
-    expect(within(panel).getByText(new RegExp(HASH_NOTE))).toBeInTheDocument();
     for (const file of SOURCE_FILES) {
-      expect(within(panel).getByText(`sha256sum ${file.path}`)).toBeInTheDocument();
-      expect(within(panel).getByLabelText(`归档检出 SHA-256 ${file.sha256}`)).toBeInTheDocument();
-      if (file.sha256 !== file.gitBlobSha256) expect(within(panel).getByLabelText(`链接原始文件 SHA-256 ${file.gitBlobSha256}`)).toBeInTheDocument();
+      const hash = within(panel).getByLabelText(`SHA-256 ${file.sha256}`);
+      expect(hash).toHaveTextContent(`sha256 ${file.sha256.slice(0, 12)}…`);
+      expect(hash).toHaveAttribute('title', `SHA-256 ${file.sha256}`);
     }
     const card = reviewCard();
     expect(card).toContain(HASH_NOTE);
@@ -167,7 +166,7 @@ describe('Fix case tour', () => {
   it.each(['unsupported', 'rejected'])('shows an unavailable digest when SHA-256 is %s', async (mode) => {
     vi.stubGlobal('crypto', mode === 'unsupported' ? {} : { subtle: { digest: vi.fn().mockRejectedValue(new Error('digest failed')) } });
     render(<FixCaseTour/>);
-    await waitFor(() => expect(within(tour()).getByLabelText('复核卡文件 SHA-256')).toHaveTextContent('未取得 SHA-256（浏览器不支持或计算失败）'));
+    await waitFor(() => expect(within(tour()).getByLabelText('复核卡文件 SHA-256')).toHaveTextContent('未取得'));
     expect(within(tour()).getByLabelText('复核卡文件 SHA-256')).not.toHaveTextContent(/[0-9a-f]{64}/);
   });
 

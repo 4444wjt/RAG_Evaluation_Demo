@@ -198,7 +198,6 @@ describe('TraceView 原始溯源', () => {
     expect(screen.getByText('可验证', { selector: 'strong' })).toBeInTheDocument();
     expect(screen.getByText('有依据')).toBeInTheDocument();
     expect(screen.getByText('引用已定位')).toBeInTheDocument();
-    expect(screen.getByText('查看模型对每句陈述的判断，对照引用的原文核对依据。')).toBeInTheDocument();
   });
 
   it('没有回答类型元数据时明确显示未记录，不从旧记录猜测', () => {
@@ -270,7 +269,7 @@ describe('TraceView 原始溯源', () => {
     const scope = screen.getByRole('region', { name: '核验范围与证据缺口' });
     expect(within(scope).getByText(/丢弃情况未记录/)).toBeInTheDocument();
     expect(within(scope).queryByText(/全部通过原文校验/)).not.toBeInTheDocument();
-    expect(within(scope).getByText(/这不代表回答无误/)).toBeInTheDocument();
+    expect(within(scope).getByText(/事实正确与抽取完整性未核查/)).toBeInTheDocument();
   });
 
   it('区分候选陈述被过滤与模型返回空数组两种未生成原因', () => {
@@ -402,6 +401,27 @@ describe('ReportView 本地隔离预览', () => {
     expect(preview.querySelector('h1')?.textContent).toBe('原报告标题');
     expect((globalThis as Record<string, unknown>).reportExecuted).toBeUndefined();
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('K1 报告的每扇门在隔离预览中都可以选择', async () => {
+    render(<ReportView result={null} />);
+    chooseReport(textFile('doors.html', () => Promise.resolve(`
+      <div class="workspace">
+        <section class="panel selection"><div class="duo">
+          <button class="door" id="door-a" aria-controls="detail-a" aria-pressed="true"><span class="objhead"><b>门A</b></span></button>
+          <button class="door" id="door-b" aria-controls="detail-b" aria-pressed="false"><span class="objhead"><b>门B</b></span></button>
+        </div></section>
+        <section class="panel detail" id="detail-a" aria-labelledby="door-a">第一份记录</section>
+        <section class="panel detail" id="detail-b" aria-labelledby="door-b" hidden>第二份记录</section>
+      </div>`)));
+    const frame = await screen.findByTitle('本地报告预览：doors.html');
+    expect(frame).toHaveAttribute('sandbox', '');
+    const preview = new DOMParser().parseFromString(frame.getAttribute('srcdoc')!, 'text/html');
+    const choices = Array.from(preview.querySelectorAll<HTMLInputElement>('input[type="radio"]'));
+    expect(choices.map(choice => [choice.getAttribute('aria-label'), choice.checked])).toEqual([['门A', true], ['门B', false]]);
+    expect(choices[1].getAttribute('aria-controls')).toBe('detail-b');
+    expect(preview.getElementById('detail-b')?.hasAttribute('hidden')).toBe(false);
+    expect(preview.querySelector('script')).toBeNull();
   });
 
   it('新的结果对象会清理已经导入的旧报告', async () => {

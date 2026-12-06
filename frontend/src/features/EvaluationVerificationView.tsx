@@ -149,9 +149,9 @@ function HistoricalFailureCase() {
   const run = failureCase.run;
   const model = run.models[0];
   return <section className="verification-failure-case" aria-labelledby="failure-case-title">
-    <div className="verification-section-heading"><div><h2 id="failure-case-title">门禁拦截验证</h2><p>金融场景 · 存款保险 · {run.version}</p></div><span className="verification-failure-status">{run.gate_passed ? 'PASS' : 'FAIL'}</span></div>
-    <p className="verification-secondary">以下是一次被质量门禁真实拦截的历史运行：指标未达门槛时，门禁拒绝放行。展示它是为了证明门禁的拦截能力，而非当前快照的评测结论。</p>
-    <p className="verification-secondary">{modelName(model.model)} 正向上下文精度 {percent(model.pos_context_precision)}，低于 {percent(run.thresholds.context_precision)} 门槛。这是独立历史运行，不计入当前快照或人工核验统计。</p>
+    <div className="verification-section-heading"><div><h2 id="failure-case-title" data-outline="门禁拦截">门禁拦截验证</h2><p>金融场景 · 存款保险 · {run.version}</p></div><span className="verification-failure-status">{run.gate_passed ? 'PASS' : 'FAIL'}</span></div>
+    <p className="verification-secondary">一次被质量门禁真实拦截的历史运行。</p>
+    <p className="verification-secondary">{modelName(model.model)} 正向上下文精度 {percent(model.pos_context_precision)}，低于 {percent(run.thresholds.context_precision)} 门槛。</p>
     <details className="verification-failure-details"><summary>查看问题、指标与门禁依据</summary>
       <section className="verification-failure-questions" aria-label="金融场景原始问题"><h3>原始问题与逐条指标</h3><p className="verification-secondary">以下为门禁主模型的 {failureCase.positiveRows.length} 条正向用例；门禁检查使用正向均值。</p>
         {failureCase.positiveRows.map(({ rowIndex, row }) => <article key={rowIndex}>
@@ -162,7 +162,6 @@ function HistoricalFailureCase() {
       </section>
       <section className="verification-failure-gate" aria-label="金融场景原始门禁"><h3>原始门禁与指标对照</h3><dl><div><dt>原始门禁</dt><dd>{run.gate_passed ? 'PASS' : 'FAIL'}</dd></div><div><dt>判定模型</dt><dd>{modelName(model.model)}</dd></div><div><dt>正向忠实度</dt><dd>{percent(model.pos_faithfulness)}<small>门槛 ≥ {percent(run.thresholds.faithfulness)}</small></dd></div><div><dt>正向上下文精度</dt><dd>{percent(model.pos_context_precision)}<small>门槛 ≥ {percent(run.thresholds.context_precision)}</small></dd></div></dl>
         <p>第二个问题的上下文精度为 {percent(Number(failureCase.positiveRows[1].row.context_precision))}；归档正向均值 {model.pos_context_precision} 低于 {run.thresholds.context_precision} 门槛。正向忠实度达标，但两项均需达标，因此原始门禁为 FAIL。</p>
-        <p className="verification-secondary">低上下文精度不等于已确认的回答事实错误。这是保存指标与阈值的对照分析；原档案未保存门禁说明或逐句 Trace，不补写原始说明、不推定幻觉条数，也不表示人工核验触发了拦截。</p>
       </section>
       <details className="verification-provenance"><summary>历史案例来源与原始数值</summary><p>运行时间：{run.timestamp} · 文档：{run.doc_name} · 测试集来源：{run.testset_source}</p><p>原始正向忠实度：{model.pos_faithfulness}；原始正向上下文精度：{model.pos_context_precision}；原始阈值：{run.thresholds.faithfulness} / {run.thresholds.context_precision}。</p><p>指标与问题从同一金融归档原样摘取；明细文件 SHA-256 与归档清单一致。历史 CLI 与 Web API 的评测入口不同，本案例不作为当前 API 的复跑证明。</p><dl>{Object.entries(failureCase.provenance.sourceHashes).map(([path, hash]) => <div key={path}><dt>{path}</dt><dd className="verification-hash">{hash}</dd></div>)}</dl></details>
     </details>
@@ -196,13 +195,13 @@ export function EvaluationVerificationView({ result, source, reviewBundle = revi
   const filtered = bundle.records.filter(record => (model === 'all' || model === record.modelId) && (status === 'all' || status === record.status));
   const run = object(frozen.provenance.run) ? frozen.provenance.run : {};
   return <div className="verification-view">
-    <section className="verification-scope" aria-label="人工核验范围">
+    <section className="verification-scope" id="verification-scope" data-outline="核验范围" aria-label="人工核验范围">
       <dl className="verification-counts"><div><dt>已检查</dt><dd>{bundle.records.length - pending}<span>条</span></dd></div><div><dt>待核验</dt><dd>{pending}<span>条</span></dd></div><div><dt>未纳入</dt><dd>{totalAnswers - bundle.records.length}<span>条</span></dd></div></dl>
       <Donut label={`人工核验 ${bundle.records.length} 条：${(['agree', 'disagree', 'uncertain', 'pending'] as const).map((status) => `${statusLabels[status]} ${bundle.records.filter((record) => record.status === status).length}`).join('，')}`} centerValue={String(bundle.records.length - pending)} centerLabel="条已核验" segments={(['agree', 'disagree', 'uncertain', 'pending'] as const).map((status) => ({ key: status, label: statusLabels[status], value: bundle.records.filter((record) => record.status === status).length, color: statusColors[status] }))}/>
-      <p>预选 {bundle.records.length}/{totalAnswers} 条回答，关联 {selectedStatements}/{totalStatements} 条逐句记录。已检查包含“无法确认”；定向核验范围不代表整体准确率。</p>
+      <p>预选 {bundle.records.length}/{totalAnswers} 条回答，关联 {selectedStatements}/{totalStatements} 条逐句记录。</p>
     </section>
     <section className="verification-records" aria-labelledby="verification-records-title">
-      <div className="verification-section-heading"><div><h2 id="verification-records-title">核验记录</h2><p>按真实核验材料展示结论；机器原判定保持不变。</p></div><div className="verification-filters"><label>模型<span className="model-select" style={swatch(Object.keys(targets).indexOf(model))}><select aria-label="模型" value={model} onChange={event => { setModel(event.target.value); setExpanded(null); }}><option value="all">全部模型</option>{Object.keys(targets).map((id, index) => <option key={id} value={id} className="model-option" style={swatch(index)}>{modelName(id)}</option>)}</select></span></label><label>核验状态<select aria-label="核验状态" value={status} onChange={event => { setStatus(event.target.value); setExpanded(null); }}><option value="all">全部状态</option>{Object.entries(statusLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label></div></div>
+      <div className="verification-section-heading"><div><h2 id="verification-records-title" data-outline="核验记录">核验记录</h2><p>按真实核验材料展示结论；机器原判定保持不变。</p></div><div className="verification-filters"><label>模型<span className="model-select" style={swatch(Object.keys(targets).indexOf(model))}><select aria-label="模型" value={model} onChange={event => { setModel(event.target.value); setExpanded(null); }}><option value="all">全部模型</option>{Object.keys(targets).map((id, index) => <option key={id} value={id} className="model-option" style={swatch(index)}>{modelName(id)}</option>)}</select></span></label><label>核验状态<select aria-label="核验状态" value={status} onChange={event => { setStatus(event.target.value); setExpanded(null); }}><option value="all">全部状态</option>{Object.entries(statusLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label></div></div>
       <div className="verification-table-scroll"><table className="verification-table"><caption className="verification-visually-hidden">预选回答的人工核验记录</caption><thead><tr><th scope="col">模型</th><th scope="col">问题</th><th scope="col">核验重点</th><th scope="col">状态</th><th scope="col">详情</th></tr></thead>{filtered.map(record => {
         const key = `${record.modelId}:${record.rowIndex}`;
         const detailId = `verification-detail-${Object.keys(targets).indexOf(record.modelId)}-${record.rowIndex}`;
@@ -211,8 +210,8 @@ export function EvaluationVerificationView({ result, source, reviewBundle = revi
       })}</table></div>{filtered.length === 0 && <p className="verification-filter-empty" role="status">没有符合筛选条件的核验记录。</p>}
     </section>
     <HistoricalFailureCase/>
-    <section className="verification-archive" aria-labelledby="verification-archive-title"><h2 id="verification-archive-title">依据档案</h2><div className="verification-checks"><section><h3>门禁规则核对</h3><CheckStatus check={bundle.gateRuleReview} gate/><p>依据原始首个有效模型的两项正向指标与保存阈值。阈值为现有配置，尚无业务校准证明。</p></section><section><h3>快照展示重现</h3><CheckStatus check={bundle.reproduction.snapshotReplay}/><p>记录是否按说明在干净环境打开同一快照。</p></section><section><h3>真实模型复跑</h3><CheckStatus check={bundle.reproduction.modelRerun}/><p>记录是否重新调用模型验证，不由快照加载推定。</p></section></div>
-      <details className="verification-provenance"><summary>来源与适用边界</summary><dl><div><dt>快照版本</dt><dd>{bundle.snapshotVersion}</dd></div><div><dt>原运行时间</dt><dd>{textValue(run.timestamp)}</dd></div><div><dt>原文档</dt><dd>{textValue(run.doc_name)}</dd></div><div><dt>快照 SHA-256</dt><dd className="verification-hash">{bundle.snapshotSha256}</dd></div></dl><p>文件一致性只说明材料对应，不表示判定正确。原始门禁说明未记录；历史裁判模型版本、提示词版本和运行环境信息不完整，不补写推测。</p><p>引用出现在检索原文中，不等于原文足以支持陈述。空逐句记录不代表没有幻觉。其他运行的案例不并入本快照。</p></details>
+    <section className="verification-archive" aria-labelledby="verification-archive-title"><h2 id="verification-archive-title" data-outline="依据档案">依据档案</h2><div className="verification-checks"><section><h3>门禁规则核对</h3><CheckStatus check={bundle.gateRuleReview} gate/><p>依据原始首个有效模型的两项正向指标与保存阈值。</p></section><section><h3>快照展示重现</h3><CheckStatus check={bundle.reproduction.snapshotReplay}/><p>记录是否按说明在干净环境打开同一快照。</p></section><section><h3>真实模型复跑</h3><CheckStatus check={bundle.reproduction.modelRerun}/><p>记录是否重新调用模型验证。</p></section></div>
+      <details className="verification-provenance"><summary>来源与适用边界</summary><dl><div><dt>快照版本</dt><dd>{bundle.snapshotVersion}</dd></div><div><dt>原运行时间</dt><dd>{textValue(run.timestamp)}</dd></div><div><dt>原文档</dt><dd>{textValue(run.doc_name)}</dd></div><div><dt>快照 SHA-256</dt><dd className="verification-hash">{bundle.snapshotSha256}</dd></div></dl></details>
     </section>
   </div>;
 }

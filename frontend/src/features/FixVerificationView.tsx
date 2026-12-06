@@ -52,7 +52,6 @@ function Subject() {
   return <section className="audit-subject" aria-label="对照对象">
     <div><span className="audit-kicker">对照对象</span><p>{`25 题正式运行 · 存款保险条例节选 · 请求配置 ${data.model}`}</p></div>
     <div><span className="audit-kicker">两次运行</span><p>{`${BEFORE_DATE} 基线 → ${AFTER_DATE} 修复后，同题、同资料、同门槛`}</p></div>
-    <p className="audit-note">本页数据由 tools/competition/build_fix_fixture.py 从三份归档生成：核对文件哈希，逐题重算正向均值、回放门禁，并由调用记录重算留出题结果。不改门禁，也不改判任何已记录的结论。</p>
   </section>;
 }
 
@@ -63,8 +62,8 @@ function Story() {
   const threshold = formal.thresholds.faithfulness;
   const otherChanges = data.code.changed.filter((path) => path !== 'backend/services/answering.py');
   return <section className="audit-panel" aria-labelledby="fx-story-title">
-    <div className="audit-panel-head"><div><h2 id="fx-story-title">从拦下到放行</h2>
-      <p>门禁先拦下了一次运行；回查拒答后调整问答提示词，再用相同题目、资料与门槛重跑。另有源码变化，不能据此确认单一原因。</p></div>
+    <div className="audit-panel-head"><div><h2 id="fx-story-title" data-outline="修复过程">从拦下到放行</h2>
+      <p>门禁先拦下了一次运行；回查拒答后调整问答提示词，再用相同题目、资料与门槛重跑。另有源码变化。</p></div>
       <Chip tone="success">{'FAIL → PASS'}</Chip></div>
     <ol className="fx-story">
       <li className="fx-story-step fx-story-step--blocked"><strong>门禁拦下</strong><span>{`${BEFORE_DATE} · 正向忠实度 ${before.posFaithfulness} < ${threshold}，FAIL`}</span></li>
@@ -102,7 +101,7 @@ function GateRun({ label, date, gate }: { label: string; date: string; gate: Gat
 function GatePanel() {
   const { before, after } = formal.gate;
   return <section className="audit-panel" aria-labelledby="fx-gate-title">
-    <div className="audit-panel-head"><div><h2 id="fx-gate-title" tabIndex={-1} className="workspace-focus-target">门禁两次的结论</h2>
+    <div className="audit-panel-head"><div><h2 id="fx-gate-title" tabIndex={-1} className="workspace-focus-target" data-outline="两次门禁">门禁两次的结论</h2>
       <p>点是正向忠实度，色带是按题有放回重抽 2 万次得到的 95% 区间，虚线是门槛。两次结论都由正式的门禁代码离线回放，与归档记录一致。</p></div></div>
     <ul className="fx-runs">
       <GateRun label="修复前" date={`${BEFORE_DATE} 基线`} gate={before}/>
@@ -114,7 +113,7 @@ function GatePanel() {
       <div><dt>答案正确性（25 题平均）</dt><dd>{`${before.answerCorrectness} → ${after.answerCorrectness}`}</dd></div>
       <div><dt>逐题回归对比</dt><dd>{formal.regression.status}<small>{`上下文精度：${formal.regression.contextPrecisionStatus}`}</small></dd></div>
     </dl>
-    <p className="fx-callout"><Icon name="alert" size={15}/><span>{`两次的区间都跨过 ${formal.thresholds.faithfulness}：FAIL 和 PASS 都是「证据不足」。门禁照规则放行，不等于确定达标；20 道正向题样本小，再跑一次结论可能不同。`}</span></p>
+    <p className="fx-callout"><Icon name="alert" size={15}/><span>{`两次的区间都跨过 ${formal.thresholds.faithfulness}：FAIL 和 PASS 都是「证据不足」。20 道正向题样本小，再跑一次结论可能不同。`}</span></p>
   </section>;
 }
 
@@ -146,7 +145,7 @@ function QuestionRow({ row }: { row: Row }) {
         <div><span className="audit-kicker">{`修复前回答 · ${BEFORE_DATE}`}</span><p>{row.before.answer}</p></div>
         <div><span className="audit-kicker">{`修复后回答 · ${AFTER_DATE}`}</span><p>{row.after.answer}</p></div>
       </div>
-      {row.sameAnswer && <p className="audit-note">{row.change === 'judge_only' ? `两次回答逐字相同，忠实度却从 ${score(row.before.faithfulness)} 变为 ${score(row.after.faithfulness)}；这是两次归档的 Ragas 分数差别，不能据此单独确认原因。` : '两次回答逐字相同。'}</p>}
+      {row.sameAnswer && <p className="audit-note">{row.change === 'judge_only' ? `两次回答逐字相同，忠实度却从 ${score(row.before.faithfulness)} 变为 ${score(row.after.faithfulness)}；这是两次归档的 Ragas 分数差别。` : '两次回答逐字相同。'}</p>}
       {!row.after.refusal && trace.statements > 0 && <p className="audit-note">{`修复后逐句核对 ${trace.statements} 句：与资料矛盾 ${trace.factErrors} 句，资料中找不到依据 ${trace.fabrications} 句。`}</p>}
     </div>
   </details></li>;
@@ -160,7 +159,7 @@ function Questions() {
   const dropRow = drop && formal.rows.find((row) => row.id === drop.id);
   const judgeOnly = formal.rows.filter((row) => row.change === 'judge_only');
   return <section className="audit-panel" aria-labelledby="fx-questions-title">
-    <div className="audit-panel-head"><div><h2 id="fx-questions-title" tabIndex={-1} className="workspace-focus-target">逐题对照</h2>
+    <div className="audit-panel-head"><div><h2 id="fx-questions-title" tabIndex={-1} className="workspace-focus-target" data-outline="逐题对照">逐题对照</h2>
       <p>同一道题，两次运行的回答并排。分数是该题的忠实度：回答拆成陈述后，有原文支持的占比；拒答按 0 计。点开一行看两次回答原文。</p></div>
       <div className="fx-filter" role="group" aria-label="显示范围">
         <button type="button" aria-pressed={notableOnly} onClick={() => setNotableOnly(true)}>{`有变化或未修好 ${NOTABLE.length} 题`}</button>
@@ -178,18 +177,17 @@ function Questions() {
     <div className="fx-list-head" aria-hidden="true"><span>题</span><span>题型</span><span>问题</span><span>修复前</span><span/><span>修复后</span><span>变化</span></div>
     <ul className="fx-list">{rows.map((row) => <QuestionRow key={row.id} row={row}/>)}</ul>
     <p className="audit-note">{`正向题平均变化 ${signed(regression.meanDelta)}：被纠正的 ${contribution.correctedIds.join('、')} 贡献 ${signed(contribution.corrected)}，其余 ${contribution.restCount} 题合计 ${signed(contribution.rest)}。逐题变化的 95% 区间 ${regression.interval[0]}–${regression.interval[1]}，包含 0。`}</p>
-    <p className="audit-note">{`${judgeOnly.map((row) => `${row.id} 两次回答逐字相同，分数 ${score(row.before.faithfulness)} → ${score(row.after.faithfulness)}`).join('；')}${dropRow ? `；${dropRow.id} 两次回答只差「规定」两字，分数 ${score(dropRow.before.faithfulness)} → ${score(dropRow.after.faithfulness)}` : ''}。这些相同或近似回答在两次归档中的 Ragas 分数不同，不能据此单独确认原因。`}</p>
+    <p className="audit-note">{`${judgeOnly.map((row) => `${row.id} 两次回答逐字相同，分数 ${score(row.before.faithfulness)} → ${score(row.after.faithfulness)}`).join('；')}${dropRow ? `；${dropRow.id} 两次回答只差「规定」两字，分数 ${score(dropRow.before.faithfulness)} → ${score(dropRow.after.faithfulness)}` : ''}。这些相同或近似回答在两次归档中的 Ragas 分数不同。`}</p>
   </section>;
 }
 
 function Heldout() {
   const held = data.heldout;
-  const documentNames: Record<string, string> = { deposit: '存款保险', disclosure: '政府信息公开' };
   const falsePremise = held.groups.find((g) => g.id === 'false_premise')!;
   const exception = held.notFullySupported[0];
   return <section className="audit-panel" aria-labelledby="fx-heldout-title">
-    <div className="audit-panel-head"><div><h2 id="fx-heldout-title" tabIndex={-1} className="workspace-focus-target">换一批新题再验证</h2>
-      <p>{`正式运行的 25 题正是发现问题的那批题，在它们上面通过不能排除过拟合。留出题是另写的 ${held.questions} 道新题，覆盖${held.documents.map((name) => documentNames[name] ?? name).join('、')}两份法规节选；同一模型、同一批资料，修复前后两组提示词只差这一句，严格对照。`}</p></div>
+    <div className="audit-panel-head"><div><h2 id="fx-heldout-title" tabIndex={-1} className="workspace-focus-target" data-outline="新题验证">换一批新题再验证</h2>
+      <p>{`留出题是另写的 ${held.questions} 道新题，两组提示词只差这一句。`}</p></div>
       <Chip tone="success">{`${falsePremise.passBefore} / ${falsePremise.questions} → ${falsePremise.passAfter} / ${falsePremise.questions}`}</Chip></div>
     <div className="audit-table-scroll"><table className="fx-heldout">
       <thead><tr><th scope="col">题型</th><th scope="col">题数</th><th scope="col">通过的标准</th><th scope="col">修复前通过</th><th scope="col">修复后通过</th><th scope="col">变好的题</th><th scope="col">变差</th></tr></thead>
@@ -207,7 +205,7 @@ function Heldout() {
       <div><dt>费用（按归档时单价估算）</dt><dd>{`约 ¥${held.usage.costCny.toFixed(2)}`}</dd></div>
     </dl>
     {exception && <p className="audit-note">{`修复后唯一没做到「全部陈述有依据」的是 ${exception.id}：「${exception.statements.join('」「')}」被判为资料中找不到依据。这句在否定题目的错误前提，资料里确实没有直接这样写；按逐句核对的规则照实计入。`}</p>}
-    <p className="audit-note">{`实际返回模型 ${returnedModelText(held.returnedModels)}，温度 ${held.model.temperature}，一次运行。留出题不算 Ragas 指标，不给门禁结论。`}</p>
+    <p className="audit-note">{`实际返回模型 ${returnedModelText(held.returnedModels)}，温度 ${held.model.temperature}，一次运行。`}</p>
     <Source path={`${data.source.heldout.path}/README.md`}>留出题报告</Source>
   </section>;
 }
@@ -216,7 +214,7 @@ function Limits() {
   const stillRefused = formal.rows.filter((row) => row.change === 'still_refused').map((row) => row.id);
   const rerun = data.judgeRerun;
   return <section className="audit-panel" aria-labelledby="fx-limits-title">
-    <div className="audit-panel-head"><div><h2 id="fx-limits-title">这份对照不能说明什么</h2></div></div>
+    <div className="audit-panel-head"><div><h2 id="fx-limits-title" data-outline="适用范围">这份对照不能说明什么</h2></div></div>
     <ul className="fx-limits">
       <li><strong>PASS 依赖裁判。</strong>{`本页两次回答与裁判的请求配置均为 ${data.model}，请求名不确认实际响应身份。同一修复版本换 ${rerun.judgeModel} 作裁判重跑，正向忠实度 ${rerun.gate.posFaithfulness}，门禁 FAIL；${rerun.samePositive} 道回答逐字相同的正向题，平均分 ${rerun.samePositiveSelf} → ${rerun.samePositiveJudge}。`}<Source path={`${data.source.judge.path}/README.md`}>独立裁判复核</Source></li>
       <li><strong>25 题是发现问题的同一批题。</strong>留出题是新题，但只有 24 道，符号检验没有达到 0.05。</li>
@@ -230,8 +228,8 @@ function Limits() {
 
 function Reproduce() {
   return <section className="audit-panel" aria-labelledby="fx-reproduce-title">
-    <div className="audit-panel-head"><div><h2 id="fx-reproduce-title">自己复核</h2>
-      <p>四条命令都离线运行，不调用模型、不需要密钥：前两条用正式门禁分别回放原运行与修复后的结果（修复后逐题对比基线），后两条核对本页数字与原文能否由归档重新算出。</p></div></div>
+    <div className="audit-panel-head"><div><h2 id="fx-reproduce-title" data-outline="复核方法">自己复核</h2>
+      <p>四条命令离线回放门禁并核对本页数字。</p></div></div>
     <pre className="fx-commands"><code>{REPLAY.map((line) => line.command).join('\n')}</code></pre>
     <div className="fx-sources">
       <Source path={`${data.source.baseline.path}/README.md`}>{`${BEFORE_DATE} 正式运行`}</Source>

@@ -6,6 +6,8 @@ import { evaluate } from '../api/client';
 import { downloadEvaluationRecord, downloadRecordJson } from '../api/evaluations';
 import { importInput } from '../api/inputFiles';
 import { sessionHeaders } from '../api/session';
+import { createImprovement, downloadImprovement, verifyImprovement } from '../api/answerImprovement';
+import { webcrypto } from 'node:crypto';
 import { ModelsView } from '../features/ModelsView';
 import { WorkspaceView } from '../features/WorkspaceView';
 import { initialConfig, runReducer, initialRunState, toRequest, validateConfig } from '../state';
@@ -155,5 +157,28 @@ describe('BYOK single POST and session isolation', () => {
     const record: EvaluationRecord = { schema_version: 1, id, created_at: '2026-11-02', source: 'evaluation', request: toRequest(config), result: demo.result, report_html: null, chart_png_base64: null, artifact_warnings: [] };
     requests.mockResolvedValueOnce(response(record)); await downloadEvaluationRecord(id);
     expect(requests.mock.calls.every(([, init]) => init?.headers['X-VeriScope-Session'] === sessionHeaders()['X-VeriScope-Session'])).toBe(true);
+  });
+
+  it('keeps numeric candidate creation, verification and byte-preserving download in the same session', async () => {
+    const improvementId = 'b'.repeat(32);
+    const candidate = { schema_version: 1, id: improvementId, parent_record_id: id, model_name: model.name,
+      scope: 'single-quantity-literal-v1', original_gate: { passed: false, message: '原始失败' }, bindings: {},
+      counts: { total_rows: 0, changed_rows: 0, verified_rows: 0, no_candidate_rows: 0, review_rows: 0 },
+      items: [], rescoring: { status: 'not_run', result: null } };
+    requests.mockResolvedValueOnce(response(candidate)).mockResolvedValueOnce(response({ schema_version: 1,
+      improvement_id: improvementId, status: 'verified', checks: [], items: [], semantic_evaluation: 'NOT_EVALUATED',
+      rescoring: { status: 'not_run', result: null } })).mockResolvedValueOnce(response(candidate));
+    vi.stubGlobal('crypto', webcrypto);
+    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: vi.fn(() => 'blob:candidate'), revokeObjectURL: vi.fn() }));
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    await createImprovement(id, model.name);
+    await verifyImprovement(improvementId);
+    expect(await downloadImprovement(improvementId)).toEqual({ sha256: expect.stringMatching(/^[a-f0-9]{64}$/), size: expect.any(Number) });
+    expect(requests.mock.calls.map(([url]) => url)).toEqual([
+      `/api/evaluations/${id}/improvements`, `/api/improvements/${improvementId}/verify`, `/api/improvements/${improvementId}`,
+    ]);
+    expect(requests.mock.calls.every(([, init]) => init?.headers['X-VeriScope-Session'] === sessionHeaders()['X-VeriScope-Session'])).toBe(true);
+    expect(JSON.parse(requests.mock.calls[0][1].body)).toEqual({ model_name: model.name });
+    expect(JSON.stringify(requests.mock.calls)).not.toContain(key);
   });
 });

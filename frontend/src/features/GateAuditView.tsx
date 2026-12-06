@@ -19,9 +19,9 @@ function Chip({ tone, children }: { tone: Tone; children: ReactNode }) {
   return <span className={`audit-chip audit-chip--${tone}`}>{children}</span>;
 }
 
-function Question({ id, index, title, verdict, tone, source, children }: { id: string; index: string; title: string; verdict: string; tone: Tone; source: { label: string; path: string }; children: ReactNode }) {
+function Question({ id, index, title, navLabel, verdict, tone, source, children }: { id: string; index: string; title: string; navLabel: string; verdict: string; tone: Tone; source: { label: string; path: string }; children: ReactNode }) {
   return <article className={`audit-question audit-question--${tone}`} aria-labelledby={`${id}-title`}>
-    <header><span className="audit-index" aria-hidden="true">{index}</span><h3 id={`${id}-title`}>{title}</h3><Chip tone={tone}>{verdict}</Chip></header>
+    <header><span className="audit-index" aria-hidden="true">{index}</span><h3 id={`${id}-title`} data-outline={navLabel}>{title}</h3><Chip tone={tone}>{verdict}</Chip></header>
     <div className="audit-question-body">{children}</div>
     <a className="audit-source" href={sourceLink(source.path)} target="_blank" rel="noopener noreferrer"><Icon name="file" size={13}/>{source.label}</a>
   </article>;
@@ -37,7 +37,7 @@ function Scale({ label, threshold, children, marker = true, axis = true }: { lab
 
 function Recompute() {
   const r = audit.recompute;
-  return <Question id="audit-recompute" index="①" title="门禁结论能不能复算？" verdict="可精确重现" tone="success" source={{ label: '逐句判定重算 · 门禁回放', path: 'docs/gate-replay.md' }}>
+  return <Question id="audit-recompute" navLabel="复算结论" index="①" title="门禁结论能不能复算？" verdict="可精确重现" tone="success" source={{ label: '逐句判定重算 · 门禁回放', path: 'docs/gate-replay.md' }}>
     <ol className="audit-flow" aria-label="复算步骤">
       <li><strong>{r.statements}</strong><span>句逐句判定</span></li>
       <li><strong>{r.questions}</strong><span>道正向题得分</span></li>
@@ -49,7 +49,7 @@ function Recompute() {
       <div><dt>门禁函数离线回放</dt><dd>{gateLabel(r.replayedPassed)}</dd></div>
       <div><dt>归档门禁</dt><dd>{gateLabel(r.recordedPassed)}</dd></div>
     </dl>
-    <p className="audit-note">{`${r.supported} / ${r.statements} 句判为原文支持；${r.refusals} 道拒答题按 0 计。不调用模型，几秒内离线完成。`}</p>
+    <p className="audit-note">{`${r.supported} / ${r.statements} 句判为原文支持；${r.refusals} 道拒答题按 0 计。`}</p>
   </Question>;
 }
 
@@ -57,7 +57,7 @@ function Judges() {
   const { runs, noise } = audit.judges;
   const faith = noise.faithfulness;
   const threshold = audit.recompute.thresholds.faithfulness;
-  return <Question id="audit-judges" index="②" title="换一个裁判，结论会变吗？" verdict={`${runs.length} 次均为 ${gateLabel(false)}`} tone="success" source={{ label: '独立裁判对照归档', path: 'docs/judge-comparison.md' }}>
+  return <Question id="audit-judges" navLabel="更换裁判" index="②" title="换一个裁判，结论会变吗？" verdict={`${runs.length} 次均为 ${gateLabel(false)}`} tone="success" source={{ label: '独立裁判对照归档', path: 'docs/judge-comparison.md' }}>
     <ul className="audit-bars" aria-label="三次裁判的正向忠实度">{runs.map((run, index) => <li key={run.key}>
       <span>{run.label}</span>
       <Scale label={`${run.label} 正向忠实度 ${percent(run.posFaithfulness)}，门禁 ${gateLabel(run.passed)}`} threshold={threshold} marker={index === 0} axis={index === runs.length - 1}><i className="audit-bar" style={position(run.posFaithfulness)}/></Scale>
@@ -67,7 +67,7 @@ function Judges() {
       <div><dt>逐题平均差 · 同裁判重判</dt><dd>{faith.sameJudge}</dd></div>
       <div><dt>逐题平均差 · 换裁判</dt><dd>{faith.crossJudge}<small>{`约 ${(faith.crossJudge / faith.sameJudge).toFixed(1)} 倍`}</small></dd></div>
     </dl>
-    <p className="audit-note">{`跨过 0.8 的题：同裁判 ${faith.crossingSameJudge} 道，换裁判 ${faith.crossingCrossJudge} 道。同裁判重判的波动也是回归对比的噪声底线。`}</p>
+    <p className="audit-note">{`跨过 0.8 的题：同裁判 ${faith.crossingSameJudge} 道，换裁判 ${faith.crossingCrossJudge} 道。`}</p>
   </Question>;
 }
 
@@ -76,7 +76,7 @@ function Sensitivity() {
   const variants = [...new Map(cells.map((cell) => [cell.variant, cell])).values()];
   const judges = [...new Map(cells.map((cell) => [cell.judge, cell.judgeLabel])).entries()];
   const cell = (judge: string, variant: string) => cells.find((item) => item.judge === judge && item.variant === variant)!;
-  return <Question id="audit-sensitivity" index="③" title="证据变了，裁判会跟着变吗？" verdict={`${totals.matches} / ${totals.planned} 符合预期`} tone="success" source={{ label: '证据敏感性实验档案', path: 'docs/competition/judge-sensitivity/README.md' }}>
+  return <Question id="audit-sensitivity" navLabel="更换证据" index="③" title="证据变了，裁判会跟着变吗？" verdict={`${totals.matches} / ${totals.planned} 符合预期`} tone="success" source={{ label: '证据敏感性实验档案', path: 'docs/competition/judge-sensitivity/README.md' }}>
     <table className="audit-matrix">
       <caption>{`${statements} 条固定陈述，只改变提供给裁判的证据`}</caption>
       <thead><tr><th scope="col">证据条件</th><th scope="col">预期</th>{judges.map(([id, label]) => <th key={id} scope="col">{label}</th>)}</tr></thead>
@@ -87,7 +87,7 @@ function Sensitivity() {
         </td>; })}
       </tr>)}</tbody>
     </table>
-    <p className="audit-note">{`${totals.valid} 个有效判定中 ${totals.matches} 个符合作者确认的预期；${totals.parseErrors} 条解析失败未计入，原始返回保留待人工解释。`}</p>
+    <p className="audit-note">{`${totals.valid} 个有效判定中 ${totals.matches} 个符合预期。`}</p>
   </Question>;
 }
 
@@ -97,7 +97,7 @@ function Certainty() {
     { key: 'faithfulness', label: '正向忠实度', metric: metrics.faithfulness, threshold: thresholds.faithfulness },
     { key: 'context_precision', label: '正向上下文精度', metric: metrics.context_precision, threshold: thresholds.context_precision },
   ];
-  return <Question id="audit-certainty" index="④" title="这个 FAIL 有多确定？" verdict="保守拦截" tone="warning" source={{ label: '结论确定性分析', path: 'tools/competition/gate_uncertainty.py' }}>
+  return <Question id="audit-certainty" navLabel="结论把握" index="④" title="这个 FAIL 有多确定？" verdict="保守拦截" tone="warning" source={{ label: '结论确定性分析', path: 'tools/competition/gate_uncertainty.py' }}>
     <ul className="audit-intervals">{rows.map(({ key, label, metric, threshold }) => {
       const [low, high] = metric.bootstrap95;
       return <li key={key}>
@@ -108,7 +108,7 @@ function Certainty() {
         <p>{`${percent(metric.mean)}，95% 区间 ${percent(low)}–${percent(high)}；重抽均值达到门槛 ${percent(metric.shareOfResamplesAtOrAboveThreshold)}`}</p>
       </li>;
     })}</ul>
-    <p className="audit-note">{`按题有放回重抽 ${resamples} 次。区间跨过门槛：门禁照常拦截，但这是保守拦截，不是「确定不达标」；分析不用于改判。`}</p>
+    <p className="audit-note">{`按题重抽 ${resamples} 次，区间跨过门槛。`}</p>
   </Question>;
 }
 
@@ -116,11 +116,11 @@ function SelfCheck() {
   const { items, path } = audit.properties;
   const m = audit.mutation;
   return <section className="audit-panel" aria-labelledby="audit-selfcheck-title">
-    <div className="audit-panel-head"><div><h2 id="audit-selfcheck-title">门禁代码本身对不对</h2><p>{`四问审计门禁的结论；这里检验门禁代码 ${m.target}。检验只新增测试，门禁代码未改。`}</p></div></div>
+    <div className="audit-panel-head"><div><h2 id="audit-selfcheck-title" data-outline="代码自检">门禁代码本身对不对</h2><p>{`检验门禁代码 ${m.target} 本身。`}</p></div></div>
     <div className="audit-selfcheck">
       <div className="audit-properties">
         <h3>{`性质测试 · ${items.length} 条`}</h3>
-        <p className="audit-note">Hypothesis 自动生成大量输入，检查对所有输入都应成立的规则；固定随机序列，结果可复现。</p>
+        <p className="audit-note">Hypothesis 自动生成大量输入，检查对所有输入都应成立的规则。</p>
         <ol aria-label="门禁性质">{items.map((item) => <li key={item.test} title={item.test}><Icon name="check" size={14}/><span>{item.description}</span></li>)}</ol>
         <a className="audit-source" href={sourceLink(path)} target="_blank" rel="noopener noreferrer"><Icon name="file" size={13}/>{path}</a>
       </div>
@@ -139,7 +139,7 @@ function SelfCheck() {
             <td><code>{s.original}</code><code className="audit-mutated">{s.mutated}</code><p>{s.note}</p></td>
           </tr>)}</tbody>
         </table>
-        <p className="audit-note">{`${m.tool} · ${m.date} ${m.environment} · 跳过 ${m.disabledMutationTypes.join(' / ')} 类变异。归档对应 gate.py SHA-256 ${m.targetSha256.slice(0, 12)}…，门禁代码改动后本页数据拒绝生成；CI 在门禁代码变动时于 Linux 重跑。`}</p>
+        <p className="audit-note">{`${m.tool} · ${m.date}`}</p>
         <a className="audit-source" href={sourceLink(m.source.path)} target="_blank" rel="noopener noreferrer"><Icon name="file" size={13}/>mutmut 原始报告</a>
       </div>
     </div>
@@ -149,8 +149,8 @@ function SelfCheck() {
 function Regression() {
   const r = audit.regression;
   return <section className="audit-panel" aria-labelledby="audit-regression-title">
-    <div className="audit-panel-head"><div><h2 id="audit-regression-title">回归对比样例：这次比上次差了吗</h2>
-      <p>{`两次同题 5 题预跑：门禁 ${gateLabel(r.baselinePassed)} → ${gateLabel(r.candidatePassed)}。逐题配对后没有确定退步，CI 中只提示、不因此拦截。`}</p></div>
+    <div className="audit-panel-head"><div><h2 id="audit-regression-title" data-outline="版本对比">回归对比样例：这次比上次差了吗</h2>
+      <p>{`两次同题 5 题预跑：门禁 ${gateLabel(r.baselinePassed)} → ${gateLabel(r.candidatePassed)}。逐题配对后没有确定退步。`}</p></div>
       <Chip tone={r.confirmed ? 'danger' : 'warning'}>{r.confirmed ? '确定退步' : '无确定退步'}</Chip></div>
     <div className="audit-table-scroll"><table className="audit-regression">
       <thead><tr><th scope="col">指标</th><th scope="col">基线</th><th scope="col">本次</th><th scope="col">配对题数</th><th scope="col">逐题平均变化</th><th scope="col">95% 区间</th><th scope="col">判定</th></tr></thead>
@@ -160,7 +160,7 @@ function Regression() {
         <td><Chip tone={metric.status === '确定退步' ? 'danger' : metric.status === '可能退步' ? 'warning' : 'success'}>{metric.status}</Chip></td>
       </tr>)}</tbody>
     </table></div>
-    <p className="audit-note">{`按题重抽 ${r.resamples} 次。「确定退步」= 区间整体低于 0，且下降超过同一裁判重判的波动，才会拦截。本例可配对的题只有 3–4 道，区间很宽，仅作演示。`}</p>
+    <p className="audit-note">{`按题重抽 ${r.resamples} 次；区间整体低于 0 且超过重判波动，才判为确定退步。`}</p>
     <a className="audit-source" href={sourceLink('docs/gate-replay.md')} target="_blank" rel="noopener noreferrer"><Icon name="file" size={13}/>门禁回放与回归对比说明</a>
   </section>;
 }
@@ -176,8 +176,8 @@ function Attribution() {
   const lossLabel = (category: string) => (category === '正常' ? '其余题未满分' : category);
   const premise = a.flagged.length > 0 && a.flagged.every((q) => /^不(对|是|支持)/.test(q.groundTruth));
   return <section className="audit-panel" aria-labelledby="audit-attribution-title">
-    <div className="audit-panel-head"><div><h2 id="audit-attribution-title">失败归因：该修检索还是生成</h2>
-      <p>门禁只回答能不能放行。这里按逐题指标，把正向忠实度离满分的差距拆到检索与生成两段；只读已有指标，不调用模型，不影响裁决。</p></div>
+    <div className="audit-panel-head"><div><h2 id="audit-attribution-title" data-outline="失败原因">失败归因：该修检索还是生成</h2>
+      <p>把正向忠实度离满分的差距拆到检索与生成两段。</p></div>
       {a.primaryStage && <Chip tone="warning">{`主要在${a.primaryStage}`}</Chip>}</div>
     <div className="audit-split" role="img" aria-label={`正向忠实度 ${percent(score)}；${losses.map(([c, loss]) => `${lossLabel(c)} 拉低 ${percent(loss)}`).join('，')}；门槛 ${percent(threshold)}`}>
       <div className="audit-split-track">
@@ -206,10 +206,10 @@ function Attribution() {
       </tr>)}</tbody>
     </table></div>
     <p className="audit-note">{premise
-      ? `${a.flagged.length} 道题的参考答案都是「不对 / 不支持」：问题带错误前提，所需原文已检索到，但问答提示词只给了「无法回答」一个出口，模型没有依据原文纠正前提。它们合计拉低正向忠实度 ${percent(a.generationLoss)}，是这次 FAIL 的主要来源。`
+      ? `${a.flagged.length} 道错误前提题：原文已检索到，模型却拒答，合计拉低正向忠实度 ${percent(a.generationLoss)}，是这次 FAIL 的主要来源。`
       : `检索造成的差距 ${decimal(a.retrievalLoss)}，生成造成的差距 ${decimal(a.generationLoss)}。`}</p>
     {a.advice.map((item) => <p key={item.category} className="audit-note"><strong>{`${item.category}：`}</strong>{item.advice}</p>)}
-    <p className="audit-note">{`判定依据：召回 < ${a.floors.recall} 为检索未找全，精度 < ${a.floors.precision} 为排序差，检索正常而忠实度 < ${a.floors.faithfulness} 时再区分拒答与无依据。阈值是诊断经验值，不是门禁阈值。`}</p>
+    <p className="audit-note">{`判定依据：召回 < ${a.floors.recall} 为检索未找全，精度 < ${a.floors.precision} 为排序差，检索正常而忠实度 < ${a.floors.faithfulness} 时再区分拒答与无依据。`}</p>
     <a className="audit-source" href={sourceLink('docs/gate-replay.md')} target="_blank" rel="noopener noreferrer"><Icon name="file" size={13}/>失败归因说明（门禁回放文档）</a>
   </section>;
 }
@@ -233,8 +233,8 @@ function External() {
       result: `只给出错误答案 ${cf.onlyFake} 题，逐句核对标出 ${cf.onlyFakeFlagged} 题；其余照抄资料的判为有依据` },
   ];
   return <section className="audit-panel" aria-labelledby="audit-external-title">
-    <div className="audit-panel-head"><div><h2 id="audit-external-title">外部基准：逐句核对本身准不准</h2>
-      <p>{`逐句核对是平台的核心功能（门禁分数则来自 Ragas 忠实度的另一次逐条判定）。用两个公开、带人工标注的中文数据集检验逐句核对：ANAH 逐句幻觉标注 ${anah.sentences} 句，RGB 新闻问答 ${rgb.noise.items + rgb.reject.items + rgb.counterfactual.items} 题。直接调用生产代码，${e.requests} 次请求一次跑完，不重试；按返回用量估算 ¥${e.usage.estimatedCostCny.toFixed(2)}（授权预算 ¥${e.budgetCny}）。`}</p></div>
+    <div className="audit-panel-head"><div><h2 id="audit-external-title" data-outline="外部基准">外部基准：逐句核对本身准不准</h2>
+      <p>{`用两个公开、带人工标注的中文数据集检验逐句核对：ANAH ${anah.sentences} 句，RGB 新闻问答 ${rgb.noise.items + rgb.reject.items + rgb.counterfactual.items} 题。`}</p></div>
       <Chip tone="success">{`幻觉召回 ${percent(b.recall ?? 0)}`}</Chip></div>
     <div className="audit-external">
       <div className="audit-external-col">
@@ -253,7 +253,7 @@ function External() {
               return <td key={key} className={hit ? 'audit-confusion--hit' : flagged ? 'audit-confusion--near' : value ? 'audit-confusion--miss' : undefined}>{value}</td>; })}
           </tr>)}</tbody>
         </table>
-        <p className="audit-note">{`有幻觉 = 矛盾或无依据，即只区分支持与否。等量抽样会抬高精确率：按可抽样句子中 ${percent(adjusted.prevalence)} 有幻觉折算，约为 ${decimal(adjusted.precision)}。人工判无幻觉的句子有 ${percent(1 - (b.specificity ?? 0))} 被判无依据，多为概括、评价性表述：核对比人工更严。`}</p>
+        <p className="audit-note">{`有幻觉 = 矛盾或无依据。按实际比例折算，精确率约 ${decimal(adjusted.precision)}；核对比人工更严。`}</p>
       </div>
       <div className="audit-external-col">
         <h3>RGB · 新闻领域三种证据条件</h3>
@@ -261,10 +261,9 @@ function External() {
           <div className="audit-interval-head"><span>{c.title}<small>{c.detail}</small></span><Chip tone={c.tone}>{c.verdict}</Chip></div>
           <p>{c.result}</p>
         </li>)}</ul>
-        <p className="audit-note">逐句核对检查回答与证据是否一致，不检查证据本身对不对：资料写错时，照抄的回答会被判为有依据。被标出的几题，是同批资料里另有矛盾片段，或模型自行加了资料外的说法。这类问题要靠资料来源的可信度检查，不能指望逐句核对。</p>
       </div>
     </div>
-    <p className="audit-note">{`数据集：${e.sources.anah.name}（${e.sources.anah.license}）与 ${e.sources.rgb.name}（${e.sources.rgb.license}），固定版本并核对源文件哈希；仓库只存编号与判定，不转载原文。请求名 ${e.model}，实际模型 ${returned}。单次运行、单一裁判，是抽样检验，不代表总体准确率。`}</p>
+    <p className="audit-note">{`数据集：${e.sources.anah.name}（${e.sources.anah.license}）、${e.sources.rgb.name}（${e.sources.rgb.license}）。模型 ${returned}。`}</p>
     <a className="audit-source" href={sourceLink('docs/competition/external-validation/README.md')} target="_blank" rel="noopener noreferrer"><Icon name="file" size={13}/>外部基准验证档案</a>
   </section>;
 }
@@ -283,14 +282,14 @@ function Calibration() {
   const confusion = h.calibration.confusion;
   const statementName = (s: { caseId: string; statement: number }) => `${s.caseId} 第 ${s.statement} 条`;
   return <section className="audit-panel audit-calibration" aria-labelledby="audit-calibration-title">
-    <div className="audit-panel-head"><div><h2 id="audit-calibration-title">裁判判错校准：把裁判误差也算进区间</h2>
-      <p>{`第四问的区间只计题目抽样，把每条逐句判定都当作正确。裁判会判错，所以区间要同时计入「题目抽样」和「裁判判错」。已有 ${h.annotators.length} 位非作者标完全部 ${h.statements} 条：人工口径跨过门槛，取决于 ${h.unresolved.length} 条未决陈述，按事先写定的口径不下结论，已记录的 FAIL 不改。`}</p></div>
+    <div className="audit-panel-head"><div><h2 id="audit-calibration-title" data-outline="裁判校准">裁判判错校准：把裁判误差也算进区间</h2>
+      <p>{`区间同时计入「题目抽样」和「裁判判错」。${h.annotators.length} 位非作者已标完全部 ${h.statements} 条。`}</p></div>
       <Chip tone="warning">单人标注 · 未下结论</Chip></div>
     <div className="audit-external">
       <section className="audit-external-col" aria-labelledby="audit-calibration-sensitivity">
         <header className="audit-calibration-head">
           <div className="audit-interval-head"><h3 id="audit-calibration-sensitivity">敏感性分析</h3><Chip tone="success">已完成</Chip></div>
-          <p className="audit-calibration-scope">不需要人工标注。只回答结论取决于几条判定，不估计裁判实际判错了多少。</p>
+          <p className="audit-calibration-scope">结论取决于几条判定。</p>
         </header>
         <dl className="audit-facts audit-facts--two">
           <div><dt>门禁裁判口径</dt><dd>{percent(c.judgeValue)}<small>{`${c.judgedSupported} / ${c.statements} 条判为支持`}</small></dd></div>
@@ -299,13 +298,13 @@ function Calibration() {
         <ul className="audit-calibration-list" aria-label="需要改判的陈述">{answered.statements.map((s) => <li key={`${s.caseId}-${s.statement}`}><span>{`${s.caseId} 第 ${s.statement} 条`}</span>{s.text}</li>)}</ul>
         <div className="audit-calibration-notes">
           <p className="audit-note">作答题中判为不支持的只有这 <b className="audit-hl audit-hl--warning">{`${answered.flips} 条`}</b>，要全部改判为支持，均值才恰好到 <b className="audit-hl audit-hl--brand">{percent(answered.after ?? 0)}</b>。</p>
-          <p className="audit-note">{`换成裁判误差的说法：特异度为 ${best.specificity.toFixed(2)} 时，只要灵敏度低于 `}<b className="audit-hl audit-hl--info">{best.sensitivity.toFixed(3)}</b>{`，校正后的点估计就达到门槛（特异度 ${worst.specificity.toFixed(2)} 时为 `}<b className="audit-hl audit-hl--info">{worst.sensitivity.toFixed(3)}</b>）。逐句核对在 ANAH 上测得的灵敏度是 <b className="audit-hl">{sim.judgeRates.q1.toFixed(3)}</b>，但门禁用的是 Ragas 的另一套提示词，不能直接套用。</p>
+          <p className="audit-note">{`换成裁判误差的说法：特异度为 ${best.specificity.toFixed(2)} 时，只要灵敏度低于 `}<b className="audit-hl audit-hl--info">{best.sensitivity.toFixed(3)}</b>{`，校正后的点估计就达到门槛（特异度 ${worst.specificity.toFixed(2)} 时为 `}<b className="audit-hl audit-hl--info">{worst.sensitivity.toFixed(3)}</b>）。</p>
         </div>
       </section>
       <section className="audit-external-col" aria-labelledby="audit-calibration-simulation">
         <header className="audit-calibration-head">
-          <div className="audit-interval-head"><h3 id="audit-calibration-simulation">模拟验证</h3><Chip tone="success">已完成</Chip></div>
-          <p className="audit-calibration-scope">检验区间方法在给定的裁判误差下是否可靠。误差借用 ANAH 上的实测值，不代表门禁裁判的真实误差。</p>
+          <div className="audit-interval-head"><h3 id="audit-calibration-simulation" data-outline="模拟验证">模拟验证</h3><Chip tone="success">已完成</Chip></div>
+          <p className="audit-calibration-scope">检验区间方法在裁判有误差时是否可靠。</p>
         </header>
         <table className="audit-confusion">
           <caption>{`95% 区间的实际覆盖率（${sim.cells / 2} 种设定的范围，每种模拟 ${sim.replicates} 次）`}</caption>
@@ -314,22 +313,21 @@ function Calibration() {
         </table>
         <div className="audit-calibration-notes">
           <p className="audit-note">{`按正式运行的题目结构（${c.questions} 题、${c.statements} 句）模拟。`}<b className="audit-hl audit-hl--danger">只计题目抽样会严重失准</b>：真实值 90%（达标）时，有 <b className="audit-hl audit-hl--danger">{`${percent(sim.naiveFailWhenPassing[0])}–${percent(sim.naiveFailWhenPassing[1])}`}</b> 的模拟判为「确定不通过」。</p>
-          <p className="audit-note">{`陈述按题聚集，当作独立样本会偏窄，所以按题折算有效样本量。裁判判定漂移时，靠校准的校正会失准，同一次运行的人工标注（PPI 或全部标注）不受影响。`}</p>
         </div>
       </section>
     </div>
     <section className="audit-calibration-status" aria-labelledby="audit-calibration-human">
       <div className="audit-calibration-human">
-        <div className="audit-interval-head"><h3 id="audit-calibration-human">真实人工校准</h3><Chip tone="success">{`已完成 · ${h.annotators.length} 人`}</Chip></div>
-        <p>{`2026-10-14 由 ${h.annotators.length} 位非作者（代号 ${h.annotators.join('、')}）独立盲标全部 ${h.statements} 条陈述（${h.questions} 题）。标注页不显示裁判的判定；没有用模型代替人工标注。`}</p>
+        <div className="audit-interval-head"><h3 id="audit-calibration-human" data-outline="人工校准">真实人工校准</h3><Chip tone="success">{`已完成 · ${h.annotators.length} 人`}</Chip></div>
+        <p>{`2026-10-14 由 ${h.annotators.length} 位非作者独立盲标全部 ${h.statements} 条陈述（${h.questions} 题）。`}</p>
         <dl className="audit-facts">
           <div><dt>人工口径</dt><dd>{`${percent(lower)}–${percent(upper)}`}<small>点估计上下界，不是置信区间</small></dd></div>
           <div><dt>裁判口径</dt><dd>{percent(h.judgeValue)}<small>原门禁 FAIL</small></dd></div>
           <div><dt>裁判灵敏度</dt><dd>{percent(h.calibration.q1)}<small>{`${confusion.humanSupportedJudgeSupported} / ${h.calibration.m1} 条`}</small></dd></div>
           <div><dt>裁判特异度</dt><dd>{percent(h.calibration.q0)}<small>{`${confusion.humanNotJudgeNot} / ${h.calibration.m0} 条，样本少`}</small></dd></div>
         </dl>
-        <p className="audit-note">结论取决于 {h.unresolved.map((u) => <b key={u.id} className="audit-hl audit-hl--warning">{statementName(u)}</b>)}（拒答题的「资料中没有答案」），标注人选了「无法判断」：算不支持为 <b className="audit-hl">{percent(lower)}</b>，仍低于门槛；算支持为 <b className="audit-hl">{percent(upper)}</b>。有未决陈述时不给 95% 区间，也不下结论。</p>
-        <p className="audit-note">{`裁判没有偏松：人工判为不支持的 ${h.calibration.m0} 条，裁判全部判为不支持；不一致的 ${h.disagreements.length} 条（${h.disagreements.map(statementName).join('、')}）都是裁判更严。单人标注，没有一致性指标；欢迎第二位非作者标注。`}</p>
+        <p className="audit-note">结论取决于 {h.unresolved.map((u) => <b key={u.id} className="audit-hl audit-hl--warning">{statementName(u)}</b>)}（拒答题的「资料中没有答案」），标注人选了「无法判断」：算不支持为 <b className="audit-hl">{percent(lower)}</b>，仍低于门槛；算支持为 <b className="audit-hl">{percent(upper)}</b>。</p>
+        <p className="audit-note">{`裁判没有偏松：人工判为不支持的 ${h.calibration.m0} 条，裁判全部判为不支持；不一致的 ${h.disagreements.length} 条（${h.disagreements.map(statementName).join('、')}）都是裁判更严。`}</p>
       </div>
       <a className="btn btn-secondary" href="#/lab/annotate"><Icon name="pen" size={15}/>打开标注页</a>
     </section>
@@ -341,10 +339,9 @@ function Calibration() {
 export function GateAuditView() {
   const r = audit.recompute;
   return <div className="audit-view">
-    <section className="audit-subject" aria-label="审计对象">
+    <section className="audit-subject" id="audit-subject" data-outline="审计结论" aria-label="审计对象">
       <div><span className="audit-kicker">审计对象</span><p>{`25 题正式运行 · ${DEEPSEEK_VERSION} · ${r.source.runId.split('-')[0]}`}</p></div>
       <div><span className="audit-kicker">原始门禁</span><p><Chip tone="danger">{gateLabel(r.recordedPassed)}</Chip>{`正向忠实度 ${percent(r.recordedFaithfulness)} < 门槛 ${percent(r.thresholds.faithfulness)}`}</p></div>
-      <p className="audit-note">本页数据由 tools/competition/build_audit_fixture.py 从冻结证据生成并核对哈希：不调用模型，不改门禁规则，也不改判已记录的 FAIL。与「加载演示」的快照无关。</p>
     </section>
     <section className="audit-panel audit-panel--open" aria-labelledby="audit-questions-title">
       <div className="audit-panel-head"><div><h2 id="audit-questions-title">门禁可信度四问</h2><p>门禁给出的 PASS / FAIL 决定能否发布，所以门禁结论本身也要被检验。</p></div></div>
@@ -355,6 +352,6 @@ export function GateAuditView() {
     <Calibration/>
     <SelfCheck/>
     <Regression/>
-    <p className="audit-boundary">四问与失败归因来自同一领域的一次正式运行；外部基准是两个公开数据集上的抽样检验。两者都不代表总体准确率。完整说明见 <a href={sourceLink('docs/competition/gate-credibility.md')} target="_blank" rel="noopener noreferrer">门禁可信度四问</a>。</p>
+    <p className="audit-boundary">完整说明见 <a href={sourceLink('docs/competition/gate-credibility.md')} target="_blank" rel="noopener noreferrer">门禁可信度四问</a>。</p>
   </div>;
 }

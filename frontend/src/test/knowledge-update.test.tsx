@@ -96,12 +96,29 @@ describe('knowledge update routing and deployment modes', () => {
     mode.readOnly = true;
     requests.mockResolvedValue(response({ detail: '知识更新功能未开启。' }, 404));
     render(<KnowledgeUpdateView/>);
-    expect(await screen.findByRole('alert')).toHaveTextContent('本站未开启');
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent('本站未开启知识更新');
+    expect(alert).not.toHaveTextContent('来源 / 版本不存在');
+    expect(alert).not.toHaveTextContent('HTTP_404');
+    expect(screen.getByText('可选来源').nextElementSibling).toHaveTextContent('—');
     expect(requests).toHaveBeenCalledWith('/api/knowledge-update/sources', expect.objectContaining({ method: 'GET' }));
   });
 });
 
 describe('knowledge update editing and results', () => {
+  it('opens both manual inputs at selection and waits for text on both sides', async () => {
+    render(<KnowledgeUpdateView/>);
+    await selectSource();
+    const scanButton = screen.getByRole('button', { name: '扫描 scan' });
+    const oldText = screen.getByLabelText('Node.js BUILDING.md · 改动前文本');
+    const newText = screen.getByLabelText('Node.js BUILDING.md · 改动后文本');
+    expect(scanButton).toBeDisabled();
+    fireEvent.change(oldText, { target: { value: '第一版' } });
+    fireEvent.change(newText, { target: { value: '  ' } });
+    expect(scanButton).toBeDisabled();
+    fireEvent.change(newText, { target: { value: '第二版' } });
+    expect(scanButton).toBeEnabled();
+  });
   it('generates task paths and exact consecutive old citations from the UI', async () => {
     await manualSetup();
     fireEvent.change(screen.getByLabelText('改动前文本引文来源'), { target: { value: source.source_id } });

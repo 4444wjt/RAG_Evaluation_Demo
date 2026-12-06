@@ -1,0 +1,21 @@
+﻿题号,预登记题型,答案原始类型,原始陈述,构件,属性,模型参考毫米,真值,v1,v2
+S13,常规mm,variant-format,N4 窗洞口宽 2050 mm。,N4,洞口宽,2050,correct,review,correct
+S05,m,unit-m,D1 拱门净宽 0.86 m。,D1,净宽,860,correct,review,correct
+S17,m,unit-m,N2 窗洞宽为 1.45 m。,N2,洞口宽,1450,correct,review,correct
+S14,cm,unit-cm,D2 门净宽 142.5 cm。,D2,净宽,1425,correct,review,correct
+S15,中文数字,chinese-numeral,N7 窗洞口宽一千三百毫米。,N7,洞口宽,1300,correct,review,correct
+S06,同义词(通行净宽/门洞宽),synonym,D3 门通行净宽 835 mm。,D3,净宽,835,correct,review,correct
+S03,千分位,thousands-sep,"D5 门洞宽 1,000 mm。",D5,洞口宽,1000,correct,review,correct
+S09,全角数字,fullwidth-digits,N6 窗洞口宽 １３５０ mm。,N6,洞口宽,1350,correct,review,correct
+S19,stale(旧值),stale,D3 门净宽 805 mm。,D3,净宽,835,wrong,review,wrong
+S20,stale(旧值),stale,N4 窗洞口宽 1200 mm。,N4,洞口宽,2050,wrong,review,wrong
+S01,stale+换单位,stale+unit-m,N7 窗洞口宽 0.8 m。,N7,洞口宽,1300,wrong,review,wrong
+S18,stale+换单位,stale+unit-cm,N13 窗洞宽按 120 cm 登记。,N13,洞口宽,1450,wrong,review,wrong
+S08,unit-error,unit-error,N2 窗洞口宽 145 mm。,N2,洞口宽,1450,wrong,review,wrong
+S12,unit-error,unit-error,D2 门净宽 1425 cm。,D2,净宽,1425,wrong,review,wrong
+S02,decimal-shift,decimal-shift,N6 窗洞口宽 13.5 m。,N6,洞口宽,1350,wrong,review,wrong
+S07,decimal-shift,decimal-shift,D1 拱门净宽 0.086 m。,D1,净宽,860,wrong,review,wrong
+S04,wrong-value-same-magnitude,wrong-value-same-magnitude,D4 门净宽 853 mm。,D4,净宽,835,wrong,review,wrong
+S11,wrong-value-same-magnitude,wrong-value-same-magnitude,N9 窗洞口宽 1305 mm。,N9,洞口宽,1350,wrong,review,wrong
+S16,misattribution(张冠李戴),misattribution,N3 窗洞口宽 2050 mm。,N3,洞口宽,1300,wrong,review,wrong
+S10,width-definition-confusion(净宽/洞口宽混淆),width-definition-confusion,D1 拱门净宽 1900 mm。,D1,净宽,860,wrong,review,wrong

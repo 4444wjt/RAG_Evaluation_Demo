@@ -1,0 +1,350 @@
+.bim-main > :is(.page-heading, .bim-view, .page-footer) { width: 100%; max-width: 1200px; margin-inline: auto; }
+.bim-main > .page-heading { margin-bottom: 22px; }
+.bim-d1 { display: grid; gap: 16px; min-width: 0; }
+.bim-card {
+  min-width: 0; padding: clamp(16px, 2.6vw, 32px); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius); background: var(--bg-surface); color: var(--text-primary);
+}
+.bim-subject, .bim-source-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px 24px; }
+.bim-subject { padding-bottom: 22px; border-bottom: 1px solid var(--border-subtle); }
+.bim-project, .bim-meta, .bim-source-bar p, .bim-explanation, .bim-fingerprint { color: var(--text-secondary); }
+.bim-subject p, .bim-subject h2, .bim-source-bar p { margin: 0; }
+.bim-project { font-size: 16px; }
+.bim-subject h2 { margin: 4px 0; font-size: clamp(24px, 3vw, 32px); line-height: 1.28; }
+.bim-meta, .bim-change > span, .bim-table caption span { font-size: 14px; }
+.bim-meta strong { font-weight: 600; }
+.bim-change { flex: none; text-align: right; }
+.bim-change > span { display: block; color: var(--text-secondary); }
+.bim-change strong { display: block; color: var(--info); font-family: var(--font-mono); font-size: clamp(29px, 3.8vw, 42px); line-height: 1.25; }
+.bim-change small { font-size: 0.45em; font-weight: 500; }
+.bim-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.bim-table caption { padding: 20px 0 10px; text-align: left; font-size: 18px; font-weight: 600; }
+.bim-table caption span { margin-left: 12px; color: var(--text-secondary); font-weight: 400; white-space: nowrap; }
+.bim-table :is(th, td) { padding: 9px 4px; text-align: center; border-bottom: 1px solid var(--border-subtle); }
+.bim-table thead { color: var(--text-secondary); background: var(--bg-control); font-size: 14px; }
+.bim-table th { font-weight: 600; }
+.bim-table tbody { font-size: 17px; }
+.bim-table tbody td { font-family: var(--font-mono); }
+.bim-table .bim-delta { font-weight: 650; color: var(--info); }
+.bim-source-bar { margin-top: 18px; flex-wrap: wrap; font-size: 14px; }
+.bim-source-bar .btn { text-decoration: none; }
+.bim-evidence { padding-block: 14px; }
+.bim-evidence summary { cursor: pointer; width: fit-content; padding-block: 2px; font-size: 16px; font-weight: 600; }
+.bim-evidence summary:focus-visible { outline: 2px solid var(--info); outline-offset: 4px; }
+.bim-explanation { margin: 14px 0; font-size: 15px; }
+.bim-editions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.bim-editions section { min-width: 0; padding: 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); }
+.bim-editions h3 { display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 16px; }
+.bim-editions h3 code { color: var(--text-secondary); font-size: 13px; font-weight: 400; }
+.bim-editions dl { margin: 12px 0; font-size: 14px; }
+.bim-editions dt { color: var(--text-secondary); }
+.bim-editions dd { margin: 0 0 6px; overflow-wrap: anywhere; }
+.bim-source-links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; }
+.bim-source-links a { color: var(--info); text-underline-offset: 3px; }
+.bim-fingerprint { display: grid; gap: 3px; margin-top: 16px; font-size: 13px; }
+.bim-fingerprint > code, .bim-explanation code { overflow-wrap: anywhere; }
+
+/* ---------- K1 结果页：首屏、逐题结果、门的变化、证据包 ---------- */
+/* 首屏：左边是结论、判定条和三个入口，右下角是图签式的核验信息。 */
+.bim-hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) 252px; gap: 28px 40px; min-width: 0;
+  padding: clamp(20px, 3.4vw, 40px); border: 1px solid var(--border-surface); border-radius: var(--radius);
+  background: var(--surface-sheen), var(--bg-surface); box-shadow: var(--surface-shadow);
+}
+.bim-hero-main { min-width: 0; }
+.bim-hero h2 { margin: 0; font-size: clamp(28px, 4.2vw, 40px); font-weight: 650; line-height: 1.22; letter-spacing: -0.01em; text-wrap: balance; }
+.bim-lede { max-width: 34em; margin: 12px 0 0; font-size: 17px; line-height: 1.7; color: var(--text-secondary); }
+
+/* 判定条：一格一句题，上行是采用的方法，下行是旧方法。 */
+.bim-strip { display: grid; gap: 16px; margin-top: 28px; }
+.bim-strip-row { display: grid; grid-template-columns: 9em minmax(0, 1fr); align-items: center; gap: 8px 16px; }
+.bim-strip-label { margin: 0; font-size: 15px; line-height: 1.4; color: var(--text-secondary); }
+.bim-strip-label strong { margin-right: 6px; color: var(--text-primary); font-weight: 650; }
+.bim-strip-row.is-adopted .bim-strip-label { color: var(--text-primary); }
+.bim-strip-cells { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; }
+.bim-cell { display: block; height: 26px; border: 1px solid transparent; border-radius: 3px; }
+.bim-cell--caught { background: color-mix(in srgb, var(--danger) 82%, var(--bg-surface)); }
+.bim-cell--cleared { background: color-mix(in srgb, var(--success) 78%, var(--bg-surface)); }
+.bim-cell--review {
+  border-color: var(--border-strong);
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--text-secondary) 42%, transparent) 0 1.5px, transparent 1.5px 6px), var(--bg-control);
+}
+.bim-cell--missed, .bim-cell--false-alarm { border: 2px solid var(--warning); background: var(--warning-surface); }
+.bim-strip-legend { grid-column: 2; display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 0; font-size: 14px; line-height: 1.6; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.bim-strip-legend .bim-cell { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
+.bim-strip-note { margin: 0; font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+
+.bim-hero-actions { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 18px; }
+.bim-hero-actions .btn { min-height: 44px; padding-inline: 18px; font-size: 15px; }
+.bim-btn-note { color: var(--text-secondary); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* 图签：像图纸右下角的标题栏，细线分格。 */
+.bim-titleblock {
+  align-self: end; display: grid; gap: 1px; margin: 0; overflow: hidden;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--border-subtle);
+}
+.bim-titleblock > div { padding: 10px 14px; background: var(--bg-control); }
+.bim-titleblock dt { font-size: 14px; line-height: 1.5; color: var(--text-secondary); }
+.bim-titleblock dd { margin: 2px 0 0; font-size: 15px; line-height: 1.5; color: var(--text-primary); }
+
+/* 分节标题：首屏按钮会把焦点移到这里。 */
+.bim-section { display: grid; gap: 18px; min-width: 0; }
+.bim-section-head h2 { width: fit-content; margin: 0; font-size: clamp(22px, 2.6vw, 26px); font-weight: 650; line-height: 1.3; scroll-margin-top: 24px; }
+.bim-section-head h2:focus:not(:focus-visible) { outline: none; }
+.bim-section-head h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 4px; }
+.bim-section-head p { max-width: 42em; margin: 6px 0 0; font-size: 16px; line-height: 1.7; color: var(--text-secondary); }
+
+/* 逐题结果 */
+.bim-filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.bim-filter { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--border-subtle); border-radius: 10px; background: var(--bg-control); }
+.bim-filter button {
+  min-height: 38px; padding: 4px 14px; border: 1px solid transparent; border-radius: var(--radius-control);
+  background: transparent; color: var(--text-secondary); font-size: 15px; font-weight: 500;
+  transition: background var(--feedback-duration), color var(--feedback-duration), border-color var(--feedback-duration);
+}
+.bim-filter button:hover { color: var(--text-primary); background: var(--bg-elevated); }
+.bim-filter button[aria-pressed='true'] { color: var(--text-primary); font-weight: 600; background: var(--bg-selected); border-color: var(--border-selected); }
+.bim-filter-n { margin-left: 6px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.bim-filter-count { margin: 0; font-size: 14px; color: var(--text-secondary); }
+
+.bim-list-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+.bim-list-controls .btn { min-height: 44px; font-size: 15px; }
+.bim-legacy .bim-d1 { margin-top: 16px; }
+.bim-qlist { margin: 0; padding: 0; list-style: none; overflow: hidden; border: 1px solid var(--border-surface); border-radius: var(--radius); background: var(--bg-surface); }
+.bim-q { display: grid; grid-template-columns: 2.8em minmax(0, 1fr) minmax(11em, 15em); gap: 8px 20px; padding: 16px clamp(16px, 2.4vw, 26px); border-top: 1px solid var(--border-subtle); }
+.bim-q:first-child { border-top: 0; }
+.bim-q-id { padding-top: 3px; font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.bim-q-body { min-width: 0; }
+.bim-q-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; }
+.bim-q-text { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.55; color: var(--text-primary); overflow-wrap: anywhere; }
+.bim-q-topic { margin: 0; font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+.bim-q-verdicts { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 8px; }
+.bim-verdict { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-primary); }
+.bim-verdict-arm {
+  display: inline-grid; place-items: center; min-width: 28px; padding: 0 6px; border: 1px solid var(--border-strong);
+  border-radius: var(--radius-badge); font-size: 13px; font-weight: 650; line-height: 22px; color: var(--text-secondary);
+}
+.bim-verdict--review { color: var(--text-secondary); }
+.bim-verdict-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--success); }
+:is(.bim-verdict--missed, .bim-verdict--false-alarm) .bim-verdict-tag { color: var(--warning); }
+.bim-q-answer { display: grid; align-content: start; gap: 8px; padding-left: 18px; border-left: 1px solid var(--border-subtle); font-size: 14px; line-height: 1.55; color: var(--text-secondary); }
+.bim-q-answer p { margin: 0; }
+.bim-q-truth { display: flex; align-items: center; gap: 10px; min-height: 28px; }
+.bim-truth { display: inline-flex; padding: 1px 10px; border: 1px solid transparent; border-radius: var(--radius-badge); font-size: 15px; font-weight: 650; line-height: 1.6; }
+.bim-truth--wrong { color: var(--danger); background: var(--danger-surface); border-color: var(--danger-border); }
+.bim-truth--correct { color: var(--success); background: var(--success-surface); border-color: var(--success-border); }
+
+.bim-section-foot { display: grid; justify-items: start; gap: 14px; }
+.bim-section-foot > .bim-more { justify-self: stretch; }
+
+/* 按需展开：计分、出处与指纹都收在这里。 */
+.bim-more { min-width: 0; border-top: 1px solid var(--border-subtle); }
+.bim-more > summary {
+  display: flex; align-items: center; gap: 8px; width: fit-content; min-height: 44px; padding: 8px 2px;
+  list-style: none; cursor: pointer; font-size: 16px; font-weight: 600; color: var(--text-primary);
+}
+.bim-more > summary::-webkit-details-marker { display: none; }
+.bim-more > summary svg { flex: none; color: var(--text-secondary); transition: transform 200ms cubic-bezier(.16, 1, .3, 1); }
+.bim-more > summary:hover svg { color: var(--accent); }
+.bim-more[open] > summary svg { transform: rotate(90deg); }
+.bim-more-body { display: grid; gap: 14px; min-width: 0; padding: 4px 0 10px; font-size: 15px; line-height: 1.7; color: var(--text-secondary); }
+.bim-more-body p { margin: 0; }
+.bim-more-hint { font-size: 14px; }
+.bim-table-scroll { min-width: 0; overflow-x: auto; }
+.bim-grid-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.bim-grid-table caption { padding-bottom: 8px; text-align: left; font-size: 15px; font-weight: 600; color: var(--text-primary); }
+.bim-grid-table :is(th, td) { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border-subtle); }
+.bim-grid-table thead { background: var(--bg-control); color: var(--text-secondary); }
+.bim-grid-table th { font-weight: 600; }
+.bim-hashes-title { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+.bim-hashes { display: grid; gap: 10px; margin: 0; }
+.bim-hashes dt { font-size: 14px; color: var(--text-secondary); }
+.bim-hashes dd { margin: 0; }
+.bim-hashes code, .bim-raw { font-family: var(--font-mono); font-size: 13px; line-height: 1.6; color: var(--text-primary); overflow-wrap: anywhere; }
+.bim-raw { margin: 4px 0 0; padding: 10px 12px; white-space: pre-wrap; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-control); }
+.bim-raw-group { display: grid; gap: 10px; }
+.bim-raw-figure { margin: 0; min-width: 0; }
+.bim-raw-figure figcaption { font-size: 14px; color: var(--text-secondary); }
+
+/* 门的变化：两组案例，每组按“模型变化 → 文档核对 → 原文出处”三步。 */
+.bim-cases { display: grid; gap: 20px; }
+.bim-case {
+  min-width: 0; padding: clamp(18px, 2.8vw, 32px); border: 1px solid var(--border-surface); border-radius: var(--radius);
+  background: var(--surface-sheen), var(--bg-surface); box-shadow: var(--surface-shadow);
+}
+.bim-case h3 { margin: 0; font-size: clamp(19px, 2.2vw, 22px); font-weight: 650; line-height: 1.4; text-wrap: balance; }
+.bim-case-summary { max-width: 44em; margin: 8px 0 0; font-size: 16px; line-height: 1.7; color: var(--text-secondary); }
+.bim-step-title { display: flex; align-items: center; gap: 10px; margin: 26px 0 12px; font-size: 16px; font-weight: 600; line-height: 1.4; }
+.bim-step {
+  display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border: 1.5px solid var(--accent);
+  border-radius: 50%; color: var(--accent); font-size: 13px; font-weight: 650; line-height: 1; font-variant-numeric: tabular-nums;
+}
+.bim-case-note { margin: -4px 0 12px; font-size: 15px; line-height: 1.7; color: var(--text-secondary); }
+.bim-case-more { margin-top: 4px; border-top: 0; }
+
+/* 尺寸标注：用建筑图上的标注线画宽度，两端 45° 短斜线，数值写在线上方；变化的那一段用斜线填充标出。 */
+.bim-dims { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.bim-dim { min-width: 0; padding: 14px 18px 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-control); }
+.bim-dim-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; margin: 0 0 4px; font-size: 15px; line-height: 1.5; }
+.bim-dim-head strong { font-weight: 600; }
+.bim-dim-head span { font-size: 14px; color: var(--text-secondary); }
+.bim-dim.is-changed .bim-dim-head span { color: var(--info); font-weight: 600; }
+.bim-dim-row { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); align-items: end; gap: 12px; }
+.bim-dim-ver { padding-bottom: 6px; font-size: 14px; color: var(--text-secondary); }
+.bim-dim-track { position: relative; height: 44px; margin-inline: 6px; }
+.bim-dim-line { position: absolute; left: 0; bottom: 14px; width: calc(var(--w) * 100%); height: 0; border-top: 1.5px solid currentColor; color: var(--text-secondary); }
+.bim-dim-line::before, .bim-dim-line::after { content: ''; position: absolute; top: -9px; height: 18px; border-left: 1px solid currentColor; opacity: .7; }
+.bim-dim-line::before { left: -0.5px; }
+.bim-dim-line::after { right: -0.5px; }
+.bim-dim-tick { position: absolute; top: -7.5px; left: -0.75px; width: 1.5px; height: 14px; background: currentColor; transform: rotate(45deg); }
+.bim-dim-tick.is-end { left: auto; right: -0.75px; }
+.bim-dim-value { position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%); white-space: nowrap; font-size: 15px; font-weight: 500; line-height: 1.3; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.bim-dim-line.is-new { color: var(--info); }
+.bim-dim-line.is-new .bim-dim-value { color: var(--info); font-weight: 650; }
+.bim-dim-delta { position: absolute; left: calc(var(--from) * 100%); bottom: 9px; width: max(6px, calc(var(--span) * 100%)); height: 10px; border-radius: 1px; }
+.bim-dim-delta.is-narrower {
+  border: 1px dashed color-mix(in srgb, var(--info) 70%, transparent);
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--info) 55%, transparent) 0 1.5px, transparent 1.5px 5px);
+}
+.bim-dim-delta.is-wider { background: color-mix(in srgb, var(--info) 45%, transparent); }
+
+.bim-docs { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.bim-doc { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 2px 12px; padding: 12px 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-control); }
+.bim-doc > svg { grid-row: span 2; margin-top: 4px; color: var(--success); }
+.bim-doc--bad { border-color: var(--danger-border); background: var(--danger-surface); }
+.bim-doc--bad > svg { color: var(--danger); }
+.bim-doc--review > svg { color: var(--text-secondary); }
+.bim-doc-text { margin: 0; font-size: 16px; line-height: 1.6; color: var(--text-primary); overflow-wrap: anywhere; }
+.bim-doc-result { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-secondary); }
+.bim-doc-result strong { margin-right: 8px; font-weight: 650; color: var(--success); }
+.bim-doc--bad .bim-doc-result strong { color: var(--danger); }
+.bim-doc--review .bim-doc-result strong { color: var(--text-primary); }
+
+/* 证据包 */
+.bim-pack {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px;
+  padding: 18px clamp(16px, 2.4vw, 26px); border: 1px solid var(--border-surface); border-radius: var(--radius);
+  background: var(--surface-sheen), var(--bg-surface); box-shadow: var(--surface-shadow);
+}
+.bim-pack-facts { display: flex; flex-wrap: wrap; gap: 10px 32px; margin: 0; min-width: 0; }
+.bim-pack-facts dt { font-size: 14px; line-height: 1.5; color: var(--text-secondary); }
+.bim-pack-facts dd { margin: 0; font-size: 16px; line-height: 1.5; color: var(--text-primary); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.bim-pack-download { min-height: 44px; font-size: 15px; }
+
+/* 版面随内容宽度切换，而不是随窗口：左侧导航占位时也能及时换成单栏。 */
+@container (max-width: 860px) {
+  .bim-hero { grid-template-columns: minmax(0, 1fr); }
+  .bim-titleblock { align-self: stretch; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 680px) {
+  .bim-strip-row { grid-template-columns: minmax(0, 1fr); }
+  .bim-strip-legend { grid-column: 1; }
+  .bim-q { grid-template-columns: 2.4em minmax(0, 1fr); }
+  .bim-q-answer { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 10px 0 0; border-left: 0; border-top: 1px dashed var(--border-subtle); }
+  .bim-dims, .bim-editions { grid-template-columns: minmax(0, 1fr); }
+  .bim-subject { flex-wrap: wrap; }
+  .bim-change { text-align: left; }
+}
+@container (max-width: 480px) {
+  .bim-hero h2 { font-size: 26px; }
+  .bim-lede { font-size: 16px; }
+  .bim-hero-actions .btn { flex: 1 1 auto; }
+  .bim-filter { display: flex; width: 100%; }
+  .bim-filter button { flex: 1 1 auto; min-height: 44px; padding-inline: 10px; }
+  .bim-q-text { font-size: 17px; }
+  .bim-table :is(th, td) { padding-inline: 2px; }
+  .bim-table tbody { font-size: 15px; }
+}
+
+/* The outline is visible on entry. A right rail leaves the document free to
+   scroll on desktop; in narrow layouts the same list wraps above the text. */
+.bim-main { container: bim-page / inline-size; }
+.bim-view {
+  display: grid; grid-template-areas: "hero" "outline" "sections";
+  gap: 16px; min-width: 0;
+}
+.bim-r2-hero {
+  grid-area: hero; min-width: 0; padding: clamp(18px, 3vw, 32px);
+  border: 1px solid var(--border-strong); border-radius: var(--radius);
+  background: var(--surface-sheen), var(--bg-surface);
+}
+.bim-round-label { margin: 0 0 8px; color: var(--info); font-size: 14px; font-weight: 650; }
+.bim-archive-label { display: block; margin-bottom: 4px; color: var(--text-secondary); font-size: 13px; font-weight: 600; }
+.bim-legacy > summary .bim-archive-label { display: inline; margin: 0 2px 0 0; }
+.bim-r2-hero h2 { margin: 0; font-size: clamp(25px, 3.5vw, 42px); line-height: 1.25; text-wrap: balance; }
+.bim-r2-hero h2 strong { white-space: nowrap; color: var(--accent); font-variant-numeric: tabular-nums; }
+.bim-r2-counts { display: flex; margin: 18px 0 8px; }
+.bim-r2-counts > div { padding-inline: clamp(10px, 3vw, 32px); border-left: 1px solid var(--border-strong); }
+.bim-r2-counts > div:first-child { padding-left: 0; border: 0; }
+.bim-r2-counts dt, .bim-r2-note, .bim-r2-hash span { color: var(--text-secondary); font-size: 14px; line-height: 1.55; }
+.bim-r2-counts dd { margin: 0; font-size: clamp(22px, 3vw, 30px); font-weight: 650; font-variant-numeric: tabular-nums; }
+.bim-r2-counts small { font-size: 14px; font-weight: 450; }
+.bim-r2-note { margin: 0; }
+.bim-r2-hash { display: grid; flex-basis: 100%; min-width: 0; gap: 3px; }
+.bim-r2-hash code { overflow-wrap: anywhere; font-size: 13px; }
+.bim-source-link { justify-self: start; color: var(--info); text-underline-offset: 3px; }
+.bim-section > .bim-filter { justify-self: start; }
+.bim-sections {
+  grid-area: sections;
+  display: grid;
+  gap: clamp(44px, 6vw, 64px);
+  min-width: 0;
+  container-type: inline-size;
+}
+.bim-r2-hero h2, .bim-sections :is(h2[id], h3[id], summary[id]) {
+  scroll-margin-top: var(--section-outline-offset, 16px);
+}
+.bim-outline {
+  grid-area: outline;
+  z-index: 2;
+  margin-bottom: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--bg-workspace);
+}
+.bim-outline h2 { margin-bottom: 3px; }
+.bim-outline > ul { display: flex; flex-wrap: wrap; gap: 0 2px; }
+.bim-outline > ul > li { display: contents; }
+.bim-outline li > ul {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-left: 8px;
+  padding-left: 6px;
+  border-left: 1px solid var(--border-strong);
+}
+.bim-outline button { min-height: 42px; }
+.bim-sections :is(h2[id], h3[id], summary[id]):focus-visible {
+  outline: 2px solid var(--info);
+  outline-offset: 3px;
+}
+@container bim-page (min-width: 750px) {
+  .bim-view {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(146px, 14vw, 184px);
+    grid-template-areas: "hero outline" "sections outline";
+    align-items: start;
+    gap: clamp(20px, 2vw, 32px);
+  }
+  .bim-sections { grid-area: sections; }
+  .bim-outline {
+    --outline-above: 0;
+    grid-area: outline;
+    top: 16px;
+    margin: 0;
+    padding: 2px 0 4px 12px;
+    border: 0;
+    border-left: 1px solid var(--border-strong);
+    border-radius: 0;
+    background: transparent;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+  }
+  .bim-outline h2 { padding: 0 6px 6px; margin-bottom: 4px; }
+  .bim-outline > ul, .bim-outline > ul > li, .bim-outline li > ul { display: block; }
+  .bim-outline li > ul { margin: 1px 0 5px 11px; padding-left: 5px; border-left: 1px solid var(--border-subtle); }
+  .bim-outline button { width: 100%; min-height: 36px; }
+}
+

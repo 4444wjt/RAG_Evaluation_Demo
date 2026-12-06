@@ -189,7 +189,7 @@ describe('Read-only verification page', () => {
     const section = screen.getByRole('region', { name: '门禁拦截验证' });
     expect(section).toHaveTextContent('20260928-1313');
     expect(section).toHaveTextContent('FAIL');
-    expect(within(section).getByText('以下是一次被质量门禁真实拦截的历史运行：指标未达门槛时，门禁拒绝放行。展示它是为了证明门禁的拦截能力，而非当前快照的评测结论。')).toBeVisible();
+    expect(within(section).getByText('一次被质量门禁真实拦截的历史运行。')).toBeVisible();
     await userEvent.click(within(section).getByText('查看问题、指标与门禁依据'));
     expect(within(section).getByRole('region', { name: '金融场景原始问题' }).querySelectorAll('article')).toHaveLength(3);
     for (const { row } of failureCase.positiveRows) {
@@ -204,10 +204,8 @@ describe('Read-only verification page', () => {
     expect(gate).toHaveTextContent('正向忠实度100.0%');
     expect(gate).toHaveTextContent('正向上下文精度77.8%');
     expect(gate).toHaveTextContent('门槛 ≥ 80.0%');
-    expect(gate).toHaveTextContent('不表示人工核验触发了拦截');
     expect(gate).toHaveTextContent('第二个问题的上下文精度为 33.3%');
     expect(gate).toHaveTextContent('归档正向均值 0.7778 低于 0.8 门槛');
-    expect(gate).toHaveTextContent('低上下文精度不等于已确认的回答事实错误');
     await userEvent.click(within(section).getAllByText('查看参考答案与检索上下文')[1]);
     expect(within(section).getByText(failureCase.positiveRows[1].row.answer)).toBeVisible();
     const contexts = section.querySelectorAll('.verification-failure-questions article')[1].querySelectorAll('.verification-original')[2];
@@ -241,7 +239,6 @@ describe('Read-only verification page', () => {
     await open(value);
     const scope = screen.getByRole('region', { name: '人工核验范围' });
     expect(scope).toHaveTextContent('已检查3条待核验10条未纳入5条');
-    expect(scope).toHaveTextContent('已检查包含“无法确认”');
     for (const status of ['agree', 'disagree', 'uncertain', 'pending']) {
       await userEvent.selectOptions(screen.getByLabelText('核验状态'), status);
       expect(document.querySelectorAll('[data-review-record]')).toHaveLength(status === 'pending' ? 10 : 1);

@@ -420,10 +420,8 @@ describe('Dashboard summary model selection', () => {
 });
 
 describe('Current model quality gate transparency', () => {
-  const interpretation = '门禁按本次正向用例的忠实度与上下文精度判定。';
-  const selectionNote = '切换模型可查看各自的指标，以及按现有阈值得出的门禁结论；原始门禁记录保持不变。';
+  const interpretation = '门禁结论按规则检查得出。';
   const chartNote = '图中整体均值用于模型横向比较；当前模型门禁仅检查正向忠实度与正向上下文精度。';
-  const rule = '原始门禁采用首个有效评测模型的正向指标；当前卡片检查所选模型，不改写原始记录。';
   const callbacks = { onConfigure: vi.fn(), onDemo: vi.fn(), onCompare: vi.fn(), onTrace: vi.fn() };
 
   it('separates the conclusion from four KPIs and keeps original records in a collapsed disclosure', async () => {
@@ -435,13 +433,12 @@ describe('Current model quality gate transparency', () => {
     expect(within(gate).getByRole('status')).toHaveAttribute('aria-live', 'polite');
     expect(metrics.querySelectorAll('.metric-tile')).toHaveLength(4);
     expect(metrics.querySelector('.quality-gate')).toBeNull();
-    expect(within(gate).getByText('演示结果来自已保存的快照；门禁按其中正向用例的忠实度与上下文精度判定。')).toBeVisible();
+    expect(within(gate).getByText('PASS 表示指定正向样本达到现有门槛。')).toBeVisible();
     const details = gate.querySelector('details')!;
     expect(details).not.toHaveAttribute('open');
-    expect(within(details).getByText(selectionNote)).not.toBeVisible();
+    expect(within(details).getByText('原始评测门禁：PASS')).not.toBeVisible();
     await userEvent.click(within(details).getByText('门禁依据与原始记录'));
     expect(details).toHaveAttribute('open');
-    expect(within(details).getByText(selectionNote)).toBeVisible();
     expect(within(details).getByText('原始评测门禁：PASS')).toBeVisible();
   });
 
@@ -449,8 +446,7 @@ describe('Current model quality gate transparency', () => {
     render(<OverviewView result={sample()} gateProvenance={demo.provenance} {...callbacks}/>);
     const replay = screen.getByRole('region', { name: '正式运行回放' });
     expect(replay.nextElementSibling).toBe(screen.getByRole('region', { name: '当前模型质量门禁' }));
-    expect(within(replay).getByText('来源：25 题正式运行 · 请求配置 deepseek-chat · 20261005T144504Z（冻结证据，非本页演示快照）')).toBeInTheDocument();
-    expect(within(replay).getByText(/自研 Trace 不参与门禁计算/)).toBeInTheDocument();
+    expect(within(replay).getByText('来源：25 题正式运行 · 请求配置 deepseek-chat · 20261005T144504Z')).toBeInTheDocument();
     expect(within(replay).getByText('门禁 FAIL')).toBeInTheDocument();
     expect(within(replay).getByText('正向忠实度 73.8% · 门槛 ≥ 80.0%')).toBeInTheDocument();
     expect(within(replay).getByText('4 题拒答拉低了均值；上下文精度 98.3% 达标。')).toBeInTheDocument();
@@ -498,7 +494,7 @@ describe('Current model quality gate transparency', () => {
       await userEvent.selectOptions(screen.getByRole('combobox', { name: '当前摘要模型' }), model.id);
       const gate = screen.getByText(model.gate).closest('.quality-gate')!;
       expect(within(gate as HTMLElement).getByText('当前模型质量门禁')).toBeInTheDocument();
-      expect(within(gate as HTMLElement).getByText('演示结果来自已保存的快照；门禁按其中正向用例的忠实度与上下文精度判定。')).toBeInTheDocument();
+      expect(within(gate as HTMLElement).getByText('PASS 表示指定正向样本达到现有门槛。')).toBeInTheDocument();
       expectGateContext(model.label, '3 条正向用例', model.label === 'Qwen2.5-7B' ? '33.3%' : '100.0%', '100.0%');
       expect(screen.getByText('原始评测门禁：PASS')).toBeInTheDocument();
       expectSummaryValues(model.values);
@@ -506,9 +502,7 @@ describe('Current model quality gate transparency', () => {
     await userEvent.selectOptions(screen.getByRole('combobox', { name: '当前摘要模型' }), summaryModels[1].id);
     expect(demo.result.summary[1]).toMatchObject({ faithfulness: 0.25, answer_correctness: 0.2527, context_recall: 0.3333 });
     expect(screen.getByText('正向忠实度低于门槛')).toBeInTheDocument();
-    expect(screen.getByText(selectionNote)).toBeInTheDocument();
     expect(screen.getByText(chartNote)).toBeInTheDocument();
-    expect(screen.getByText(rule)).toBeInTheDocument();
     expect(screen.getByText('原始门禁说明未记录。')).toBeInTheDocument();
     expect(screen.getByText('已有阈值来自演示快照的原始运行记录；缺失项不作推断。')).toBeInTheDocument();
     expect(requests).toHaveBeenCalledTimes(requestsBeforeSelection);
@@ -536,7 +530,6 @@ describe('Current model quality gate transparency', () => {
     expect(screen.getByText('正向指标或阈值缺失，无法完成检查')).toBeInTheDocument();
     expect(screen.getByText('原始门禁说明未记录。')).toBeInTheDocument();
     expect(screen.getByText('未随结果返回的运行阈值不作推断。')).toBeInTheDocument();
-    expect(screen.getByText(rule)).toBeInTheDocument();
     const details = document.querySelector('.gate-details')!;
     for (const label of ['正向忠实度', '正向上下文精度']) {
       expect(within(details as HTMLElement).getByText(label).closest('div')?.querySelector('dd')).toHaveTextContent('暂无数据');
@@ -859,7 +852,7 @@ describe('Verification navigation regression', () => {
     vi.stubGlobal('crypto', webcrypto);
     render(<App/>);
     const nav = screen.getByRole('navigation', { name: '工作区导航' });
-    expect(within(nav).getAllByRole('button').map(button => button.textContent)).toEqual(['评测总览', '评测工作区', '模型配置', '多模型对比', '幻觉分析', '评测报告', '评测验证', '门禁审计', '修复验证', '鲁棒性体检', '盲区体检', '人工标注', '父条资料准备', '引用版本检查', '知识更新']);
+    expect(within(nav).getAllByRole('button').map(button => button.textContent)).toEqual(['评测总览', '评测工作区', '模型配置', '多模型对比', '幻觉分析', '评测报告', '评测验证', '建筑变更核验', '门禁审计', '修复验证', '改进候选', '鲁棒性体检', '盲区体检', '人工标注', '父条资料准备', '引用版本检查', '知识更新', '政策稿复核']);
     await userEvent.click(within(nav).getByRole('button', { name: '评测验证' }));
     expect(screen.getByText('尚未加载可核验结果')).toBeVisible();
     await userEvent.click(screen.getByRole('button', { name: '加载演示' }));

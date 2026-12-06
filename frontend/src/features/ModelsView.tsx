@@ -142,12 +142,12 @@ function LocalModelsView({ onModelsChange }: { onModelsChange?: (models: ModelEn
 
     {models && <>
       <section className="audit-panel" aria-labelledby="mc-builtin-title">
-        <div className="audit-panel-head"><div><h2 id="mc-builtin-title">内置模型</h2><p>来自 <code>backend/config.py</code>，地址可用环境变量覆盖，这里只读。</p></div></div>
+        <div className="audit-panel-head"><div><h2 id="mc-builtin-title" data-outline="内置模型">内置模型</h2><p>来自 <code>backend/config.py</code>，地址可用环境变量覆盖，这里只读。</p></div></div>
         <ModelTable models={builtin} label="内置模型"/>
       </section>
 
       <section className="audit-panel" aria-labelledby="mc-local-title">
-        <div className="audit-panel-head"><div><h2 id="mc-local-title">本机登记的模型</h2><p>保存在项目根目录 <code>models.local.json</code>，已被 git 忽略，不会入库。</p></div>
+        <div className="audit-panel-head"><div><h2 id="mc-local-title" data-outline="本机模型">本机登记的模型</h2><p>保存在项目根目录 <code>models.local.json</code>，已被 git 忽略，不会入库。</p></div>
           {!draft && <button className="btn btn-primary" onClick={() => open()} disabled={saving || local.length >= MAX_LOCAL_MODELS}><Icon name="layers" size={15}/>登记模型</button>}</div>
         {notice && <p className="mc-notice" role="status"><Icon name="check" size={14}/>{notice}</p>}
         {local.length ? <ModelTable models={local} label="本机登记的模型" actions={(model) => <>
@@ -157,7 +157,7 @@ function LocalModelsView({ onModelsChange }: { onModelsChange?: (models: ModelEn
 
         {draft && <form className="mc-form" onSubmit={submit} aria-label={editing ? '编辑模型' : '登记模型'} noValidate>
           <fieldset disabled={saving}>
-            <legend>{editing ? `编辑 ${editing}` : '登记模型'}</legend>
+            <legend id="mc-registration" data-outline="登记模型">{editing ? `编辑 ${editing}` : '登记模型'}</legend>
             {FIELDS.map((field) => <div className="mc-field" key={field.key}>
               <label htmlFor={`mc-${field.key}`}>{field.label}</label>
               <input id={`mc-${field.key}`} aria-describedby={`mc-${field.key}-hint`} value={draft[field.key]} onChange={(event) => change(field.key, event.currentTarget.value)} placeholder={field.placeholder} autoComplete="off" spellCheck={false} required={field.key !== 'display_name'}/>

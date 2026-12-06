@@ -55,6 +55,17 @@ describe('输入与引用', () => {
     expect(() => makeKUInput('t', [row], [item('a', false)], 'scan')).toThrow(/尚未就绪/);
   });
 
+  it('上传的 TXT 文件保留文件名和原始换行，修改为手动输入后清除文件名', () => {
+    const row = source();
+    row.new = { version: 'manual', fileName: '新版.txt', text: '交接说明\r\n周五归档\r\n' };
+    const uploaded = makeKUInput('t', [row], [item('a', false)], 'scan');
+    const snapshot = JSON.parse(uploaded.task).sources[0].new;
+    expect(snapshot.version_tag).toBe('file:新版.txt');
+    expect(uploaded.files[snapshot.path]).toBe('交接说明\r\n周五归档\r\n');
+    row.new = { version: 'manual', text: '改写' };
+    expect(JSON.parse(makeKUInput('t', [row], [item('a', false)], 'scan').task).sources[0].new.version_tag).toBe('manual');
+  });
+
   it('逻辑行处理 CRLF、末尾分隔符、空白、重复行及 Python 其他分隔符', () => {
     expect(logicalLines('')).toEqual([]);
     expect(logicalLines('同\r\n  \r\n同\n\n')).toEqual(['同', '  ', '同', '']);

@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import { Icon } from '../components/Icon';
 import {
-  CONTRAST, CORRECTED, HASH_NOTE, HELDOUT_FP, MAIN, MODEL, MODEL_NOTE, TRACE_NOTE, NO_TRACE, OTHER_CHANGED, PINNED_TREE, REPLAY, REPLAY_TEXT, REVIEW_CARD_FILENAME,
-  RUNS, SAMPLE, SOURCE_FILES, VERDICT, evidence, fix, pinnedUrl, reviewCard, rowOf, runDate, score, sourceHashCommand,
+  CONTRAST, CORRECTED, MAIN, MODEL, NO_TRACE, PINNED_TREE, REPLAY, REPLAY_TEXT, REVIEW_CARD_FILENAME,
+  RUNS, SAMPLE, SOURCE_FILES, VERDICT, evidence, fix, pinnedUrl, reviewCard, rowOf, runDate, score,
 } from './fixCase';
 import type { CaseItem, Side, Statement } from './fixCase';
 import './fix-case.css';
@@ -107,7 +107,7 @@ function StepBlock() {
       <p className="fx-tour-rule"><strong>门禁规则</strong>{`正向题的平均忠实度 ≥ ${threshold}，且平均上下文精度 ≥ ${formal.thresholds.contextPrecision}，两项都满足才放行。`}</p>
       <dl className="fx-tour-facts">
         <div><dt>批次</dt><dd><code>{RUNS.before.run}</code><small>{`${runDate(RUNS.before.run)} 正式运行`}</small></dd></div>
-        <div><dt>回答与裁判请求配置</dt><dd>{MODEL}<small>{MODEL_NOTE}</small></dd></div>
+        <div><dt>回答与裁判请求配置</dt><dd>{MODEL}</dd></div>
         <div><dt>样本范围</dt><dd>{`${SAMPLE.total} 题 · 存款保险条例节选`}<small>{`正向 ${SAMPLE.positive} 题计入门禁；资料无答案 ${SAMPLE.negative} 题不计入`}</small></dd></div>
         <div><dt>另一项门槛</dt><dd>{`正向上下文精度 ${before.posContextPrecision} ≥ ${formal.thresholds.contextPrecision}`}<small>达标：这次拦截来自忠实度</small></dd></div>
       </dl>
@@ -125,7 +125,7 @@ function StepSource() {
     <section className="fx-tour-origin" aria-label={`${MAIN.id} 原始回答`}>
       <span className="audit-kicker">{`原始回答 · ${runDate(RUNS.before.run)} · 忠实度 ${score(row.before.faithfulness)}`}</span>
       <p className="fx-tour-answer fx-tour-answer--refusal"><b className="fx-tag fx-tag--refusal">拒答</b>{MAIN.before.answer}</p>
-      <div className="fx-tour-origin-note"><NoTrace item={MAIN.before}/><span className="audit-note">不当成「不支持」，也不当成「通过」；这道正向题按 0 分计入门禁。</span></div>
+      <div className="fx-tour-origin-note"><NoTrace item={MAIN.before}/><span className="audit-note">这道正向题按 0 分计入门禁。</span></div>
     </section>
     <section className="fx-tour-stack" aria-label={`${MAIN.id} 同次检索到的原文`}>
       <span className="audit-kicker">{`同次检索到的原文 · ${MAIN.contexts.length} 段，按检索顺序 · 高亮为本题登记的原文依据（${refIds(MAIN)}）`}</span>
@@ -157,7 +157,6 @@ function StepChange() {
         <header className="fx-tour-card-head"><span className="fx-tour-case-id">{MAIN.id}</span><span>{`修复后 · ${runDate(RUNS.after.run)}`}</span><Chip tone="success">拒答 → 纠正前提</Chip></header>
         <p className="fx-tour-answer">{MAIN.after.answer}</p>
         <span className="audit-kicker">{`原始逐句判定 ${MAIN.after.trace.statements.length} 条 · 忠实度 ${score(main.before.faithfulness)} → ${score(main.after.faithfulness)}`}</span>
-        <p className="audit-note">{TRACE_NOTE}</p>
         <Statements items={MAIN.after.trace.statements}/>
       </article>
       <article className="fx-tour-card" aria-label={`${CONTRAST.id} 对照`}>
@@ -176,10 +175,7 @@ function StepChange() {
         </div>
       </article>
     </div>
-    <ul className="fx-tour-caveats">
-      <li><Icon name="alert" size={14}/><span>{`${MAIN.id} 只是一例：同批 ${CORRECTED.join('、')} 由拒答改为纠正前提，${CONTRAST.id} 仍拒答。`}<Detail target="fx-questions-title">逐题对照</Detail></span></li>
-      <li><Icon name="alert" size={14}/><span>{`两次 ${SAMPLE.total} 题运行之间另有 ${OTHER_CHANGED.length} 个源文件不同，不能当作严格的单因素实验。只差这一句的严格对照是留出题：错误前提题 ${HELDOUT_FP.passBefore}/${HELDOUT_FP.questions} → ${HELDOUT_FP.passAfter}/${HELDOUT_FP.questions}，p = ${HELDOUT_FP.signTestP}。`}<Detail target="fx-heldout-title">留出题说明</Detail></span></li>
-    </ul>
+    <p className="audit-note">{`同批 ${CORRECTED.join('、')} 由拒答改为纠正前提，${CONTRAST.id} 仍拒答。`}<Detail target="fx-questions-title">逐题对照</Detail></p>
   </div>;
 }
 
@@ -189,27 +185,18 @@ function StepRecompute() {
   return <div className="fx-tour-stack fx-recompute">
     <div className="fx-tour-grid fx-recompute-head">
       <Verdict side="after"/>
-      <div className="fx-tour-stack">
-        <p className="fx-callout"><Icon name="alert" size={15}/><span>{`95% 区间 ${after.certainty.low}–${after.certainty.high} 跨过 ${threshold}：PASS 也是「${after.certainty.state}」。门禁照规则放行，不等于确定达标。`}</span></p>
-        <p className="fx-callout"><Icon name="alert" size={15}/><span>{`换 ${rerun.judgeModel} 作裁判重跑修复版：正向忠实度 ${rerun.gate.posFaithfulness}，门禁 ${rerun.gate.passed ? 'PASS' : 'FAIL'}；该次也重新生成回答，不能将翻转全部归于裁判。`}</span></p>
-      </div>
+      <p className="fx-tour-rule">{`修复后正向忠实度 ${after.posFaithfulness}，门禁放行。换 ${rerun.judgeModel} 作裁判重跑：${rerun.gate.posFaithfulness}。`}</p>
     </div>
     <section className="fx-tour-stack" aria-label="原始来源与哈希">
-      <span className="audit-kicker">原始来源 · 链接固定到提交 <a className="fx-tour-commit" href={PINNED_TREE} target="_blank" rel="noopener noreferrer">{evidence.pinned.commit.slice(0, 7)}</a></span>
+      <span className="audit-kicker">原始记录 · 提交 <a className="fx-tour-commit" href={PINNED_TREE} target="_blank" rel="noopener noreferrer">{evidence.pinned.commit.slice(0, 7)}</a></span>
       <ul className="fx-sources-list">{SOURCE_FILES.map((file) => <li key={file.path}>
-        <a className="audit-source" href={pinnedUrl(file.path)} target="_blank" rel="noopener noreferrer"><Icon name="file" size={13}/>{`${file.side === 'before' ? '原运行' : '修复后'} · ${file.path.split('/').pop()}`}</a>
-        <code title={file.path}>{`${file.path}`}</code>
-        <code className="fx-sha" aria-label={`归档检出 SHA-256 ${file.sha256}`}>{`归档检出 sha256 ${file.sha256}`}</code>
-        {file.gitBlobSha256 !== file.sha256 && <code className="fx-sha" aria-label={`链接原始文件 SHA-256 ${file.gitBlobSha256}`}>{`链接原始文件（LF）sha256 ${file.gitBlobSha256}`}</code>}
-        <code className="fx-sha">{sourceHashCommand(file.path)}</code>
+        <a className="audit-source" href={pinnedUrl(file.path)} target="_blank" rel="noopener noreferrer" title={file.path}><Icon name="file" size={13}/>{`${file.side === 'before' ? '原运行' : '修复后'} · ${file.path.split('/').pop()}`}</a>
+        <code className="fx-sha" title={`SHA-256 ${file.sha256}`} aria-label={`SHA-256 ${file.sha256}`}>{`sha256 ${file.sha256.slice(0, 12)}…`}</code>
       </li>)}</ul>
-      <p className="audit-note">基线 analysis.json 的归档检出为 CRLF，链接原始文件为 LF，只有换行不同；直接下载时请核对链接原始文件哈希。两份 API 响应的两种哈希相同。</p>
-      <p className="audit-note">{HASH_NOTE}上面的 sha256sum 命令在仓库根目录执行，对实际检出文件计算哈希，再按对应字节版本核对。</p>
     </section>
     <section className="fx-tour-stack" aria-label="离线回放命令">
-      <span className="audit-kicker">回放命令 · 仓库根目录离线运行，不调用模型、不需要密钥</span>
+      <span className="audit-kicker">离线回放命令</span>
       <pre className="fx-tour-commands"><code>{REPLAY.map((line) => <span key={line.command}>{line.command}<span className="fx-comment">{`  # ${line.expect}`}</span>{'\n'}</span>)}</code></pre>
-      <p className="audit-note">{`打开本页、下载复核卡都不执行新的评测；复核卡只整理上面这些已有记录。`}</p>
     </section>
   </div>;
 }
@@ -297,7 +284,7 @@ export function FixCaseTour() {
     <div className="fx-tour-head">
       <div>
         <span className="fx-tour-kicker">四步导览 · 一个真实案例</span>
-        <h2 id="fx-tour-title">一次发布拦截，怎样复核</h2>
+        <h2 id="fx-tour-title" data-outline="复核步骤">一次发布拦截，怎样复核</h2>
         <p>{`主案例 ${MAIN.id}「${MAIN.title}」，对照 ${CONTRAST.id}「${CONTRAST.title}」。每一步都能回到下方的完整记录。`}</p>
       </div>
       <p className="fx-tour-provenance"><Icon name="file" size={14}/><span>本页来源：两次归档运行 <code>{RUNS.before.run}</code> 与 <code>{RUNS.after.run}</code> 的原始响应。与侧栏「当前评测」无关；进入本页不会载入演示快照，也不会替换工作区结果。</span></p>
@@ -320,7 +307,7 @@ export function FixCaseTour() {
         <button type="button" className="btn btn-secondary" onClick={() => { void copy(); }}><Icon name="copy" size={15}/>复制回放命令</button>
         <button type="button" className="btn btn-primary" onClick={save}><Icon name="file" size={15}/>下载复核卡</button>
       </div>
-      <p className="audit-note">下载文件为 UTF-8 Markdown，以下 SHA-256 对应同一份复核卡文件字节：<code className="fx-sha" aria-label="复核卡文件 SHA-256">{cardHash.status === 'ready' ? cardHash.sha256 : cardHash.status === 'pending' ? '计算中…' : '未取得 SHA-256（浏览器不支持或计算失败）'}</code>在保存目录执行 <code>{`sha256sum ${REVIEW_CARD_FILENAME}`}</code>，与此处核对。</p>
+      <p className="audit-note">复核卡 SHA-256：<code className="fx-sha" aria-label="复核卡文件 SHA-256">{cardHash.status === 'ready' ? cardHash.sha256 : cardHash.status === 'pending' ? '计算中…' : '未取得'}</code></p>
       <p className={`fx-tour-notice${notice?.kind === 'error' ? ' fx-tour-notice--error' : ''}`} role="status" aria-live="polite">{notice?.text}</p>
     </div>
   </section>;

@@ -1,0 +1,463 @@
+{
+  "arm": "v2",
+  "verified_rows": 8,
+  "source_changes_sha256": "3f1d69d8f7e8ea1c73ba5945e58cf01ceab1d90ec921adb4c1fb98f7f1f96ab7",
+  "source_document_checks_sha256": "c2f8591d8f3106dbb75364e5565d4e3fb33dd199ba0ad9c6b87f6905dee208cb",
+  "duplex": {
+    "models": {
+      "old": {
+        "file": {
+          "file": "bim-P079-20261127/native-full-v1/inputs/old.ifc",
+          "sha256": "b347a2c8aa8fff6db896a4417a9c50c22ac0ccd7c5cfc22b99b8d29336c606ed"
+        },
+        "units_to_metres": "1.0",
+        "unit_path": [
+          {
+            "step": 34,
+            "line_start": 38905,
+            "line_end": 38905,
+            "record_sha256": "fe042a6418f275ceae45472c1521b40e1789402e71940ef10b610e29993bf931",
+            "text": "#34=IFCPROJECT('1xS3BCk291UvhgP2a6eflL',#33,'0001',$,$,'Duplex Apartment','Project Status',(#27,#28),#23);"
+          },
+          {
+            "step": 23,
+            "line_start": 25,
+            "line_end": 25,
+            "record_sha256": "48aac29fed91f20679b8d798f8ffe519e6d0a788ca66d945050a80902ec27e9f",
+            "text": "#23=IFCUNITASSIGNMENT((#15,#16,#17,#21,#22));"
+          },
+          {
+            "step": 15,
+            "line_start": 17,
+            "line_end": 17,
+            "record_sha256": "3058642033a2c2ab307eae00afe8cc68bba77a86a24b43ea00f9abf85c0c6fb0",
+            "text": "#15=IFCSIUNIT(*,.LENGTHUNIT.,$,.METRE.);"
+          }
+        ],
+        "records": {
+          "6652": {
+            "step": 6652,
+            "line_start": 6508,
+            "line_end": 6508,
+            "record_sha256": "ed5c4edd75ff88ee69efcc6e00470ff9fc0855f603dab5e9ba85a164eb7562df",
+            "text": "#6652=IFCDOOR('1hOSvn6df7F8_7GcBWlRGQ',#33,'M_Single-Flush:1250mm x 2010mm:1250mm x 2010mm:146596',$,'1250mm x 2010mm',#6651,#6646,'146596',2.009999999999999,1.25);"
+          },
+          "6757": {
+            "step": 6757,
+            "line_start": 6612,
+            "line_end": 6612,
+            "record_sha256": "0fe8516ae94b1070daca35abf8def75c0ab19468bb005cd5f0067862443b8b5d",
+            "text": "#6757=IFCDOOR('1hOSvn6df7F8_7GcBWlRH8',#33,'M_Single-Flush:1250mm x 2010mm:1250mm x 2010mm:146678',$,'1250mm x 2010mm',#6756,#6751,'146678',2.009999999999999,1.25);"
+          }
+        }
+      },
+      "new": {
+        "file": {
+          "file": "bim-P079-20261127/native-full-v1/outputs/04-native-case/controlled-revision.ifc",
+          "sha256": "5aba518efcb0f40207b12252bfcfffb70081f210a91c048161299f24b00ecf08"
+        },
+        "units_to_metres": "1.0",
+        "unit_path": [
+          {
+            "step": 34,
+            "line_start": 38905,
+            "line_end": 38905,
+            "record_sha256": "fe042a6418f275ceae45472c1521b40e1789402e71940ef10b610e29993bf931",
+            "text": "#34=IFCPROJECT('1xS3BCk291UvhgP2a6eflL',#33,'0001',$,$,'Duplex Apartment','Project Status',(#27,#28),#23);"
+          },
+          {
+            "step": 23,
+            "line_start": 25,
+            "line_end": 25,
+            "record_sha256": "48aac29fed91f20679b8d798f8ffe519e6d0a788ca66d945050a80902ec27e9f",
+            "text": "#23=IFCUNITASSIGNMENT((#15,#16,#17,#21,#22));"
+          },
+          {
+            "step": 15,
+            "line_start": 17,
+            "line_end": 17,
+            "record_sha256": "3058642033a2c2ab307eae00afe8cc68bba77a86a24b43ea00f9abf85c0c6fb0",
+            "text": "#15=IFCSIUNIT(*,.LENGTHUNIT.,$,.METRE.);"
+          }
+        ],
+        "records": {
+          "6652": {
+            "step": 6652,
+            "line_start": 6508,
+            "line_end": 6508,
+            "record_sha256": "293cfb33e005c3cfbe3be8764aad5836f8c2e8c46df4624ff1f69b05cf7dd430",
+            "text": "#6652=IFCDOOR('1hOSvn6df7F8_7GcBWlRGQ',#33,'M_Single-Flush:1250mm x 2010mm:1250mm x 2010mm:146596',$,'1250mm x 2010mm',#6651,#6646,'146596',2.009999999999999,1.15);"
+          },
+          "6757": {
+            "step": 6757,
+            "line_start": 6612,
+            "line_end": 6612,
+            "record_sha256": "0fe8516ae94b1070daca35abf8def75c0ab19468bb005cd5f0067862443b8b5d",
+            "text": "#6757=IFCDOOR('1hOSvn6df7F8_7GcBWlRH8',#33,'M_Single-Flush:1250mm x 2010mm:1250mm x 2010mm:146678',$,'1250mm x 2010mm',#6756,#6751,'146678',2.009999999999999,1.25);"
+          }
+        }
+      }
+    },
+    "source_document_sha256": "1b6573bf6eeef34f8d3f0ffe7cdf64b8e58f31b17a0f1c1dcbf258828337f5e6",
+    "rows": [
+      {
+        "id": "R1",
+        "prediction": "wrong",
+        "guid": "1hOSvn6df7F8_7GcBWlRGQ",
+        "before": {
+          "step": 6652,
+          "mm": "1250.000",
+          "property": "IfcDoor.OverallWidth"
+        },
+        "after": {
+          "step": 6652,
+          "mm": "1150.000",
+          "property": "IfcDoor.OverallWidth"
+        },
+        "original_doc_file": "bim-P079-20261127/native-full-v1/inputs/document-rows.json",
+        "physical_line": 5,
+        "text": "交付门表：门A，模型总宽 1250 mm。",
+        "checks": [
+          {
+            "quote": "1250 mm",
+            "codepoint_span": [
+              13,
+              20
+            ],
+            "document_mm": "1250",
+            "equal": false
+          }
+        ]
+      },
+      {
+        "id": "R2",
+        "prediction": "wrong",
+        "guid": "1hOSvn6df7F8_7GcBWlRGQ",
+        "before": {
+          "step": 6652,
+          "mm": "1250.000",
+          "property": "IfcDoor.OverallWidth"
+        },
+        "after": {
+          "step": 6652,
+          "mm": "1150.000",
+          "property": "IfcDoor.OverallWidth"
+        },
+        "original_doc_file": "bim-P079-20261127/native-full-v1/inputs/document-rows.json",
+        "physical_line": 10,
+        "text": "安装说明：门A模型总宽按 125 cm 登记。",
+        "checks": [
+          {
+            "quote": "125 cm",
+            "codepoint_span": [
+              13,
+              19
+            ],
+            "document_mm": "1250",
+            "equal": false
+          }
+        ]
+      },
+      {
+        "id": "R3",
+        "prediction": "correct",
+        "guid": "1hOSvn6df7F8_7GcBWlRH8",
+        "before": {
+          "step": 6757,
+          "mm": "1250.000",
+          "property": "IfcDoor.OverallWidth"
+        },
+        "after": {
+          "step": 6757,
+          "mm": "1250.000",
+          "property": "IfcDoor.OverallWidth"
+        },
+        "original_doc_file": "bim-P079-20261127/native-full-v1/inputs/document-rows.json",
+        "physical_line": 15,
+        "text": "交付门表：门B，模型总宽 1250 mm。",
+        "checks": [
+          {
+            "quote": "1250 mm",
+            "codepoint_span": [
+              13,
+              20
+            ],
+            "document_mm": "1250",
+            "equal": true
+          }
+        ]
+      },
+      {
+        "id": "R4",
+        "prediction": "correct",
+        "guid": "1hOSvn6df7F8_7GcBWlRGQ",
+        "before": {
+          "step": 6652,
+          "mm": "1250.000",
+          "property": "IfcDoor.OverallWidth"
+        },
+        "after": {
+          "step": 6652,
+          "mm": "1150.000",
+          "property": "IfcDoor.OverallWidth"
+        },
+        "original_doc_file": "bim-P079-20261127/native-full-v1/inputs/document-rows.json",
+        "physical_line": 20,
+        "text": "修订清单：门A的模型总宽已更新为 1150 mm。",
+        "checks": [
+          {
+            "quote": "1150 mm",
+            "codepoint_span": [
+              17,
+              24
+            ],
+            "document_mm": "1150",
+            "equal": true
+          }
+        ]
+      }
+    ]
+  },
+  "bastide": {
+    "before": {
+      "file": {
+        "file": "bastide-P081/before/house.ifc",
+        "sha256": "c77cc3c6da6f349f6481ec729a4605ee3a3f0172125af09580e2615e70241301"
+      },
+      "units_to_metres": "0.001",
+      "unit_path": [
+        {
+          "step": 1,
+          "line_start": 8,
+          "line_end": 8,
+          "record_sha256": "9af270fbac81e06468ea167c61dbf03d6ca07bc04d4ebdfda08bb955e6b0f335",
+          "text": "#1=IFCPROJECT('0QSFizgIj3HRFNrBMIFyor',$,'bastide-montfuron',$,$,$,$,(#10),#5);"
+        },
+        {
+          "step": 5,
+          "line_start": 12,
+          "line_end": 12,
+          "record_sha256": "31120a60a175228e993742dd0d28c0cee9a6869e512e0d1eb18917aa4b8b7726",
+          "text": "#5=IFCUNITASSIGNMENT((#2,#3,#4));"
+        },
+        {
+          "step": 2,
+          "line_start": 9,
+          "line_end": 9,
+          "record_sha256": "234a402c16914af79d5e776e33e931e81d9a4c07f768e65538927cc6ae69a6a6",
+          "text": "#2=IFCSIUNIT(*,.LENGTHUNIT.,.MILLI.,.METRE.);"
+        }
+      ],
+      "records": {
+        "464": {
+          "step": 464,
+          "line_start": 401,
+          "line_end": 401,
+          "record_sha256": "3f44ffc3d560a07d0a769bba400c09bf97fd65c37208739c1adae7bf6f10d29c",
+          "text": "#464=IFCDOOR('0LCn74GAD2iwfz7V0RkByu',$,'D1',$,$,#758,#748,$,$,$,$,$,$);"
+        },
+        "761": {
+          "step": 761,
+          "line_start": 693,
+          "line_end": 693,
+          "record_sha256": "3ebd467ea6d632a0f3a28e6094730858aa1fe387bea92a7602121e00058069bc",
+          "text": "#761=IFCPROPERTYSET('295XDsTMHBkfsMDuCjmV3u',$,'HouseSpec',$,(#763,#764,#765,#766,#767,#768,#769,#770,#771,#772,#773,#774,#775,#776,#777,#778,#779,#780,#781,#782,#783,#784,#785));"
+        },
+        "762": {
+          "step": 762,
+          "line_start": 694,
+          "line_end": 694,
+          "record_sha256": "443db2a0ffc9cecc1fe85743ff44e963b9c06674f5eb852a43777d0882c9ef86",
+          "text": "#762=IFCRELDEFINESBYPROPERTIES('30ZrkApIr1Xex$836p59zO',$,$,$,(#464),#761);"
+        },
+        "763": {
+          "step": 763,
+          "line_start": 695,
+          "line_end": 695,
+          "record_sha256": "758fe2ed113a89e012e344f29b2ec40e11781490eb2aec3c9b0cc100309bd665",
+          "text": "#763=IFCPROPERTYSINGLEVALUE('host',$,IFCLABEL('MS'),$);"
+        },
+        "764": {
+          "step": 764,
+          "line_start": 696,
+          "line_end": 696,
+          "record_sha256": "0c8940d9d1e3990609990f7140a51d90f041ad5b1741a203cecdb292a6fde5a5",
+          "text": "#764=IFCPROPERTYSINGLEVALUE('width',$,IFCREAL(1900.),$);"
+        },
+        "780": {
+          "step": 780,
+          "line_start": 712,
+          "line_end": 712,
+          "record_sha256": "24e9d350f9efebe3ff4ee528eac3c690635c1c1abab881a434e3cd01df3fa885",
+          "text": "#780=IFCPROPERTYSINGLEVALUE('clear_width',$,IFCREAL(830.),$);"
+        }
+      },
+      "name": "D1",
+      "guid": "0LCn74GAD2iwfz7V0RkByu",
+      "paths": {
+        "host": {
+          "door": 464,
+          "relationship": 762,
+          "property_set": 761,
+          "property": 763
+        },
+        "width": {
+          "door": 464,
+          "relationship": 762,
+          "property_set": 761,
+          "property": 764
+        },
+        "clear_width": {
+          "door": 464,
+          "relationship": 762,
+          "property_set": 761,
+          "property": 780
+        }
+      },
+      "csv": {
+        "file": "bastide-P081/before/schedules/openings.csv",
+        "source_sha256": "08992c40a18f5dd883071c0c6586404edf0de99daa186eda6214e57b3d11aaeb",
+        "line": 2,
+        "header": "id,kind,host_wall,width_mm,height_mm,sill_mm,head_mm,from_wall_start_mm,clear_width_mm,mullions,frame,frame_size_mm,glazing,glass_area_m2",
+        "original_row": "D1,arched_door,MS,1900,2950,0,2950,5800,830,1,frame_white,60.0,glass_double,4.37",
+        "row_sha256_with_line_ending": "338689db87807c54d94579d5a11531c4ba3aa00d41c90b58daad8352f62561a3"
+      },
+      "checks": [
+        {
+          "id": "before-width_mm",
+          "field": "width_mm",
+          "document_mm": "1900",
+          "model_mm": "1900.0000",
+          "prediction": "correct"
+        },
+        {
+          "id": "before-clear_width_mm",
+          "field": "clear_width_mm",
+          "document_mm": "830",
+          "model_mm": "830.0000",
+          "prediction": "correct"
+        }
+      ]
+    },
+    "after": {
+      "file": {
+        "file": "bastide-P081/after/house.ifc",
+        "sha256": "2edcc3483f20ed564fb21b9fd627ab02cfa56f55710b9c264d7688c154d9605c"
+      },
+      "units_to_metres": "0.001",
+      "unit_path": [
+        {
+          "step": 1,
+          "line_start": 8,
+          "line_end": 8,
+          "record_sha256": "40aa99617f79802fef9c01bedfa7f256e4c64862b1a438c34b18cef323a05ba8",
+          "text": "#1=IFCPROJECT('0RP$A3GRP5jRTBJxBXQS4C',$,'bastide-montfuron',$,$,$,$,(#10),#5);"
+        },
+        {
+          "step": 5,
+          "line_start": 12,
+          "line_end": 12,
+          "record_sha256": "31120a60a175228e993742dd0d28c0cee9a6869e512e0d1eb18917aa4b8b7726",
+          "text": "#5=IFCUNITASSIGNMENT((#2,#3,#4));"
+        },
+        {
+          "step": 2,
+          "line_start": 9,
+          "line_end": 9,
+          "record_sha256": "234a402c16914af79d5e776e33e931e81d9a4c07f768e65538927cc6ae69a6a6",
+          "text": "#2=IFCSIUNIT(*,.LENGTHUNIT.,.MILLI.,.METRE.);"
+        }
+      ],
+      "records": {
+        "464": {
+          "step": 464,
+          "line_start": 401,
+          "line_end": 401,
+          "record_sha256": "27fe60ec19e57533e47615bb689b0a7fa5e092bd89ecda79f412bc682bd6b515",
+          "text": "#464=IFCDOOR('3lt0WO5Hv7MepBDcEXUsna',$,'D1',$,$,#882,#872,$,$,$,$,$,$);"
+        },
+        "885": {
+          "step": 885,
+          "line_start": 817,
+          "line_end": 817,
+          "record_sha256": "d8f43f205518d339df20fdef49663a5464dcfa83cab32c28635a6e339f6b3c02",
+          "text": "#885=IFCPROPERTYSET('3v$Dr7nmf0cuApQHRdY7ln',$,'HouseSpec',$,(#887,#888,#889,#890,#891,#892,#893,#894,#895,#896,#897,#898,#899,#900,#901,#902,#903,#904,#905,#906,#907,#908,#909,#910,#911,#912,#913));"
+        },
+        "886": {
+          "step": 886,
+          "line_start": 818,
+          "line_end": 818,
+          "record_sha256": "7053e57e8ca597b29a20b51933e37c4d966f532d97af7f9b3851a2674838d50e",
+          "text": "#886=IFCRELDEFINESBYPROPERTIES('0tNWKpTkn0ZfKZwIjyt9Gn',$,$,$,(#464),#885);"
+        },
+        "887": {
+          "step": 887,
+          "line_start": 819,
+          "line_end": 819,
+          "record_sha256": "0ef1a5d176238446b9e4a168be9e9785d779b71a3177ef004c702408a1a051bb",
+          "text": "#887=IFCPROPERTYSINGLEVALUE('host',$,IFCLABEL('MS'),$);"
+        },
+        "888": {
+          "step": 888,
+          "line_start": 820,
+          "line_end": 820,
+          "record_sha256": "0d3c2c0ac6b92222c5853713752873889146262c6e934f4fcef2ae3eaf501fe8",
+          "text": "#888=IFCPROPERTYSINGLEVALUE('width',$,IFCREAL(1900.),$);"
+        },
+        "903": {
+          "step": 903,
+          "line_start": 835,
+          "line_end": 835,
+          "record_sha256": "7a704f0695fbfcc13639e8900e503f5059d6550c63e256fb200706e564f8cf5d",
+          "text": "#903=IFCPROPERTYSINGLEVALUE('clear_width',$,IFCREAL(860.),$);"
+        }
+      },
+      "name": "D1",
+      "guid": "3lt0WO5Hv7MepBDcEXUsna",
+      "paths": {
+        "host": {
+          "door": 464,
+          "relationship": 886,
+          "property_set": 885,
+          "property": 887
+        },
+        "width": {
+          "door": 464,
+          "relationship": 886,
+          "property_set": 885,
+          "property": 888
+        },
+        "clear_width": {
+          "door": 464,
+          "relationship": 886,
+          "property_set": 885,
+          "property": 903
+        }
+      },
+      "csv": {
+        "file": "bastide-P081/after/schedules/openings.csv",
+        "source_sha256": "c631af730f7059c393ebcf9d23d3d165f62ebd8df28ed3380ae15b726900f85e",
+        "line": 2,
+        "header": "id,kind,host_wall,width_mm,height_mm,sill_mm,head_mm,from_wall_start_mm,clear_width_mm,clear_height_mm,rooms,mullions,frame,frame_size_mm,glazing,glass_area_m2",
+        "original_row": "D1,arched_door,MS,1900,3050,0,3050,5800,860,2040,living terrace,1,frame_white,60.0,glass_double,4.65",
+        "row_sha256_with_line_ending": "66e99df0d8875ad37d9a756ab4d603d5efc8881df3eb04f25f49d1a4d3d9c706"
+      },
+      "checks": [
+        {
+          "id": "after-width_mm",
+          "field": "width_mm",
+          "document_mm": "1900",
+          "model_mm": "1900.0000",
+          "prediction": "correct"
+        },
+        {
+          "id": "after-clear_width_mm",
+          "field": "clear_width_mm",
+          "document_mm": "860",
+          "model_mm": "860.0000",
+          "prediction": "correct"
+        }
+      ]
+    }
+  }
+}

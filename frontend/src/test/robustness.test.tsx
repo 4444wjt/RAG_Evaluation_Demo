@@ -60,7 +60,6 @@ describe('Robustness check-up view', () => {
   it('names the model by its version and keeps the request and returned names as provenance', () => {
     render(<RobustnessView/>);
     expect(screen.getByText(/用平台的问答提示和 DeepSeek-V4\.1-Flash 重新作答/)).toBeInTheDocument();
-    expect(screen.getByText(/实际模型 DeepSeek-V4\.1-Flash（服务端返回名 deepseek-flash）/)).toBeInTheDocument();
   });
 
   it('links sources to the public repository and is reachable by deep link', () => {

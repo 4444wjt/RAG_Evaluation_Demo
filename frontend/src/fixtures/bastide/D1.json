@@ -1,0 +1,149 @@
+{
+  "door_id": "D1",
+  "identity": "exact IfcDoor.Name and schedule id within each revision",
+  "inputs": {
+    "before/house.ifc": "c77cc3c6da6f349f6481ec729a4605ee3a3f0172125af09580e2615e70241301",
+    "before/schedules/openings.csv": "08992c40a18f5dd883071c0c6586404edf0de99daa186eda6214e57b3d11aaeb",
+    "after/house.ifc": "2edcc3483f20ed564fb21b9fd627ab02cfa56f55710b9c264d7688c154d9605c",
+    "after/schedules/openings.csv": "c631af730f7059c393ebcf9d23d3d165f62ebd8df28ed3380ae15b726900f85e"
+  },
+  "revisions": {
+    "before": "181dcc2d404902d55092852d7b89d770e9c9ebdc",
+    "after": "ff44456a25565eb271db92cf8848229dd21cd313"
+  },
+  "versions": {
+    "before": {
+      "schedule": {
+        "line": 2,
+        "id": "D1",
+        "kind": "arched_door",
+        "host_wall": "MS",
+        "width_mm": 1900,
+        "clear_width_mm": 830
+      },
+      "ifc": {
+        "schema": "IFC4",
+        "name": "D1",
+        "global_id": "0LCn74GAD2iwfz7V0RkByu",
+        "step": 464,
+        "entity_count": 26809,
+        "ifc_door_count": 11,
+        "metres_per_project_unit": 0.001,
+        "overall_width_status": "missing",
+        "overall_width_mm": null,
+        "house_spec": {
+          "host": {
+            "value": "MS",
+            "ifc_type": "IFCLABEL",
+            "property_step": 763,
+            "pset_step": 761,
+            "relationship_step": 762
+          },
+          "width": {
+            "value": 1900.0,
+            "ifc_type": "IFCREAL",
+            "property_step": 764,
+            "pset_step": 761,
+            "relationship_step": 762
+          },
+          "clear_width": {
+            "value": 830.0,
+            "ifc_type": "IFCREAL",
+            "property_step": 780,
+            "pset_step": 761,
+            "relationship_step": 762
+          }
+        }
+      },
+      "comparison": {
+        "door_opening": {
+          "ifc_mm": 1900,
+          "schedule_mm": 1900,
+          "match": true
+        },
+        "clear_opening": {
+          "ifc_mm": 830,
+          "schedule_mm": 830,
+          "match": true
+        },
+        "standard_overall": {
+          "ifc_mm": null,
+          "schedule_mm": 1900,
+          "match": null
+        }
+      }
+    },
+    "after": {
+      "schedule": {
+        "line": 2,
+        "id": "D1",
+        "kind": "arched_door",
+        "host_wall": "MS",
+        "width_mm": 1900,
+        "clear_width_mm": 860
+      },
+      "ifc": {
+        "schema": "IFC4",
+        "name": "D1",
+        "global_id": "3lt0WO5Hv7MepBDcEXUsna",
+        "step": 464,
+        "entity_count": 28483,
+        "ifc_door_count": 11,
+        "metres_per_project_unit": 0.001,
+        "overall_width_status": "missing",
+        "overall_width_mm": null,
+        "house_spec": {
+          "host": {
+            "value": "MS",
+            "ifc_type": "IFCLABEL",
+            "property_step": 887,
+            "pset_step": 885,
+            "relationship_step": 886
+          },
+          "width": {
+            "value": 1900.0,
+            "ifc_type": "IFCREAL",
+            "property_step": 888,
+            "pset_step": 885,
+            "relationship_step": 886
+          },
+          "clear_width": {
+            "value": 860.0,
+            "ifc_type": "IFCREAL",
+            "property_step": 903,
+            "pset_step": 885,
+            "relationship_step": 886
+          }
+        }
+      },
+      "comparison": {
+        "door_opening": {
+          "ifc_mm": 1900,
+          "schedule_mm": 1900,
+          "match": true
+        },
+        "clear_opening": {
+          "ifc_mm": 860,
+          "schedule_mm": 860,
+          "match": true
+        },
+        "standard_overall": {
+          "ifc_mm": null,
+          "schedule_mm": 1900,
+          "match": null
+        }
+      }
+    }
+  },
+  "schedule_delta_mm": {
+    "width_mm": 0,
+    "clear_width_mm": 30
+  },
+  "same_global_id": false,
+  "same_schedule_host_and_kind": true,
+  "ifc_delta_mm": {
+    "door_opening": 0,
+    "clear_opening": 30,
+    "standard_overall": null
+  }
+}

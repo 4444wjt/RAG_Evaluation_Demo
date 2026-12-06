@@ -315,8 +315,8 @@ describe('comparison metrics table', () => {
     render(<ComparisonView result={result} />);
     const table = screen.getByRole('table', { name: /各模型的全部原始指标/ });
     const explanation = '本次结果没有该项可显示值；可能未计算、无适用样本或返回空值，具体原因未区分。';
-    expect(table.querySelector('caption')).toHaveTextContent('— 表示本次结果无此值，不等于 0');
-    expect(document.querySelector('.comparison-table-panel .comparison-source-note')).toHaveTextContent('— 表示本次结果无此值，不等于 0');
+    expect(table.querySelector('caption')).toHaveTextContent('— 表示本次结果无此值');
+    expect(document.querySelector('.comparison-table-panel .comparison-source-note')).toHaveTextContent('— 表示无此值');
     expect(table.querySelectorAll('td.comparison-missing span')).toHaveLength(6);
     table.querySelectorAll('td.comparison-missing span').forEach((cell) => {
       expect(cell).toHaveTextContent(/^—$/);

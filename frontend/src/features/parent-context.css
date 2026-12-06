@@ -8,7 +8,7 @@
 .pc-panel > .audit-panel-head p { max-width: 72ch; }
 .pc-view .readonly-notice { margin-bottom: 0; }
 .pc-chip { color: var(--info); background: var(--info-surface); border-color: var(--info-border); }
-.pc-view code { font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); }
+.pc-view code { font-family: var(--font-mono); font-size: 13px; color: var(--text-secondary); }
 .pc-section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 .pc-view h3 { font-size: var(--font-size-subheading); font-weight: 600; }
 
@@ -17,7 +17,7 @@
 .pc-steps::before, .pc-steps::after { content: ''; position: absolute; top: 11px; left: 10%; right: 10%; height: 2px; border-radius: 1px; background: var(--border-subtle); }
 .pc-steps::after { background: linear-gradient(90deg, color-mix(in srgb, var(--brand) 55%, transparent), var(--brand)); transform: scaleX(var(--pc-progress, 0)); transform-origin: left center; transition: transform 560ms var(--pc-ease); }
 .pc-steps li { position: relative; z-index: 1; display: grid; justify-items: center; gap: 6px; font-size: var(--font-size-caption); color: var(--text-muted); text-align: center; transition: color 240ms ease-out; }
-.pc-step-dot { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--text-secondary); background: var(--bg-surface); box-shadow: inset 0 0 0 1px var(--border-strong); transition: background-color 240ms ease-out, color 240ms ease-out, box-shadow 240ms ease-out; }
+.pc-step-dot { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--text-secondary); background: var(--bg-surface); box-shadow: inset 0 0 0 1px var(--border-strong); transition: background-color 240ms ease-out, color 240ms ease-out, box-shadow 240ms ease-out; }
 .pc-steps li.is-current { color: var(--text-primary); font-weight: 600; }
 .pc-steps li.is-current .pc-step-dot { color: var(--brand); box-shadow: inset 0 0 0 1.5px var(--brand), 0 0 0 4px color-mix(in srgb, var(--brand) 14%, transparent); }
 .pc-steps li.is-done { color: var(--text-secondary); }
@@ -48,7 +48,7 @@
 .pc-slot-body { display: grid; align-content: start; gap: 4px; min-width: 0; }
 .pc-slot-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
 .pc-slot[data-loaded] .pc-slot-title { padding-right: 52px; }
-.pc-slot-title strong { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+.pc-slot-title strong { font-size: 16px; font-weight: 600; color: var(--text-primary); }
 .pc-slot-body small { font-size: var(--font-size-caption); line-height: 1.6; color: var(--text-secondary); }
 .pc-slot-status { display: grid; gap: 2px; margin-top: 4px; font-size: var(--font-size-label); color: var(--text-muted); }
 .pc-slot-file { color: var(--text-primary); font-variant-numeric: tabular-nums; animation: pc-rise 320ms var(--pc-ease) both; }
@@ -83,20 +83,20 @@
 .pc-ids dd small { display: block; margin-top: 2px; font-size: var(--font-size-caption); color: var(--text-secondary); }
 .pc-ids dd small.is-matched { color: var(--info); }
 .pc-preview-head { display: grid; gap: 4px; }
-.pc-preview-head h4 { font-size: 15px; font-weight: 600; }
+.pc-preview-head h4 { font-size: 16px; font-weight: 600; }
 .pc-preview { display: grid; gap: 2px; max-height: 440px; margin: 0; padding: 6px; overflow: auto; overscroll-behavior: contain; list-style: none; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-control); scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
 .pc-preview:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.pc-preview li { display: grid; grid-template-columns: 3.5em minmax(0, 1fr) auto; align-items: baseline; gap: 12px; padding: 8px 10px; border-radius: 6px; font-size: 15px; line-height: 1.8; animation: pc-rise 360ms var(--pc-ease) both; animation-delay: calc(var(--pc-row, 0) * 28ms); }
+.pc-preview li { display: grid; grid-template-columns: 3.5em minmax(0, 1fr) auto; align-items: baseline; gap: 12px; padding: 8px 10px; border-radius: 6px; font-size: 16px; line-height: 1.8; animation: pc-rise 360ms var(--pc-ease) both; animation-delay: calc(var(--pc-row, 0) * 28ms); }
 .pc-preview li.is-hit { background: color-mix(in srgb, var(--brand) 8%, transparent); box-shadow: inset 2px 0 0 var(--brand); }
-.pc-pos { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); text-align: right; font-variant-numeric: tabular-nums; }
+.pc-pos { font-family: var(--font-mono); font-size: 13px; color: var(--text-muted); text-align: right; font-variant-numeric: tabular-nums; }
 .pc-preview li.is-hit .pc-pos { color: var(--brand); }
 .pc-line { min-width: 0; color: var(--text-primary); white-space: pre-wrap; overflow-wrap: anywhere; }
-.pc-tag { padding: 1px 6px; border-radius: var(--radius-badge); font-size: 11px; font-weight: 600; line-height: 1.6; white-space: nowrap; color: var(--text-secondary); background: var(--bg-elevated); }
+.pc-tag { padding: 1px 6px; border-radius: var(--radius-badge); font-size: 12px; font-weight: 600; line-height: 1.6; white-space: nowrap; color: var(--text-secondary); background: var(--bg-elevated); }
 .pc-preview li.is-hit .pc-tag { color: var(--text-on-accent); background: var(--brand); }
 .pc-diagnostics { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .pc-diagnostics li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 14px 16px; border: 1px solid var(--warning-border); border-radius: var(--radius-control); background: var(--warning-surface); }
 .pc-diagnostics li > svg { margin-top: 4px; color: var(--warning); }
-.pc-diagnostics strong { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+.pc-diagnostics strong { font-size: 16px; font-weight: 600; color: var(--text-primary); }
 .pc-diagnostics p { margin-top: 4px; color: var(--text-secondary); }
 .pc-diagnostics small { display: block; margin-top: 6px; font-size: var(--font-size-caption); color: var(--text-muted); }
 .pc-limits summary { width: fit-content; cursor: pointer; font-size: var(--font-size-label); color: var(--text-secondary); }
@@ -140,7 +140,7 @@
 }
 @media (max-width: 540px) {
   .pc-drop { padding: 12px; }
-  .pc-steps li { font-size: 11px; }
+  .pc-steps li { font-size: 12px; }
 }
 /* 全局规则已停止过渡与动画；这里再隐藏会停在半途的流光和进度条，只留文字状态。 */
 @media (prefers-reduced-motion: reduce) {

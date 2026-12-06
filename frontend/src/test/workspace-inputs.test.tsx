@@ -138,6 +138,19 @@ describe('Workspace examples and real computer-file import', () => {
     expect(page.run).not.toHaveBeenCalled();
   });
 
+  it('restores the imported computer document after switching to recognition', async () => {
+    const file = new File(['原资料'], '原资料.txt');
+    const page = workspace({ config: { docPath: documentPath, docImport: imported(file) } });
+
+    await userEvent.click(screen.getByRole('button', { name: '图片/音频识别' }));
+    await userEvent.click(screen.getByRole('button', { name: '电脑文件' }));
+
+    expect(page.config().docPath).toBe(documentPath);
+    expect(page.config().docImport).toEqual(imported(file));
+    expect(screen.getByRole('button', { name: '开始评测' })).toBeEnabled();
+    expect(requests).not.toHaveBeenCalled();
+  });
+
   it('blocks duplicate uploads, configuration changes and evaluation while importing', async () => {
     let finish!: (value: Response) => void;
     requests.mockImplementationOnce(() => new Promise<Response>((resolve) => { finish = resolve; }));

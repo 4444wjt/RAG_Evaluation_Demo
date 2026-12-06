@@ -1,0 +1,262 @@
+{
+  "arm": "v2",
+  "fresh_change_sha256": "3f1d69d8f7e8ea1c73ba5945e58cf01ceab1d90ec921adb4c1fb98f7f1f96ab7",
+  "rows": [
+    {
+      "case": "Duplex",
+      "version": "after",
+      "source": {
+        "file": "bim-P079-20261127/native-full-v1/inputs/document-rows.json",
+        "sha256": "1b6573bf6eeef34f8d3f0ffe7cdf64b8e58f31b17a0f1c1dcbf258828337f5e6"
+      },
+      "document": {
+        "id": "R1",
+        "guid": "1hOSvn6df7F8_7GcBWlRGQ",
+        "text": "交付门表：门A，模型总宽 1250 mm。"
+      },
+      "result": {
+        "id": "R1",
+        "component": "1hOSvn6df7F8_7GcBWlRGQ",
+        "revision": "after",
+        "prediction": "wrong",
+        "checks": [
+          {
+            "property": "overall_width_mm",
+            "quote": "1250 mm",
+            "document_mm": "1250",
+            "model_mm": "1150",
+            "equal": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "Duplex",
+      "version": "after",
+      "source": {
+        "file": "bim-P079-20261127/native-full-v1/inputs/document-rows.json",
+        "sha256": "1b6573bf6eeef34f8d3f0ffe7cdf64b8e58f31b17a0f1c1dcbf258828337f5e6"
+      },
+      "document": {
+        "id": "R2",
+        "guid": "1hOSvn6df7F8_7GcBWlRGQ",
+        "text": "安装说明：门A模型总宽按 125 cm 登记。"
+      },
+      "result": {
+        "id": "R2",
+        "component": "1hOSvn6df7F8_7GcBWlRGQ",
+        "revision": "after",
+        "prediction": "wrong",
+        "checks": [
+          {
+            "property": "overall_width_mm",
+            "quote": "125 cm",
+            "document_mm": "1250",
+            "model_mm": "1150",
+            "equal": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "Duplex",
+      "version": "after",
+      "source": {
+        "file": "bim-P079-20261127/native-full-v1/inputs/document-rows.json",
+        "sha256": "1b6573bf6eeef34f8d3f0ffe7cdf64b8e58f31b17a0f1c1dcbf258828337f5e6"
+      },
+      "document": {
+        "id": "R3",
+        "guid": "1hOSvn6df7F8_7GcBWlRH8",
+        "text": "交付门表：门B，模型总宽 1250 mm。"
+      },
+      "result": {
+        "id": "R3",
+        "component": "1hOSvn6df7F8_7GcBWlRH8",
+        "revision": "after",
+        "prediction": "correct",
+        "checks": [
+          {
+            "property": "overall_width_mm",
+            "quote": "1250 mm",
+            "document_mm": "1250",
+            "model_mm": "1250",
+            "equal": true
+          }
+        ]
+      }
+    },
+    {
+      "case": "Duplex",
+      "version": "after",
+      "source": {
+        "file": "bim-P079-20261127/native-full-v1/inputs/document-rows.json",
+        "sha256": "1b6573bf6eeef34f8d3f0ffe7cdf64b8e58f31b17a0f1c1dcbf258828337f5e6"
+      },
+      "document": {
+        "id": "R4",
+        "guid": "1hOSvn6df7F8_7GcBWlRGQ",
+        "text": "修订清单：门A的模型总宽已更新为 1150 mm。"
+      },
+      "result": {
+        "id": "R4",
+        "component": "1hOSvn6df7F8_7GcBWlRGQ",
+        "revision": "after",
+        "prediction": "correct",
+        "checks": [
+          {
+            "property": "overall_width_mm",
+            "quote": "1150 mm",
+            "document_mm": "1150",
+            "model_mm": "1150",
+            "equal": true
+          }
+        ]
+      }
+    },
+    {
+      "case": "Bastide D1",
+      "version": "before",
+      "source": {
+        "file": "bastide-P081/before/schedules/openings.csv",
+        "source_sha256": "08992c40a18f5dd883071c0c6586404edf0de99daa186eda6214e57b3d11aaeb",
+        "line": 2,
+        "header": "id,kind,host_wall,width_mm,height_mm,sill_mm,head_mm,from_wall_start_mm,clear_width_mm,mullions,frame,frame_size_mm,glazing,glass_area_m2",
+        "original_row": "D1,arched_door,MS,1900,2950,0,2950,5800,830,1,frame_white,60.0,glass_double,4.37",
+        "row_sha256_with_line_ending": "338689db87807c54d94579d5a11531c4ba3aa00d41c90b58daad8352f62561a3"
+      },
+      "document": {
+        "id": "before-width_mm",
+        "revision": "before",
+        "document": {
+          "element_id": "D1",
+          "field": "width_mm",
+          "value_mm": "1900"
+        }
+      },
+      "result": {
+        "id": "before-width_mm",
+        "component": "D1",
+        "revision": "before",
+        "prediction": "correct",
+        "checks": [
+          {
+            "property": "width_mm",
+            "quote": "1900mm",
+            "document_mm": "1900",
+            "model_mm": "1900.0000",
+            "equal": true
+          }
+        ]
+      }
+    },
+    {
+      "case": "Bastide D1",
+      "version": "before",
+      "source": {
+        "file": "bastide-P081/before/schedules/openings.csv",
+        "source_sha256": "08992c40a18f5dd883071c0c6586404edf0de99daa186eda6214e57b3d11aaeb",
+        "line": 2,
+        "header": "id,kind,host_wall,width_mm,height_mm,sill_mm,head_mm,from_wall_start_mm,clear_width_mm,mullions,frame,frame_size_mm,glazing,glass_area_m2",
+        "original_row": "D1,arched_door,MS,1900,2950,0,2950,5800,830,1,frame_white,60.0,glass_double,4.37",
+        "row_sha256_with_line_ending": "338689db87807c54d94579d5a11531c4ba3aa00d41c90b58daad8352f62561a3"
+      },
+      "document": {
+        "id": "before-clear_width_mm",
+        "revision": "before",
+        "document": {
+          "element_id": "D1",
+          "field": "clear_width_mm",
+          "value_mm": "830"
+        }
+      },
+      "result": {
+        "id": "before-clear_width_mm",
+        "component": "D1",
+        "revision": "before",
+        "prediction": "correct",
+        "checks": [
+          {
+            "property": "clear_width_mm",
+            "quote": "830mm",
+            "document_mm": "830",
+            "model_mm": "830.0000",
+            "equal": true
+          }
+        ]
+      }
+    },
+    {
+      "case": "Bastide D1",
+      "version": "after",
+      "source": {
+        "file": "bastide-P081/after/schedules/openings.csv",
+        "source_sha256": "c631af730f7059c393ebcf9d23d3d165f62ebd8df28ed3380ae15b726900f85e",
+        "line": 2,
+        "header": "id,kind,host_wall,width_mm,height_mm,sill_mm,head_mm,from_wall_start_mm,clear_width_mm,clear_height_mm,rooms,mullions,frame,frame_size_mm,glazing,glass_area_m2",
+        "original_row": "D1,arched_door,MS,1900,3050,0,3050,5800,860,2040,living terrace,1,frame_white,60.0,glass_double,4.65",
+        "row_sha256_with_line_ending": "66e99df0d8875ad37d9a756ab4d603d5efc8881df3eb04f25f49d1a4d3d9c706"
+      },
+      "document": {
+        "id": "after-width_mm",
+        "revision": "after",
+        "document": {
+          "element_id": "D1",
+          "field": "width_mm",
+          "value_mm": "1900"
+        }
+      },
+      "result": {
+        "id": "after-width_mm",
+        "component": "D1",
+        "revision": "after",
+        "prediction": "correct",
+        "checks": [
+          {
+            "property": "width_mm",
+            "quote": "1900mm",
+            "document_mm": "1900",
+            "model_mm": "1900.0000",
+            "equal": true
+          }
+        ]
+      }
+    },
+    {
+      "case": "Bastide D1",
+      "version": "after",
+      "source": {
+        "file": "bastide-P081/after/schedules/openings.csv",
+        "source_sha256": "c631af730f7059c393ebcf9d23d3d165f62ebd8df28ed3380ae15b726900f85e",
+        "line": 2,
+        "header": "id,kind,host_wall,width_mm,height_mm,sill_mm,head_mm,from_wall_start_mm,clear_width_mm,clear_height_mm,rooms,mullions,frame,frame_size_mm,glazing,glass_area_m2",
+        "original_row": "D1,arched_door,MS,1900,3050,0,3050,5800,860,2040,living terrace,1,frame_white,60.0,glass_double,4.65",
+        "row_sha256_with_line_ending": "66e99df0d8875ad37d9a756ab4d603d5efc8881df3eb04f25f49d1a4d3d9c706"
+      },
+      "document": {
+        "id": "after-clear_width_mm",
+        "revision": "after",
+        "document": {
+          "element_id": "D1",
+          "field": "clear_width_mm",
+          "value_mm": "860"
+        }
+      },
+      "result": {
+        "id": "after-clear_width_mm",
+        "component": "D1",
+        "revision": "after",
+        "prediction": "correct",
+        "checks": [
+          {
+            "property": "clear_width_mm",
+            "quote": "860mm",
+            "document_mm": "860",
+            "model_mm": "860.0000",
+            "equal": true
+          }
+        ]
+      }
+    }
+  ]
+}

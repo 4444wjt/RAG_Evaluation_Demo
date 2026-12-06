@@ -35,7 +35,7 @@ function useGateSettle(load: object | null, model: string): string | undefined {
   return settle;
 }
 
-export function OverviewView({ result, resultLoad, onConfigure, onDemo, onCompare, onTrace, demoDisabled = false, resultMeta, gateProvenance, gateRequest }: { result: EvaluationResult | null; resultLoad?: object; onConfigure: () => void; onDemo: () => void; onCompare: () => void; onTrace: () => void; demoDisabled?: boolean; resultMeta?: ReactNode; gateProvenance?: DemoFixture['provenance']; gateRequest?: { useDefaultThresholds: boolean; faithThreshold: number | null; contextThreshold: number | null } | null }) {
+export function OverviewView({ result, resultLoad, onConfigure, onDemo, onCompare, onTrace, onImprove, demoDisabled = false, resultMeta, gateProvenance, gateRequest }: { result: EvaluationResult | null; resultLoad?: object; onConfigure: () => void; onDemo: () => void; onCompare: () => void; onTrace: () => void; onImprove?: (model: string) => void; demoDisabled?: boolean; resultMeta?: ReactNode; gateProvenance?: DemoFixture['provenance']; gateRequest?: { useDefaultThresholds: boolean; faithThreshold: number | null; contextThreshold: number | null } | null }) {
   const [selection, setSelection] = useState<{ result: EvaluationResult | null; model: string }>({ result: null, model: '' });
   const models = result ? result.summary.filter((row) => typeof row.model === 'string' && row.model.length > 0) : [];
   const defaultModel = models.find((row) => numberValue(row.faithfulness) !== null);
@@ -104,7 +104,7 @@ export function OverviewView({ result, resultLoad, onConfigure, onDemo, onCompar
     <section className={`quality-gate ${gateClass}${gateSettle ? ` ${gateSettle}` : ''}`} aria-labelledby="current-gate-title">
       <div className="gate-summary">
         <div className="gate-status-block">
-          <h2 className="gate-label" id="current-gate-title"><Icon name="shield" size={16}/>当前模型质量门禁</h2>
+          <h2 className="gate-label" id="current-gate-title" data-outline="质量门禁"><Icon name="shield" size={16}/>当前模型质量门禁</h2>
           <div className="gate-status" role="status" aria-live="polite" aria-atomic="true">
             <strong className="gate-value">{gateStatus}</strong>
             <span className="gate-description">{currentModelGatePassed === null ? '无法判定' : currentModelGatePassed ? '通过规则检查' : '未达到门槛'}</span>
@@ -126,13 +126,14 @@ export function OverviewView({ result, resultLoad, onConfigure, onDemo, onCompar
         </div>
       </div>
       {gateProvenance && <p className="gate-snapshot-scope">当前快照包含 {snapshotQuestionCount} 个问题、{Object.keys(result.model_dfs).length} 个模型、{snapshotRows.length} 条回答。</p>}
-      <p className="gate-interpretation">{gateProvenance ? '演示结果来自已保存的快照；门禁按其中正向用例的忠实度与上下文精度判定。' : '门禁按本次正向用例的忠实度与上下文精度判定。'}</p>
-      <details className="gate-details"><summary><Icon name="shield" size={16}/>门禁依据与原始记录<Icon name="chevron" size={15}/></summary><div><p className="muted result-context-note">切换模型可查看各自的指标，以及按现有阈值得出的门禁结论；原始门禁记录保持不变。</p><p className="original-gate">{`原始评测门禁：${result.gate_passed ? 'PASS' : 'FAIL'}`}</p><p>{textValue(result.gate_message, '原始门禁说明未记录。')}</p><p className="muted">原始门禁采用首个有效评测模型的正向指标；当前卡片检查所选模型，不改写原始记录。</p><p className="muted">{thresholdNote}</p><p className="muted">下列两项属于当前摘要模型，不用于重写原始评测门禁。</p><dl><div><dt>正向忠实度</dt><dd>{summaryValue(selected?.pos_faithfulness, percent)}</dd></div><div><dt>正向上下文精度</dt><dd>{summaryValue(selected?.pos_context_precision, percent)}</dd></div><div><dt>总评测耗时</dt><dd>{seconds(result.total_elapsed_seconds)}</dd></div></dl></div></details>
+      <div className="page-actions">{onImprove && <button type="button" className="btn btn-secondary" onClick={() => onImprove(selectedModel)}>查看改进候选</button>}</div>
+      <p className="gate-interpretation">{gateProvenance ? 'PASS 表示指定正向样本达到现有门槛。' : '门禁结论按规则检查得出。'}</p>
+      <details className="gate-details"><summary><Icon name="shield" size={16}/>门禁依据与原始记录<Icon name="chevron" size={15}/></summary><div><p className="original-gate">{`原始评测门禁：${result.gate_passed ? 'PASS' : 'FAIL'}`}</p><p>{textValue(result.gate_message, '原始门禁说明未记录。')}</p><p className="muted">{thresholdNote}</p><dl><div><dt>正向忠实度</dt><dd>{summaryValue(selected?.pos_faithfulness, percent)}</dd></div><div><dt>正向上下文精度</dt><dd>{summaryValue(selected?.pos_context_precision, percent)}</dd></div><div><dt>总评测耗时</dt><dd>{seconds(result.total_elapsed_seconds)}</dd></div></dl></div></details>
     </section>
-    <section className="kpi-strip" aria-label="评测核心指标">
+    <section className="kpi-strip" id="overview-kpi" data-outline="核心指标" aria-label="评测核心指标">
       {cards.map((card) => <div className="metric-tile" key={card.label}><span>{card.label}</span><strong className={card.value === '暂无数据' ? 'metric-missing' : card.value === '0' ? 'metric-zero' : undefined}>{card.value}</strong><small>{card.note}</small></div>)}
     </section>
-    <section className="ability-section"><div className="section-heading"><div><h2>模型评测能力分析</h2><p>图中整体均值用于模型横向比较；当前模型门禁仅检查正向忠实度与正向上下文精度。</p></div><span className="subtle-tag">数值越高表现越好</span></div><MetricBars rows={result.summary_df} gateLine={gateLine}/></section>
+    <section className="ability-section"><div className="section-heading"><div><h2 id="overview-abilities" data-outline="模型能力">模型评测能力分析</h2><p>图中整体均值用于模型横向比较；当前模型门禁仅检查正向忠实度与正向上下文精度。</p></div><span className="subtle-tag">数值越高表现越好</span></div><MetricBars rows={result.summary_df} gateLine={gateLine}/></section>
     <div className="overview-bottom">
       <button className="analysis-entry" data-spotlight onClick={onCompare}><Icon name="chart" size={24}/><span><strong>比较模型表现</strong><small>查看完整指标与模型耗时</small></span><SlideArrow/></button>
       <button className="analysis-entry" data-spotlight onClick={onTrace}><Icon name="trace" size={24}/><span><strong>检查幻觉证据</strong><small>展开回答、原子陈述与检索原文</small></span><SlideArrow/></button>

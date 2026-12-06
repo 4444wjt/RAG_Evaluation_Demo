@@ -32,7 +32,7 @@ export function ByokModelsView({ onModelsChange }: { onModelsChange?: (models: M
   };
   return <div className="audit-view mc-view">
     <section className="audit-panel" aria-labelledby="byok-title">
-      <div className="audit-panel-head"><div><h2 id="byok-title">使用自己的模型</h2><p>填写 OpenAI 兼容接口和自己的 API Key，再回到工作区选择模型、开始评测。</p></div>
+      <div className="audit-panel-head"><div><h2 id="byok-title" data-outline="模型接入">使用自己的模型</h2><p>填写 OpenAI 兼容接口和自己的 API Key，再回到工作区选择模型、开始评测。</p></div>
         {!draft && <button type="button" className="btn btn-primary" disabled={models.length >= MAX_BYOK_MODELS} onClick={() => open()}><Icon name="layers" size={15}/>配置模型</button>}</div>
       <p className="audit-note">最多 3 个模型（含独立裁判）。运行时由本站后端向所选服务发起请求，费用由所选服务收取。密钥仅保存在当前页面内存，不写入浏览器存储、历史或下载包，刷新后需重填；资料与历史在会话闲置24小时后清理，请及时下载。</p>
       {notice && <p className="mc-notice" role="status">{notice}</p>}

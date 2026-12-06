@@ -90,7 +90,7 @@ const reliabilityCopy: Record<TraceState, { label: string; description: string; 
   evidence_ready: { label: '可验证', description: '回答中的事实陈述已生成逐句证据关系，可以检查回答是否被上下文支持。', tone: 'positive', icon: 'shield', direction: '利好' },
   refusal: { label: '正确拒答', description: '模型正确识别到检索材料未提供相关信息，选择拒答而非编造，避免了幻觉。', tone: 'info', icon: 'file', direction: '利好' },
   unexpected_refusal: { label: '异常拒答', description: '模型在该正向用例上未给出应有回答，可能漏答；需检查检索或生成环节。', tone: 'warning', icon: 'alert', direction: '待复核' },
-  no_trace: { label: '需要检查', description: '模型已生成回答，但当前无法建立回答与检索依据的逐句对应关系。该状态不代表回答一定错误。', tone: 'warning', icon: 'alert', direction: '待复核' },
+  no_trace: { label: '需要检查', description: '模型已生成回答，但当前无法建立回答与检索依据的逐句对应关系。', tone: 'warning', icon: 'alert', direction: '待复核' },
   filtered_all: { label: '需要检查', description: '模型返回了候选陈述，但全部未通过原文校验而被过滤。需要检查过滤规则是否误删了正常陈述。', tone: 'warning', icon: 'alert', direction: '待复核' },
   trace_error: { label: '评测链路异常', description: 'Trace处理过程失败，无法完成证据验证。', tone: 'danger', icon: 'alert', direction: '链路异常' },
   legacy: { label: '信息不足', description: '该条记录缺少回答类型与逐句证据链信息，无法评估该回答是否有依据；这属于记录本身的信息边界，与本次评测链路无关。', tone: 'neutral', icon: 'trace', direction: '无法评估' },
@@ -157,7 +157,7 @@ function TraceDiagnostics({ trace }: { trace: TraceData }) {
   return <details className="trace-processing-record">
     <summary>Trace 处理记录{trace.status === 'partial' && ' · 部分候选未通过校验'}</summary>
     <div>
-      <p>这里列出模型调用和格式校验记录；逐句判断可结合引用原文核查。</p>
+      <p>这里只记录调用与格式校验。</p>
       <dl>
         <div><dt>处理版本</dt><dd>{typeof data.version === 'string' ? data.version : '未记录'}</dd></div>
         <div><dt>响应模型</dt><dd>{typeof data.returned_model === 'string' ? data.returned_model : '未记录'}</dd></div>
@@ -300,7 +300,7 @@ function showStatement(index: number) {
 function VerificationScope({ trace, statements, contexts, state, document }: { trace: TraceData; statements: Statement[] | null; contexts: Context[]; state: TraceState; document: SourceDocument | null }) {
   const { rows, gaps } = verificationScope(trace, statements, contexts, state, document);
   return <section className="trace-scope-section" aria-labelledby="trace-scope-title">
-    <div className="trace-section-heading"><div><h4 id="trace-scope-title">核验范围与证据缺口</h4><p className="trace-verdict-note">这条回答核对到了哪一层、还缺什么。只列计数，不合成可信度分数。</p></div></div>
+    <div className="trace-section-heading"><div><h4 id="trace-scope-title" data-outline="证据缺口">核验范围与证据缺口</h4><p className="trace-verdict-note">这条回答核对到了哪一层、还缺什么。</p></div></div>
     <dl className="trace-scope">{rows.map((row) => <div key={row.layer} className={`trace-scope-row trace-scope-row--${row.tone}`}>
       <dt><span>{row.layer}</span><small>{row.method}</small></dt>
       <dd><strong>{row.value}</strong><span>{row.note}</span></dd>
@@ -310,7 +310,7 @@ function VerificationScope({ trace, statements, contexts, state, document }: { t
       {gaps.length > 0 ? <ul>{gaps.map((gap) => <li key={gap.label}>{gap.statement === undefined ? <span>{gap.label}</span>
         : <button type="button" onClick={() => showStatement(gap.statement!)}>{gap.label}</button>}</li>)}</ul>
         : null}
-      <p>{gaps.length === 0 ? '没有标出具体项。' : ''}这不代表回答无误：事实正确与抽取完整性都未核查。</p>
+      <p>{gaps.length === 0 ? '没有标出具体项。' : ''}事实正确与抽取完整性未核查。</p>
     </div>
   </section>;
 }
@@ -318,7 +318,7 @@ function VerificationScope({ trace, statements, contexts, state, document }: { t
 function VerdictMix({ result, models, current, onSelect }: { result: EvaluationResult; models: string[]; current: string; onSelect: (model: string) => void }) {
   const order = result.summary_df.map((row) => row.model);
   return <section className="trace-mix" aria-labelledby="trace-mix-title">
-    <div className="trace-mix-heading"><div><h2 id="trace-mix-title">逐句判定构成</h2><p className="muted">按各模型全部回答的原始逐句记录统计；点击一行查看该模型明细。</p></div>
+    <div className="trace-mix-heading"><div><h2 id="trace-mix-title" data-outline="判定概览">逐句判定构成</h2><p className="muted">点击一行查看该模型明细。</p></div>
       <p className="viz-legend viz-legend-inline">{MIX_ORDER.map((verdict) => <Fragment key={verdict}><i className={`verdict-${verdict}`} />{verdictLabels[verdict]}</Fragment>)}</p></div>
     <div className="verdict-mix">{models.map((name, index) => {
       const mix = verdictMix(result.model_dfs[name] ?? []);
@@ -352,7 +352,7 @@ export function TraceView({ result, document = null }: { result: EvaluationResul
     {result && models.length > 0 && <VerdictMix result={result} models={models} current={model} onSelect={(name) => setSelection({ result, model: name, index: 0 })} />}
     <header className="trace-toolbar">
       <div>
-        <h2 id="trace-view-title">逐句溯源</h2>
+        <h2 id="trace-view-title" data-outline="选择问题">逐句溯源</h2>
         <p className="muted">按模型与测试问题检查原始判定、证据和检索上下文。</p>
       </div>
       {models.length > 0 && <label className="trace-model-field">
@@ -425,7 +425,7 @@ export function TraceView({ result, document = null }: { result: EvaluationResul
               </div>
             </div>
             <div className="trace-answer-heading">
-              <h4 id="trace-answer-title" tabIndex={-1} className="workspace-focus-target">模型回答</h4>
+              <h4 id="trace-answer-title" tabIndex={-1} className="workspace-focus-target" data-outline="模型回答">模型回答</h4>
             </div>
             <p className="trace-answer">{textValue(row.answer, '回答原文未记录')}</p>
             {answerMode === 'unknown' && <p className="trace-answer-note">历史记录没有可靠的回答类型元数据，不能据此判断是正常回答、拒答说明还是前提纠正。</p>}
@@ -436,7 +436,7 @@ export function TraceView({ result, document = null }: { result: EvaluationResul
           <VerificationScope trace={trace} statements={statements} contexts={contexts} state={traceState} document={document}/>
 
           <section className="trace-statements-section" aria-labelledby="trace-statements-title">
-            <div className="trace-section-heading"><div><h4 id="trace-statements-title">逐句判定</h4><p className="trace-verdict-note">查看模型对每句陈述的判断，对照引用的原文核对依据。</p></div><span>来自原始溯源记录</span></div>
+            <div className="trace-section-heading"><div><h4 id="trace-statements-title" data-outline="逐句判定">逐句判定</h4></div><span>来自原始溯源记录</span></div>
             {statements && statements.length > 0 ? <div className="trace-statements">
               {statements.map((statement, index) => {
                 const matchingContext = statement.evidence.trim()
@@ -459,7 +459,7 @@ export function TraceView({ result, document = null }: { result: EvaluationResul
           </section>
 
           <section className="trace-contexts-section" aria-labelledby="trace-contexts-title">
-            <div className="trace-section-heading"><h4 id="trace-contexts-title">检索上下文</h4><span>{contexts.some((context) => context.originalText) ? '保留原始文本' : `${contexts.length} 个片段`}</span></div>
+            <div className="trace-section-heading"><h4 id="trace-contexts-title" data-outline="上下文">检索上下文</h4><span>{contexts.some((context) => context.originalText) ? '保留原始文本' : `${contexts.length} 个片段`}</span></div>
             {contexts.length > 0 ? <div className="trace-contexts">{contexts.map((context, index) => <details className="trace-context" key={index}>
               <summary><Icon name="chevron" size={14} /><span className="trace-context-title">{context.originalText ? '上下文原始文本' : `检索片段 ${index + 1}`}</span><span className="trace-context-preview">{context.text.slice(0, 64)}</span></summary>
               <div className="trace-context-body">{context.originalText && <p className="trace-context-note">文件中保存的上下文原文，未拆分为独立片段。</p>}<p>{context.text}</p></div>

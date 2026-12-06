@@ -137,11 +137,11 @@ export function AnnotateView() {
 
   return <div className="audit-view an-view">
     <section className="audit-panel" aria-labelledby="an-intro-title">
-      <div className="audit-panel-head"><div><h2 id="an-intro-title">逐条判断：这条陈述能否由资料推出</h2>
+      <div className="audit-panel-head"><div><h2 id="an-intro-title" data-outline="任务说明">逐条判断：这条陈述能否由资料推出</h2>
         <p>{`门禁的忠实度来自裁判对 ${pkg.items.length} 条陈述的逐条判定。请你不看裁判的结论，独立判断每条陈述，用来估计裁判判错的程度。约需 30 分钟，进度自动保存在本浏览器中。`}</p></div></div>
       <div className="an-intro">
         <section className="an-rules-block" aria-labelledby="an-rules-title">
-          <h3 id="an-rules-title">标注规则<span>{`共 ${pkg.rules.length} 条`}</span></h3>
+          <h3 id="an-rules-title" data-outline="标注规则">标注规则<span>{`共 ${pkg.rules.length} 条`}</span></h3>
           <p>每条陈述都按下面的规则判断，拿不准时回来对照。</p>
           <ol className="an-rules">{pkg.rules.map((rule) => <li key={rule}>{emphasize(rule)}</li>)}</ol>
         </section>
@@ -155,7 +155,7 @@ export function AnnotateView() {
 
     <section className="audit-panel" aria-labelledby="an-item-title">
       <div className="audit-panel-head">
-        <div><h2 id="an-item-title">{`${item.id} · ${index + 1} / ${pkg.items.length}`}</h2><p>按数字键 1–4 选择并跳到下一条，← → 切换。</p></div>
+        <div><h2 id="an-item-title" data-outline="当前陈述">{`${item.id} · ${index + 1} / ${pkg.items.length}`}</h2><p>按数字键 1–4 选择并跳到下一条，← → 切换。</p></div>
         <span className={`audit-chip audit-chip--${done === pkg.items.length ? 'success' : 'warning'}`}>{`已标 ${done} / ${pkg.items.length}`}</span>
       </div>
       <div className="an-item">
@@ -182,11 +182,11 @@ export function AnnotateView() {
           </div>
         </div>
       </div>
-      <nav className="an-grid" aria-label="全部陈述">{pkg.items.map((other, position) => <button key={other.id} type="button" aria-current={position === index ? 'true' : undefined} className={`an-cell${state.labels[other.id]?.label ? ' is-done' : ''}`} title={state.labels[other.id]?.label ?? '未标'} onClick={() => go(position)}>{other.id.slice(1)}</button>)}</nav>
+      <nav className="an-grid" id="an-all-statements" data-outline="陈述列表" aria-label="全部陈述">{pkg.items.map((other, position) => <button key={other.id} type="button" aria-current={position === index ? 'true' : undefined} className={`an-cell${state.labels[other.id]?.label ? ' is-done' : ''}`} title={state.labels[other.id]?.label ?? '未标'} onClick={() => go(position)}>{other.id.slice(1)}</button>)}</nav>
     </section>
 
     <section className="audit-panel" aria-labelledby="an-export-title">
-      <div className="audit-panel-head"><div><h2 id="an-export-title">导出与交回</h2>
+      <div className="audit-panel-head"><div><h2 id="an-export-title" data-outline="导出结果">导出与交回</h2>
         <p>标完后导出文件交给作者；换浏览器继续时可先导入。两位标注人请各自独立完成，不要互相讨论。</p>
         <p>需要分几次完成时，请从第一条起按顺序往下标：分析只使用从第一题起连续标完的题，且至少 10 题；跳着标的题不计入。</p></div></div>
       <div className="an-nav">

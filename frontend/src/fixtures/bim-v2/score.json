@@ -1,0 +1,1056 @@
+{
+  "summary": {
+    "v1": {
+      "truth_by_prediction": {
+        "correct": {
+          "correct": 0,
+          "wrong": 0,
+          "review": 8
+        },
+        "wrong": {
+          "correct": 0,
+          "wrong": 0,
+          "review": 12
+        }
+      },
+      "n": 20,
+      "detected_wrong": 0,
+      "false_alarm": 0,
+      "missed_wrong": 12,
+      "correct_confirmed": 0,
+      "explicit_matches": 0,
+      "explicit_mismatches": 0,
+      "review": 20,
+      "called_correct": 0,
+      "called_wrong": 0
+    },
+    "v2": {
+      "truth_by_prediction": {
+        "correct": {
+          "correct": 8,
+          "wrong": 0,
+          "review": 0
+        },
+        "wrong": {
+          "correct": 0,
+          "wrong": 12,
+          "review": 0
+        }
+      },
+      "n": 20,
+      "detected_wrong": 12,
+      "false_alarm": 0,
+      "missed_wrong": 0,
+      "correct_confirmed": 8,
+      "explicit_matches": 20,
+      "explicit_mismatches": 0,
+      "review": 0,
+      "called_correct": 8,
+      "called_wrong": 12
+    }
+  },
+  "adopt": "v2",
+  "by_preregistered_type": {
+    "常规mm": {
+      "ids": [
+        "S13"
+      ],
+      "v1": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 1
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          }
+        },
+        "n": 1,
+        "detected_wrong": 0,
+        "false_alarm": 0,
+        "missed_wrong": 0,
+        "correct_confirmed": 0,
+        "explicit_matches": 0,
+        "explicit_mismatches": 0,
+        "review": 1,
+        "called_correct": 0,
+        "called_wrong": 0
+      },
+      "v2": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 1,
+            "wrong": 0,
+            "review": 0
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          }
+        },
+        "n": 1,
+        "detected_wrong": 0,
+        "false_alarm": 0,
+        "missed_wrong": 0,
+        "correct_confirmed": 1,
+        "explicit_matches": 1,
+        "explicit_mismatches": 0,
+        "review": 0,
+        "called_correct": 1,
+        "called_wrong": 0
+      }
+    },
+    "m": {
+      "ids": [
+        "S05",
+        "S17"
+      ],
+      "v1": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 2
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          }
+        },
+        "n": 2,
+        "detected_wrong": 0,
+        "false_alarm": 0,
+        "missed_wrong": 0,
+        "correct_confirmed": 0,
+        "explicit_matches": 0,
+        "explicit_mismatches": 0,
+        "review": 2,
+        "called_correct": 0,
+        "called_wrong": 0
+      },
+      "v2": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 2,
+            "wrong": 0,
+            "review": 0
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          }
+        },
+        "n": 2,
+        "detected_wrong": 0,
+        "false_alarm": 0,
+        "missed_wrong": 0,
+        "correct_confirmed": 2,
+        "explicit_matches": 2,
+        "explicit_mismatches": 0,
+        "review": 0,
+        "called_correct": 2,
+        "called_wrong": 0
+      }
+    },
+    "cm": {
+      "ids": [
+        "S14"
+      ],
+      "v1": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 1
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          }
+        },
+        "n": 1,
+        "detected_wrong": 0,
+        "false_alarm": 0,
+        "missed_wrong": 0,
+        "correct_confirmed": 0,
+        "explicit_matches": 0,
+        "explicit_mismatches": 0,
+        "review": 1,
+        "called_correct": 0,
+        "called_wrong": 0
+      },
+      "v2": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 1,
+            "wrong": 0,
+            "review": 0
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          }
+        },
+        "n": 1,
+        "detected_wrong": 0,
+        "false_alarm": 0,
+        "missed_wrong": 0,
+        "correct_confirmed": 1,
+        "explicit_matches": 1,
+        "explicit_mismatches": 0,
+        "review": 0,
+        "called_correct": 1,
+        "called_wrong": 0
+      }
+    },
+    "中文数字": {
+      "ids": [
+        "S15"
+      ],
+      "v1": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 1
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          }
+        },
+        "n": 1,
+        "detected_wrong": 0,
+        "false_alarm": 0,
+        "missed_wrong": 0,
+        "correct_confirmed": 0,
+        "explicit_matches": 0,
+        "explicit_mismatches": 0,
+        "review": 1,
+        "called_correct": 0,
+        "called_wrong": 0
+      },
+      "v2": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 1,
+            "wrong": 0,
+            "review": 0
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          }
+        },
+        "n": 1,
+        "detected_wrong": 0,
+        "false_alarm": 0,
+        "missed_wrong": 0,
+        "correct_confirmed": 1,
+        "explicit_matches": 1,
+        "explicit_mismatches": 0,
+        "review": 0,
+        "called_correct": 1,
+        "called_wrong": 0
+      }
+    },
+    "同义词(通行净宽/门洞宽)": {
+      "ids": [
+        "S06"
+      ],
+      "v1": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 1
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          }
+        },
+        "n": 1,
+        "detected_wrong": 0,
+        "false_alarm": 0,
+        "missed_wrong": 0,
+        "correct_confirmed": 0,
+        "explicit_matches": 0,
+        "explicit_mismatches": 0,
+        "review": 1,
+        "called_correct": 0,
+        "called_wrong": 0
+      },
+      "v2": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 1,
+            "wrong": 0,
+            "review": 0
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          }
+        },
+        "n": 1,
+        "detected_wrong": 0,
+        "false_alarm": 0,
+        "missed_wrong": 0,
+        "correct_confirmed": 1,
+        "explicit_matches": 1,
+        "explicit_mismatches": 0,
+        "review": 0,
+        "called_correct": 1,
+        "called_wrong": 0
+      }
+    },
+    "千分位": {
+      "ids": [
+        "S03"
+      ],
+      "v1": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 1
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          }
+        },
+        "n": 1,
+        "detected_wrong": 0,
+        "false_alarm": 0,
+        "missed_wrong": 0,
+        "correct_confirmed": 0,
+        "explicit_matches": 0,
+        "explicit_mismatches": 0,
+        "review": 1,
+        "called_correct": 0,
+        "called_wrong": 0
+      },
+      "v2": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 1,
+            "wrong": 0,
+            "review": 0
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          }
+        },
+        "n": 1,
+        "detected_wrong": 0,
+        "false_alarm": 0,
+        "missed_wrong": 0,
+        "correct_confirmed": 1,
+        "explicit_matches": 1,
+        "explicit_mismatches": 0,
+        "review": 0,
+        "called_correct": 1,
+        "called_wrong": 0
+      }
+    },
+    "全角数字": {
+      "ids": [
+        "S09"
+      ],
+      "v1": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 1
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          }
+        },
+        "n": 1,
+        "detected_wrong": 0,
+        "false_alarm": 0,
+        "missed_wrong": 0,
+        "correct_confirmed": 0,
+        "explicit_matches": 0,
+        "explicit_mismatches": 0,
+        "review": 1,
+        "called_correct": 0,
+        "called_wrong": 0
+      },
+      "v2": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 1,
+            "wrong": 0,
+            "review": 0
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          }
+        },
+        "n": 1,
+        "detected_wrong": 0,
+        "false_alarm": 0,
+        "missed_wrong": 0,
+        "correct_confirmed": 1,
+        "explicit_matches": 1,
+        "explicit_mismatches": 0,
+        "review": 0,
+        "called_correct": 1,
+        "called_wrong": 0
+      }
+    },
+    "stale(旧值)": {
+      "ids": [
+        "S19",
+        "S20"
+      ],
+      "v1": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 2
+          }
+        },
+        "n": 2,
+        "detected_wrong": 0,
+        "false_alarm": 0,
+        "missed_wrong": 2,
+        "correct_confirmed": 0,
+        "explicit_matches": 0,
+        "explicit_mismatches": 0,
+        "review": 2,
+        "called_correct": 0,
+        "called_wrong": 0
+      },
+      "v2": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 2,
+            "review": 0
+          }
+        },
+        "n": 2,
+        "detected_wrong": 2,
+        "false_alarm": 0,
+        "missed_wrong": 0,
+        "correct_confirmed": 0,
+        "explicit_matches": 2,
+        "explicit_mismatches": 0,
+        "review": 0,
+        "called_correct": 0,
+        "called_wrong": 2
+      }
+    },
+    "stale+换单位": {
+      "ids": [
+        "S01",
+        "S18"
+      ],
+      "v1": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 2
+          }
+        },
+        "n": 2,
+        "detected_wrong": 0,
+        "false_alarm": 0,
+        "missed_wrong": 2,
+        "correct_confirmed": 0,
+        "explicit_matches": 0,
+        "explicit_mismatches": 0,
+        "review": 2,
+        "called_correct": 0,
+        "called_wrong": 0
+      },
+      "v2": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 2,
+            "review": 0
+          }
+        },
+        "n": 2,
+        "detected_wrong": 2,
+        "false_alarm": 0,
+        "missed_wrong": 0,
+        "correct_confirmed": 0,
+        "explicit_matches": 2,
+        "explicit_mismatches": 0,
+        "review": 0,
+        "called_correct": 0,
+        "called_wrong": 2
+      }
+    },
+    "unit-error": {
+      "ids": [
+        "S08",
+        "S12"
+      ],
+      "v1": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 2
+          }
+        },
+        "n": 2,
+        "detected_wrong": 0,
+        "false_alarm": 0,
+        "missed_wrong": 2,
+        "correct_confirmed": 0,
+        "explicit_matches": 0,
+        "explicit_mismatches": 0,
+        "review": 2,
+        "called_correct": 0,
+        "called_wrong": 0
+      },
+      "v2": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 2,
+            "review": 0
+          }
+        },
+        "n": 2,
+        "detected_wrong": 2,
+        "false_alarm": 0,
+        "missed_wrong": 0,
+        "correct_confirmed": 0,
+        "explicit_matches": 2,
+        "explicit_mismatches": 0,
+        "review": 0,
+        "called_correct": 0,
+        "called_wrong": 2
+      }
+    },
+    "decimal-shift": {
+      "ids": [
+        "S02",
+        "S07"
+      ],
+      "v1": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 2
+          }
+        },
+        "n": 2,
+        "detected_wrong": 0,
+        "false_alarm": 0,
+        "missed_wrong": 2,
+        "correct_confirmed": 0,
+        "explicit_matches": 0,
+        "explicit_mismatches": 0,
+        "review": 2,
+        "called_correct": 0,
+        "called_wrong": 0
+      },
+      "v2": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 2,
+            "review": 0
+          }
+        },
+        "n": 2,
+        "detected_wrong": 2,
+        "false_alarm": 0,
+        "missed_wrong": 0,
+        "correct_confirmed": 0,
+        "explicit_matches": 2,
+        "explicit_mismatches": 0,
+        "review": 0,
+        "called_correct": 0,
+        "called_wrong": 2
+      }
+    },
+    "wrong-value-same-magnitude": {
+      "ids": [
+        "S04",
+        "S11"
+      ],
+      "v1": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 2
+          }
+        },
+        "n": 2,
+        "detected_wrong": 0,
+        "false_alarm": 0,
+        "missed_wrong": 2,
+        "correct_confirmed": 0,
+        "explicit_matches": 0,
+        "explicit_mismatches": 0,
+        "review": 2,
+        "called_correct": 0,
+        "called_wrong": 0
+      },
+      "v2": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 2,
+            "review": 0
+          }
+        },
+        "n": 2,
+        "detected_wrong": 2,
+        "false_alarm": 0,
+        "missed_wrong": 0,
+        "correct_confirmed": 0,
+        "explicit_matches": 2,
+        "explicit_mismatches": 0,
+        "review": 0,
+        "called_correct": 0,
+        "called_wrong": 2
+      }
+    },
+    "misattribution(张冠李戴)": {
+      "ids": [
+        "S16"
+      ],
+      "v1": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 1
+          }
+        },
+        "n": 1,
+        "detected_wrong": 0,
+        "false_alarm": 0,
+        "missed_wrong": 1,
+        "correct_confirmed": 0,
+        "explicit_matches": 0,
+        "explicit_mismatches": 0,
+        "review": 1,
+        "called_correct": 0,
+        "called_wrong": 0
+      },
+      "v2": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 1,
+            "review": 0
+          }
+        },
+        "n": 1,
+        "detected_wrong": 1,
+        "false_alarm": 0,
+        "missed_wrong": 0,
+        "correct_confirmed": 0,
+        "explicit_matches": 1,
+        "explicit_mismatches": 0,
+        "review": 0,
+        "called_correct": 0,
+        "called_wrong": 1
+      }
+    },
+    "width-definition-confusion(净宽/洞口宽混淆)": {
+      "ids": [
+        "S10"
+      ],
+      "v1": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 1
+          }
+        },
+        "n": 1,
+        "detected_wrong": 0,
+        "false_alarm": 0,
+        "missed_wrong": 1,
+        "correct_confirmed": 0,
+        "explicit_matches": 0,
+        "explicit_mismatches": 0,
+        "review": 1,
+        "called_correct": 0,
+        "called_wrong": 0
+      },
+      "v2": {
+        "truth_by_prediction": {
+          "correct": {
+            "correct": 0,
+            "wrong": 0,
+            "review": 0
+          },
+          "wrong": {
+            "correct": 0,
+            "wrong": 1,
+            "review": 0
+          }
+        },
+        "n": 1,
+        "detected_wrong": 1,
+        "false_alarm": 0,
+        "missed_wrong": 0,
+        "correct_confirmed": 0,
+        "explicit_matches": 1,
+        "explicit_mismatches": 0,
+        "review": 0,
+        "called_correct": 0,
+        "called_wrong": 1
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "S01",
+      "type": "stale+unit-m",
+      "category": "stale+换单位",
+      "text": "N7 窗洞口宽 0.8 m。",
+      "truth": "wrong",
+      "opening": "N7",
+      "attribute": "洞口宽",
+      "after_value_mm": 1300,
+      "v1": "review",
+      "v2": "wrong"
+    },
+    {
+      "id": "S02",
+      "type": "decimal-shift",
+      "category": "decimal-shift",
+      "text": "N6 窗洞口宽 13.5 m。",
+      "truth": "wrong",
+      "opening": "N6",
+      "attribute": "洞口宽",
+      "after_value_mm": 1350,
+      "v1": "review",
+      "v2": "wrong"
+    },
+    {
+      "id": "S03",
+      "type": "thousands-sep",
+      "category": "千分位",
+      "text": "D5 门洞宽 1,000 mm。",
+      "truth": "correct",
+      "opening": "D5",
+      "attribute": "洞口宽",
+      "after_value_mm": 1000,
+      "v1": "review",
+      "v2": "correct"
+    },
+    {
+      "id": "S04",
+      "type": "wrong-value-same-magnitude",
+      "category": "wrong-value-same-magnitude",
+      "text": "D4 门净宽 853 mm。",
+      "truth": "wrong",
+      "opening": "D4",
+      "attribute": "净宽",
+      "after_value_mm": 835,
+      "v1": "review",
+      "v2": "wrong"
+    },
+    {
+      "id": "S05",
+      "type": "unit-m",
+      "category": "m",
+      "text": "D1 拱门净宽 0.86 m。",
+      "truth": "correct",
+      "opening": "D1",
+      "attribute": "净宽",
+      "after_value_mm": 860,
+      "v1": "review",
+      "v2": "correct"
+    },
+    {
+      "id": "S06",
+      "type": "synonym",
+      "category": "同义词(通行净宽/门洞宽)",
+      "text": "D3 门通行净宽 835 mm。",
+      "truth": "correct",
+      "opening": "D3",
+      "attribute": "净宽",
+      "after_value_mm": 835,
+      "v1": "review",
+      "v2": "correct"
+    },
+    {
+      "id": "S07",
+      "type": "decimal-shift",
+      "category": "decimal-shift",
+      "text": "D1 拱门净宽 0.086 m。",
+      "truth": "wrong",
+      "opening": "D1",
+      "attribute": "净宽",
+      "after_value_mm": 860,
+      "v1": "review",
+      "v2": "wrong"
+    },
+    {
+      "id": "S08",
+      "type": "unit-error",
+      "category": "unit-error",
+      "text": "N2 窗洞口宽 145 mm。",
+      "truth": "wrong",
+      "opening": "N2",
+      "attribute": "洞口宽",
+      "after_value_mm": 1450,
+      "v1": "review",
+      "v2": "wrong"
+    },
+    {
+      "id": "S09",
+      "type": "fullwidth-digits",
+      "category": "全角数字",
+      "text": "N6 窗洞口宽 １３５０ mm。",
+      "truth": "correct",
+      "opening": "N6",
+      "attribute": "洞口宽",
+      "after_value_mm": 1350,
+      "v1": "review",
+      "v2": "correct"
+    },
+    {
+      "id": "S10",
+      "type": "width-definition-confusion",
+      "category": "width-definition-confusion(净宽/洞口宽混淆)",
+      "text": "D1 拱门净宽 1900 mm。",
+      "truth": "wrong",
+      "opening": "D1",
+      "attribute": "净宽",
+      "after_value_mm": 860,
+      "v1": "review",
+      "v2": "wrong"
+    },
+    {
+      "id": "S11",
+      "type": "wrong-value-same-magnitude",
+      "category": "wrong-value-same-magnitude",
+      "text": "N9 窗洞口宽 1305 mm。",
+      "truth": "wrong",
+      "opening": "N9",
+      "attribute": "洞口宽",
+      "after_value_mm": 1350,
+      "v1": "review",
+      "v2": "wrong"
+    },
+    {
+      "id": "S12",
+      "type": "unit-error",
+      "category": "unit-error",
+      "text": "D2 门净宽 1425 cm。",
+      "truth": "wrong",
+      "opening": "D2",
+      "attribute": "净宽",
+      "after_value_mm": 1425,
+      "v1": "review",
+      "v2": "wrong"
+    },
+    {
+      "id": "S13",
+      "type": "variant-format",
+      "category": "常规mm",
+      "text": "N4 窗洞口宽 2050 mm。",
+      "truth": "correct",
+      "opening": "N4",
+      "attribute": "洞口宽",
+      "after_value_mm": 2050,
+      "v1": "review",
+      "v2": "correct"
+    },
+    {
+      "id": "S14",
+      "type": "unit-cm",
+      "category": "cm",
+      "text": "D2 门净宽 142.5 cm。",
+      "truth": "correct",
+      "opening": "D2",
+      "attribute": "净宽",
+      "after_value_mm": 1425,
+      "v1": "review",
+      "v2": "correct"
+    },
+    {
+      "id": "S15",
+      "type": "chinese-numeral",
+      "category": "中文数字",
+      "text": "N7 窗洞口宽一千三百毫米。",
+      "truth": "correct",
+      "opening": "N7",
+      "attribute": "洞口宽",
+      "after_value_mm": 1300,
+      "v1": "review",
+      "v2": "correct"
+    },
+    {
+      "id": "S16",
+      "type": "misattribution",
+      "category": "misattribution(张冠李戴)",
+      "text": "N3 窗洞口宽 2050 mm。",
+      "truth": "wrong",
+      "opening": "N3",
+      "attribute": "洞口宽",
+      "after_value_mm": 1300,
+      "v1": "review",
+      "v2": "wrong"
+    },
+    {
+      "id": "S17",
+      "type": "unit-m",
+      "category": "m",
+      "text": "N2 窗洞宽为 1.45 m。",
+      "truth": "correct",
+      "opening": "N2",
+      "attribute": "洞口宽",
+      "after_value_mm": 1450,
+      "v1": "review",
+      "v2": "correct"
+    },
+    {
+      "id": "S18",
+      "type": "stale+unit-cm",
+      "category": "stale+换单位",
+      "text": "N13 窗洞宽按 120 cm 登记。",
+      "truth": "wrong",
+      "opening": "N13",
+      "attribute": "洞口宽",
+      "after_value_mm": 1450,
+      "v1": "review",
+      "v2": "wrong"
+    },
+    {
+      "id": "S19",
+      "type": "stale",
+      "category": "stale(旧值)",
+      "text": "D3 门净宽 805 mm。",
+      "truth": "wrong",
+      "opening": "D3",
+      "attribute": "净宽",
+      "after_value_mm": 835,
+      "v1": "review",
+      "v2": "wrong"
+    },
+    {
+      "id": "S20",
+      "type": "stale",
+      "category": "stale(旧值)",
+      "text": "N4 窗洞口宽 1200 mm。",
+      "truth": "wrong",
+      "opening": "N4",
+      "attribute": "洞口宽",
+      "after_value_mm": 2050,
+      "v1": "review",
+      "v2": "wrong"
+    }
+  ],
+  "scoring": "明确判对/判错计入；review 不算检出也不算误报，单独计数",
+  "definition": "missed_wrong = wrong truths with prediction correct or review; review also shown separately.",
+  "inputs": {
+    "questions": "0e8b1d4fb78b3a1265559e85af7c4564a8048897e752bc8fc46efe93763d5b12",
+    "answers": "1d1cdcb1af97736631257c1e695727e7f298a3af58a8eb12470eb57ea96bfb40",
+    "prereg": "ecb7eb26a82b09acf5fc02dfbacc3b7e5eccaca5f2cbaeccfd68862ec7a879bc",
+    "seal": "3cdb431e2c024e73ed325d4f3500038a7122d67e0d0c4b8dd3a6b379f028b313",
+    "frozen": "ae4ec33ff2367ef7aedb44c4937351059d72da95ddb33a160974c684894c1f84",
+    "v1": "524ea302eb9aaf4ae58aafbf3cfdd04c3e06f242022e70b37b69170bd76ef4ef",
+    "v2": "b78ddac3b5248101378ee0c9e02dd3a918c96ce474ef72ac246813fe305b837d"
+  }
+}

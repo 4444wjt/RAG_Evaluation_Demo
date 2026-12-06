@@ -1,0 +1,12 @@
+/* driver.js popover in the app's dark palette. */
+.driver-popover.vs-guide { max-width: 340px; padding: 18px 20px 14px; color: var(--text-primary); background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: 0 18px 48px rgb(0 0 0 / .45); font-family: var(--font-family); }
+.vs-guide .driver-popover-arrow { display: none; }
+.vs-guide .driver-popover-title { font-size: 17px; font-weight: 600; line-height: 1.4; }
+.vs-guide .driver-popover-description { margin-top: 6px; color: var(--text-secondary); font-size: 15px; line-height: 1.7; }
+.vs-guide .driver-popover-footer { margin-top: 16px; }
+.vs-guide .driver-popover-progress-text { color: var(--text-secondary); font-size: 13px; }
+.vs-guide .driver-popover-footer button { padding: 6px 14px; color: var(--text-primary); background: var(--bg-control); border: 1px solid var(--border-strong); border-radius: var(--radius-control); font: inherit; font-size: 14px; text-shadow: none; }
+.vs-guide .driver-popover-footer button:hover { background: var(--bg-surface); }
+.vs-guide .driver-popover-footer .driver-popover-next-btn { color: var(--text-on-accent); background: var(--brand); border-color: transparent; font-weight: 600; }
+.vs-guide .driver-popover-close-btn { color: var(--text-secondary); }
+.vs-guide .driver-popover-close-btn:hover { color: var(--text-primary); }

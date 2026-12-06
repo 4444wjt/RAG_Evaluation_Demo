@@ -1,6 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
-import { STATIC_SITE } from '../config';
+import { BYOK, READ_ONLY, STATIC_SITE } from '../config';
+import { KnowledgeAgent } from './KnowledgeAgent';
+import { KnowledgeItemReview } from './knowledge-update/KnowledgeItemReview';
 import { KUError, exportKU, fetchKUSnapshot, fetchKUSources, fetchKUVersions, lineCitation, logicalLines, makeKUInput, runKU, saveKUZip } from '../api/knowledgeUpdate';
 import type { KUBundle, KUCitation, KUInput, KUItemInput, KUMode, KUSide, KUSnapshotInput, KUSource, KUSourceInput, KUVersion } from '../api/knowledgeUpdate';
 import { KU_STEPS, type KUStep } from '../labRoute';
@@ -8,14 +10,17 @@ import { KU_STEP_LABEL, useKuStep } from './knowledge-update/useKuStep';
 import './gate-audit.css';
 import './knowledge-update.css';
 
-const emptySnapshot = (): KUSnapshotInput => ({ version: '', text: null });
+const initialSnapshot = (source: KUSource): KUSnapshotInput =>
+  source.collector_ready ? { version: '', text: null } : { version: 'manual', text: '' };
 const newItem = (key: number): KUItemInput => ({ key, item_id: `item-${key}`, question: '', old_draft: '', source_ids: [], old_citations: [], revision: { enabled: false, proposed_draft: '', citations: [], open_questions: '' } });
 const asError = (error: unknown) => error instanceof KUError ? error : new KUError(error instanceof Error ? error.message : '操作未完成，请重试。');
 const display = (value: unknown) => value === null || value === undefined ? '未提供' : typeof value === 'string' ? value : JSON.stringify(value);
 
 function Failure({ error }: { error: KUError | null }) {
   if (!error) return null;
-  return <div className="ku-error" role="alert"><strong>{error.message}</strong>{error.code && <p><code>{error.code}</code>{error.status ? ` · HTTP ${error.status}` : ''}</p>}{error.diagnostic !== undefined && <details open={error.status === 422}><summary>完整诊断</summary><pre>{JSON.stringify(error.diagnostic, null, 2)}</pre></details>}</div>;
+  const httpStatus = error.status ? `HTTP ${error.status}` : '';
+  const code = error.code === `HTTP_${error.status}` ? '' : error.code;
+  return <div className="ku-error" role="alert"><strong>{error.message}</strong>{(code || httpStatus) && <p><code>{[code, httpStatus].filter(Boolean).join(' · ')}</code></p>}{error.diagnostic !== undefined && <details open={error.status === 422}><summary>完整诊断</summary><pre>{JSON.stringify(error.diagnostic, null, 2)}</pre></details>}</div>;
 }
 
 /** A count that replays a short tick when its value changes, so a rerun reads as "new numbers" rather than the same table. */
@@ -55,6 +60,30 @@ function SnapshotPicker({ source, side, value, versions, onChange }: { source: K
   const [error, setError] = useState<KUError | null>(null);
   const [retry, setRetry] = useState(0);
   const label = side === 'old' ? '改动前快照' : '改动后快照';
+  const read = useRef<FileReader | null>(null);
+  useEffect(() => () => read.current?.abort(), []);
+  const chooseFile = (file: File | undefined) => {
+    read.current?.abort();
+    if (!file) return;
+    setError(null);
+    if (!file.size || file.size > 8 * 1024 * 1024) {
+      setError(new KUError('请选择非空的 UTF-8 文本文件，单份不超过 8 MiB。'));
+      return;
+    }
+    const reader = new FileReader();
+    read.current = reader;
+    onChange({ version: 'manual', text: null });
+    reader.onload = () => {
+      if (read.current !== reader) return;
+      try {
+        const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(reader.result as ArrayBuffer);
+        if (!text.trim() || text.includes('\u0000')) throw new Error();
+        onChange({ version: 'manual', text, fileName: file.name });
+      } catch { setError(new KUError('无法读取文本，请选择 UTF-8 编码的 TXT 文件。')); }
+    };
+    reader.onerror = () => setError(new KUError('文件读取失败，请重新选择。'));
+    reader.readAsArrayBuffer(file);
+  };
   // Each selection has its own cancellation scope. A late snapshot cannot replace another selection.
   useEffect(() => {
     setError(null); setLoading(false);
@@ -68,14 +97,20 @@ function SnapshotPicker({ source, side, value, versions, onChange }: { source: K
     return () => { alive = false; controller.abort(); };
   }, [source.source_id, value.version, retry]);
   return <div className="ku-snapshot">
-    <label className="ku-field" htmlFor={id}><span>{source.title} · {label}</span><select id={id} value={value.version} onChange={(event) => { setError(null); onChange({ version: event.target.value, text: event.target.value === 'manual' ? '' : null }); }}>
+    <label className="ku-field" htmlFor={id}><span>{source.title} · {label}</span><select id={id} value={value.version} onChange={(event) => { read.current?.abort(); setError(null); onChange({ version: event.target.value, text: event.target.value === 'manual' ? '' : null }); }}>
       <option value="">请选择{label}</option><option value="none">{side === 'old' ? '无 · 新增来源' : '无 · 删除来源'}</option><option value="manual">手动粘贴文本</option>
       {versions.map((version) => <option key={version.timestamp} value={version.timestamp}>{`${version.timestamp} · 采集于 ${version.captured_at}`}</option>)}
     </select></label>
-    {value.version === 'manual' && <label className="ku-field"><span>{source.title} · {side === 'old' ? '改动前' : '改动后'}文本</span><textarea aria-label={`${source.title} · ${side === 'old' ? '改动前' : '改动后'}文本`} rows={7} value={value.text ?? ''} onChange={(event) => onChange({ version: 'manual', text: event.target.value })} spellCheck={false}/><small>手动文本使用 manual 版本标签；不表示已由采集服务取得。</small></label>}
+    {value.version === 'manual' && <>
+      <label className="ku-field"><span>导入{side === 'old' ? '旧版' : '新版'} TXT</span>
+        <input type="file" accept=".txt,text/plain" onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ''; chooseFile(file); }}/>
+        {value.fileName && <small role="status">已导入 {value.fileName}</small>}
+      </label>
+      <label className="ku-field"><span>{source.title} · {side === 'old' ? '改动前' : '改动后'}文本</span><textarea aria-label={`${source.title} · ${side === 'old' ? '改动前' : '改动后'}文本`} rows={5} value={value.text ?? ''} onChange={(event) => { read.current?.abort(); setError(null); onChange({ version: 'manual', text: event.target.value }); }} spellCheck={false}/></label>
+    </>}
     {loading && <p className="ku-loading" role="status">正在读取{label}…</p>}
     <Failure error={error}/>
-    {error && <button className="btn btn-secondary" type="button" onClick={() => setRetry((n) => n + 1)}>重试读取{label}</button>}
+    {error && value.version !== 'manual' && <button className="btn btn-secondary" type="button" onClick={() => setRetry((n) => n + 1)}>重试读取{label}</button>}
     {value.snapshot && <SnapshotFacts snapshot={value.snapshot}/>}
   </div>;
 }
@@ -84,7 +119,7 @@ function SnapshotPicker({ source, side, value, versions, onChange }: { source: K
 function sideLabel(value: KUSnapshotInput) {
   if (value.version === '') return '未选择';
   if (value.version === 'none') return '无（新增或删除）';
-  if (value.version === 'manual') return '手动粘贴';
+  if (value.version === 'manual') return value.fileName ?? '手动粘贴';
   return value.snapshot?.captured_at ?? value.version;
 }
 
@@ -117,12 +152,12 @@ function SourceSummary({ rows, unreadySides }: { rows: KUSourceInput[]; unreadyS
 
 function SourceEditor({ row, versions, loading, error, onRetry, onChange, onRemove }: { row: KUSourceInput; versions: KUVersion[]; loading: boolean; error: KUError | null; onRetry: () => void; onChange: (side: KUSide, value: KUSnapshotInput) => void; onRemove: () => void }) {
   return <article className="ku-source" aria-label={`来源 ${row.source.source_id}`}>
-    <div className="ku-section-head"><div><h3>{row.source.title}</h3><p className="ku-note"><code>{row.source.source_id}</code> · <a href={row.source.url} target="_blank" rel="noopener noreferrer">查看审核来源</a></p></div><button className="btn btn-ghost" type="button" onClick={onRemove}>移除来源</button></div>
+    <div className="ku-section-head"><div><h3>{row.source.title}</h3>{row.source.url && <p className="ku-note"><code>{row.source.source_id}</code> · <a href={row.source.url} target="_blank" rel="noopener noreferrer">查看审核来源</a></p>}</div><button className="btn btn-ghost" type="button" onClick={onRemove}>移除来源</button></div>
     {loading && <p className="ku-loading" role="status">正在读取历史版本…</p>}
     <Failure error={error}/>
     {error?.code === 'COLLECTOR_ERROR' && <p className="ku-note">采集服务读取失败时仍可继续：在改动前、改动后两处都选“手动粘贴文本”。</p>}
     {error && <button className="btn btn-secondary" type="button" onClick={onRetry}>重试版本列表</button>}
-    {(!row.source.collector_ready || error?.status === 503) && <p className="ku-manual-note">未配置采集：请在改动前、改动后两处都选“手动粘贴文本”。</p>}
+    {error?.status === 503 && <p className="ku-manual-note">可将改动前和改动后都切换为「手动粘贴文本」。</p>}
     {row.source.collector_ready && !loading && !error && versions.length === 0 && <p className="ku-empty">历史版本为空，没有可选的采集快照。可手动粘贴文本。</p>}
     {/* 采集只在来源真的变更时才新增版本，首次接入通常只有 1 条；说清楚这点，读者才不会以为下拉坏了 */}
     {row.source.collector_ready && !loading && !error && versions.length === 1 && <p className="ku-note">该来源目前只有 1 个采集版本：另一侧请选「无」（新增或删除）或手动粘贴文本，才有可比的差异。</p>}
@@ -197,12 +232,18 @@ function RevisionEditor({ item, index, sources, onChange }: { item: KUItemInput;
   </fieldset>;
 }
 
-function Results({ bundle }: { bundle: KUBundle }) {
+function Results({ bundle, input }: { bundle: KUBundle; input: KUInput }) {
   const report = bundle.report;
+  const fingerprint = report.bindings.run_fingerprint;
   return <div className="ku-results"><div className="ku-section-head"><h3>{report.mode === 'scan' ? '扫描结果' : '复核结果'}</h3><span className="badge neutral">本次接口结果 · {report.run_status}</span></div>
     <dl className="ku-counts">{[['declared_item_count', '声明条目'], ['result_item_count', '结果条目'], ['submitted_revision_count', '已修订'], ['unsubmitted_item_count', '未修订'], ['coverage_gap_count', '覆盖缺口'], ['input_error_count', '输入错误']].map(([key, label]) => <Count key={key} label={label} value={display(report.summary[key])}/>)}</dl>
-    <h4>来源状态与差异</h4>{report.sources?.map((source, index) => <article className="ku-result-row" key={source.source_id ?? index} style={{ ['--r' as string]: index }}><h5><code>{source.source_id}</code> · {source.status}</h5>{source.diff === null ? <p className="ku-note">没有差异文本；请查看来源读取诊断，不表示来源已删除。</p> : source.diff === '' ? <p className="ku-note">核心返回的 unified diff 为空。</p> : <DiffBlock text={source.diff} label={`${source.source_id} unified diff`}/>}</article>)}
-    <h4>逐条结果</h4>{report.items?.map((item, index) => <article className="ku-result-row" key={item.item_id ?? index} style={{ ['--r' as string]: index }}><h5>{item.item_id} · {item.status}</h5><p className="ku-note">修订状态：{item.revision_state} · 语义：{display(item.semantic_evaluation)} · 批准发布：{display(item.publication_approved)}</p><details className="ku-details"><summary>完整逐条结果</summary><pre tabIndex={0} aria-label={`${item.item_id} 完整逐条结果`}>{JSON.stringify(item, null, 2)}</pre></details></article>)}
+    <h4 id="ku-report-diffs" data-outline="来源差异">来源状态与差异</h4>{report.sources?.map((source, index) => <article className="ku-result-row" key={source.source_id ?? index} style={{ ['--r' as string]: index }}><h5><code>{source.source_id}</code> · {source.status}</h5>{source.diff === null ? <p className="ku-note">没有差异文本；请查看来源读取诊断，不表示来源已删除。</p> : source.diff === '' ? <p className="ku-note">核心返回的 unified diff 为空。</p> : <DiffBlock text={source.diff} label={`${source.source_id} unified diff`}/>}</article>)}
+    <h4 id="ku-report-items" data-outline="逐条结果">逐条结果</h4>{report.items?.map((item, index) => <article className="ku-result-row" key={item.item_id ?? index} style={{ ['--r' as string]: index }}>
+      <h5>{item.item_id} · {item.status}</h5><p className="ku-note">修订状态：{item.revision_state} · 语义：{display(item.semantic_evaluation)} · 批准发布：{display(item.publication_approved)}</p>
+      {!READ_ONLY && !STATIC_SITE && !BYOK && item.status === 'PENDING_REVIEW' && typeof fingerprint === 'string' &&
+        <KnowledgeItemReview key={fingerprint} mode={report.mode} input={input} itemId={item.item_id} fingerprint={fingerprint}/>}
+      <details className="ku-details"><summary>完整逐条结果</summary><pre tabIndex={0} aria-label={`${item.item_id} 完整逐条结果`}>{JSON.stringify(item, null, 2)}</pre></details>
+    </article>)}
     <p className="ku-boundary">MATCHED 只表示字面匹配；语义始终为 NOT_EVALUATED，本工具不批准发布。</p>
     <details className="ku-details"><summary>完整报告、分母与运行绑定</summary><pre>{JSON.stringify(bundle, null, 2)}</pre></details>
   </div>;
@@ -279,7 +320,7 @@ export function KnowledgeUpdateView() {
   const changeSource = (sourceId: string, side: KUSide, value: KUSnapshotInput) => {
     // A remounted picker re-emits the snapshot it just read; that is the same input, not an edit, so results stay valid.
     const previous = sources.find((row) => row.source.source_id === sourceId)?.[side];
-    if (previous && previous.version === value.version && previous.text === value.text) return;
+    if (previous && previous.version === value.version && previous.text === value.text && previous.fileName === value.fileName) return;
     retire(); setSources((rows) => rows.map((row) => row.source.source_id === sourceId ? { ...row, [side]: value } : row));
   };
   // One removal, one reversible entry. It expires after 9s so the strip cannot become a second state store.
@@ -355,6 +396,7 @@ export function KnowledgeUpdateView() {
       const label = `${row.source.title} · ${side === 'old' ? '改动前' : '改动后'}快照尚未就绪`;
       if (value.version === '') { unready.push(`${label}（未选择）`); unreadySides.add(`${row.source.source_id}:${side}`); }
       else if (value.version !== 'none' && value.text === null) { unready.push(`${label}（未读取）`); unreadySides.add(`${row.source.source_id}:${side}`); }
+      else if (value.version === 'manual' && !value.text?.trim()) { unready.push(`${label}（待粘贴原文）`); unreadySides.add(`${row.source.source_id}:${side}`); }
     }
   }
   // Completion is derived from real input, not from "the user walked past this step".
@@ -366,7 +408,8 @@ export function KnowledgeUpdateView() {
     review: !!current && current.mode === 'recheck',
     export: false,
   };
-  const blocked = unready.length > 0;
+  const blocked = !sources.length || unready.length > 0;
+  const catalogueKnown = !loading && !catalogueError;
   const position = KU_STEPS.indexOf(step);
   const stepId = (entry: KUStep) => `ku-step-${entry}`;
   const titleId = (entry: KUStep) => `ku-title-${entry}`;
@@ -394,29 +437,32 @@ export function KnowledgeUpdateView() {
 
     <div className={`ku-step-body ku-step-${step}`} data-dir={direction} key={step}>
       {step === 'sources' && <section className="ku-panel-stack" aria-labelledby="ku-title-sources">
-        <h2 id="ku-title-sources" className="ku-step-title">来源与固定版本</h2>
-        <p className="ku-boundary">来源由维护者预置，不在页面开放任意网址。明确选择改动前后的两份快照；读取失败不当作删除。</p>
+        <h2 id="ku-title-sources" className="ku-step-title" data-outline="来源版本">来源与固定版本</h2>
+        <p className="ku-boundary">选择本地两份 TXT，或从下方来源选取前后版本。</p>
+        {!sources.some((row) => !row.source.url) && <div className="ku-actions"><button className="btn btn-secondary" type="button" onClick={() => {
+          const source: KUSource = { source_id: `local-${crypto.randomUUID()}`, title: '本地资料', url: '', collector_ready: false, extraction: { fetch_backend: 'manual', include_filters: [] } };
+          retire(); setSources((rows) => [...rows, { source, old: initialSnapshot(source), new: initialSnapshot(source) }]);
+        }}>选择本地资料</button></div>}
         {loading && <p className="ku-loading" role="status">正在读取审核来源…</p>}<Failure error={catalogueError}/>{catalogueError && <button className="btn btn-secondary" type="button" onClick={() => setReload((n) => n + 1)}>重试来源清单</button>}
         {!loading && !catalogueError && !catalogue.length && <p className="ku-empty">审核来源清单为空。</p>}
         <dl className="ku-counts">
           <div><dt>已选来源</dt><dd>{sources.length}</dd></div>
           {/* Numerator and denominator must be the same unit: both count sides (2 per source), not sources. */}
           <div><dt>版本就绪</dt><dd>{sources.length ? <>{sources.length * 2 - unready.length}<small>/ {sources.length * 2}</small></> : '—'}</dd></div>
-          <div><dt>未配置采集</dt><dd>{catalogue.filter((source) => !source.collector_ready).length}</dd></div>
-          <div><dt>清单来源</dt><dd>{catalogue.length}</dd></div>
+          <div><dt>手动输入来源</dt><dd>{catalogueKnown ? catalogue.filter((source) => !source.collector_ready).length : '—'}</dd></div>
+          <div><dt>可选来源</dt><dd>{catalogueKnown ? catalogue.length : '—'}</dd></div>
         </dl>
         <div className="ku-source-options">{catalogue.map((source, index) => {
           const picked = sources.some((row) => row.source.source_id === source.source_id);
           const count = versions[source.source_id]?.length;
           return <label className="ku-source-option" key={source.source_id} style={{ ['--ku-i' as string]: index }}>
-            <input type="checkbox" checked={picked} onChange={(event) => { retire(); setSources((rows) => event.target.checked ? [...rows, { source, old: emptySnapshot(), new: emptySnapshot() }] : rows.filter((row) => row.source.source_id !== source.source_id)); }}/>
+            <input type="checkbox" checked={picked} onChange={(event) => { retire(); setSources((rows) => event.target.checked ? [...rows, { source, old: initialSnapshot(source), new: initialSnapshot(source) }] : rows.filter((row) => row.source.source_id !== source.source_id)); }}/>
             <span className="ku-source-option-top"><span className="ku-source-option-mark" aria-hidden="true">{picked ? '✓' : ''}</span><span className="ku-source-option-title">{source.title}</span></span>
             <span className="ku-source-option-id">{source.source_id}</span>
             <span className="ku-source-option-row">
-              <span className={`audit-chip ${source.collector_ready ? 'audit-chip--success' : 'audit-chip--warning'}`} title={source.collector_ready ? '清单已为该来源配置采集，但这不代表采集服务此刻在线；读取失败会以错误形式显示，不会当作没有版本。' : '清单未配置该来源的采集，只能手动粘贴文本。'}>{source.collector_ready ? '已配置采集' : '未配置采集'}</span>
-              <span className="ku-note">{source.collector_ready ? (picked ? (count === undefined ? '读取版本…' : `${count} 个历史版本`) : '选中后读取版本') : '需手动粘贴'}</span>
+              <span className={source.collector_ready ? 'audit-chip audit-chip--success' : 'badge neutral'}>{source.collector_ready ? '已配置采集' : '手动粘贴'}</span>
+              {source.collector_ready && <span className="ku-note">{picked ? (count === undefined ? '读取版本…' : `${count} 个历史版本`) : '选中后读取版本'}</span>}
             </span>
-            <span className="ku-source-option-meta">{source.extraction.fetch_backend} · filters {source.extraction.include_filters.length}</span>
           </label>;
         }        )}</div>
         <SourceSummary rows={sources} unreadySides={unreadySides}/>
@@ -424,7 +470,7 @@ export function KnowledgeUpdateView() {
       </section>}
 
       {step === 'items' && <section className="ku-panel-stack" aria-labelledby="ku-title-items">
-        <h2 id="ku-title-items" className="ku-step-title">条目与引文</h2>
+        <h2 id="ku-title-items" className="ku-step-title" data-outline="引文条目">条目与引文</h2>
         <p className="ku-boundary">每条都要声明原稿、关联来源与改动前文本引文。未填引文的条目仍会进入检查，不缩小分母。</p>
         <label className="ku-field ku-task-id"><span>任务 ID</span><input value={taskId} onChange={(event) => { retire(); setTaskId(event.target.value); }}/></label>
         {items.map((item, index) => <ItemEditor key={item.key} item={item} index={index} sources={sources} onChange={(patch) => { retire(); setItems((rows) => rows.map((row) => row.key === item.key ? { ...row, ...patch } : row)); }} onRemove={() => removeItem(item)}/>)}
@@ -432,27 +478,28 @@ export function KnowledgeUpdateView() {
       </section>}
 
       {step === 'scan' && <section className="ku-panel-stack" aria-labelledby="ku-title-scan">
-        <h2 id="ku-title-scan" className="ku-step-title">扫描差异</h2>
-        <p className="ku-boundary">只比固定版本之间的差异，并对条目做字面引文定位。扫描不调用模型、不判语义。</p>
+        <h2 id="ku-title-scan" className="ku-step-title" data-outline="扫描差异">扫描差异</h2>
+        <p className="ku-boundary">只比固定版本之间的差异，并对条目做字面引文定位。</p>
         {unready.length > 0 && <ul className="ku-checklist">{unready.map((line) => <li key={line}>{line}</li>)}</ul>}
-        {current && current.mode === 'scan' ? <Results bundle={current.bundle}/> : !phase && <p className="ku-empty">尚无本次结果。歧义、未修订与失败项都会保留在核心输出中。</p>}
+        {current && current.mode === 'scan' ? <Results bundle={current.bundle} input={current.input}/> : !phase && <p className="ku-empty">尚无本次结果。歧义、未修订与失败项都会保留在核心输出中。</p>}
+        {!READ_ONLY && !STATIC_SITE && !BYOK && current && current.mode === 'scan' && <KnowledgeAgent input={current.input}/>}
       </section>}
 
       {step === 'revise' && <section className="ku-panel-stack" aria-labelledby="ku-title-revise">
-        <h2 id="ku-title-revise" className="ku-step-title">人工修订</h2>
+        <h2 id="ku-title-revise" className="ku-step-title" data-outline="人工修订">人工修订</h2>
         <p className="ku-boundary">只有勾选「提交本条修订」的条目才会带 proposed_draft；未勾选的仍参与复核。</p>
         <p className="ku-note">已提交修订 {items.filter((item) => item.revision.enabled).length} / 共 {items.length} 条。</p>
         {items.map((item, index) => <RevisionEditor key={item.key} item={item} index={index} sources={sources} onChange={(patch) => { retire(); setItems((rows) => rows.map((row) => row.key === item.key ? { ...row, revision: { ...row.revision, ...patch } } : row)); }}/>)}
       </section>}
 
       {step === 'review' && <section className="ku-panel-stack" aria-labelledby="ku-title-review">
-        <h2 id="ku-title-review" className="ku-step-title">复核</h2>
+        <h2 id="ku-title-review" className="ku-step-title" data-outline="复核">复核</h2>
         <p className="ku-boundary">复核重跑全部条目，包括未修订项。语义始终为 NOT_EVALUATED，本工具不批准发布。</p>
-        {current && current.mode === 'recheck' ? <Results bundle={current.bundle}/> : !phase && <p className="ku-empty">尚未复核。点下方「复核 recheck」重跑全部条目；未修订项也会进入结果。</p>}
+        {current && current.mode === 'recheck' ? <Results bundle={current.bundle} input={current.input}/> : !phase && <p className="ku-empty">尚未复核。点下方「复核 recheck」重跑全部条目；未修订项也会进入结果。</p>}
       </section>}
 
       {step === 'export' && <section className="ku-panel-stack" aria-labelledby="ku-title-export">
-        <h2 id="ku-title-export" className="ku-step-title">下载</h2>
+        <h2 id="ku-title-export" className="ku-step-title" data-outline="下载">下载</h2>
         <p className="ku-boundary">导出按当前输入重新计算打包，ZIP 内含报告、交接说明与运行绑定清单。</p>
         {current ? <>
           <dl className="ku-counts">{[['mode', '模式'], ['result_item_count', '结果条目'], ['coverage_gap_count', '覆盖缺口'], ['input_error_count', '输入错误']].map(([key, label]) => <Count key={key} label={label} value={key === 'mode' ? current.bundle.report.mode : display(current.bundle.report.summary[key])}/>)}</dl>
@@ -464,13 +511,13 @@ export function KnowledgeUpdateView() {
 
     <div className="ku-status">
       {undo && <p className="ku-undo" role="status">{undo.message}<button className="btn btn-ghost" type="button" onClick={() => { const run = undo.run; if (undoTimer.current) window.clearTimeout(undoTimer.current); setUndo(null); run(); }}>撤销</button></p>}
-      {blocked && <p className="ku-blocked" role="status">扫描已禁用：还有 {unready.length} 项未就绪，例如 {unready[0]}。到「选来源与版本」补齐后再运行。</p>}
+      {!!unready.length && <p className="ku-blocked" role="status">还有 {unready.length} 项待补充。{unready[0]}。</p>}
       {phase && <p className="ku-processing" role="status">{phase === 'export' ? '正在按本次输入重新计算并导出 ZIP…' : phase === 'scan' ? '正在扫描来源与条目…' : '正在复核全部条目（含未修订项）…'}</p>}
       {stale && <p className="ku-stale" role="status">已过期：输入已改变或已重新提交，旧结果不再展示。请重新扫描或复核后下载。</p>}
       {failure && <Failure error={failure}/>}
     </div>
     {/* 吸底范围只含按钮：状态说明留在容器外，否则那条禁扫提示会一起吸上来压住上方的输入框 */}
-    <section className="ku-runbar" aria-label="本次运行">
+    <section className="ku-runbar" id="ku-run-summary" data-outline="本次运行" aria-label="本次运行">
       <div className="ku-runbar-actions">
         <button className="btn btn-primary" type="button" disabled={!!phase || blocked} aria-busy={phase === 'scan'} title={blocked ? unready[0] : undefined} onClick={() => { void execute('scan'); }}>{phase === 'scan' ? '正在扫描…' : '扫描 scan'}</button>
         <button className="btn btn-secondary" type="button" disabled={!!phase || blocked} aria-busy={phase === 'recheck'} title={blocked ? unready[0] : undefined} onClick={() => { void execute('recheck'); }}>{phase === 'recheck' ? '正在复核…' : '复核 recheck'}</button>
