@@ -47,6 +47,7 @@ jobs:
         env:
           VITE_READ_ONLY: "1"
           VITE_STATIC_SITE: "1"
+          VITE_REVIEWER_EVAL: "1"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3

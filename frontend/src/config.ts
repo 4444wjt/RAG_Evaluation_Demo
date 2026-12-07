@@ -5,6 +5,7 @@ export const READ_ONLY = import.meta.env.VITE_READ_ONLY === '1';
 
 /** The GitHub Pages fallback build also sets VITE_STATIC_SITE=1: there is no API behind it, so the workbench never probes one. */
 export const STATIC_SITE = import.meta.env.VITE_STATIC_SITE === '1';
+export const REVIEWER_EVAL = STATIC_SITE && import.meta.env.VITE_REVIEWER_EVAL === '1';
 
 /** Cloud visitors supply credentials for each browser page; static/read-only builds keep snapshot behavior. */
 export const BYOK = import.meta.env.VITE_BYOK === '1' && !READ_ONLY && !STATIC_SITE;
