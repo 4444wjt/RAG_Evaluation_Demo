@@ -1,11 +1,11 @@
-<a href="https://kk444444444444.cloud/">
+<a href="https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/trace">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme-banner-dark.gif">
     <img src="docs/images/readme-banner.gif" alt="鉴真全域 VeriScope AI｜逐句核对 · 证据溯源 · 质量门禁" width="1400">
   </picture>
 </a>
 
-<a href="CHANGELOG.md"><img src="docs/images/badge-version.png" alt="version v1.2.0" height="20"></a> <a href="#快速启动"><img src="docs/images/badge-platform.png" alt="platform Python 3.11+" height="20"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="license Apache-2.0" height="20"></a> <a href="https://github.com/4444wjt/RAG_Evaluation_Demo/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/4444wjt/RAG_Evaluation_Demo/ci.yml?label=CI" alt="CI"></a> <a href="https://github.com/4444wjt/RAG_Evaluation_Demo/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/4444wjt/RAG_Evaluation_Demo/codeql.yml?label=CodeQL" alt="CodeQL"></a>
+<a href="CHANGELOG.md"><img src="docs/images/badge-version.png" alt="version v1.2.0" height="20"></a> <a href="#快速启动"><img src="docs/images/badge-platform.png" alt="platform Python 3.11+" height="20"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="license Apache-2.0" height="20"></a> <a href="https://github.com/wjt-dev/RAG_Evaluation_Demo/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/wjt-dev/RAG_Evaluation_Demo/ci.yml?label=CI" alt="CI"></a> <a href="https://github.com/wjt-dev/RAG_Evaluation_Demo/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/wjt-dev/RAG_Evaluation_Demo/codeql.yml?label=CodeQL" alt="CodeQL"></a>
 
 [简体中文](README.md) · [English](README.en.md)
 
@@ -13,13 +13,35 @@
 
 **RAG 回答的逐句核对与质量门禁平台。** 把回答拆成逐句、每句对回检索原文，再由门禁按阈值判定这批回答能否放行——错在哪句、修完有没有变好、凭什么放行，都能回查。归档结果可离线复算，不调用模型、也不需要密钥。
 
-**▶ 在线使用**：[kk444444444444.cloud](https://kk444444444444.cloud/)：上传资料 → 配置自己的 API → 开始评测 → 查看并下载结果。
+**[打开逐句核验演示](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/trace)** · [查看界面截图](docs/images/demo-overview-4up.png) · [测试源码](#测试源码导读) · [本地运行](#快速启动) · [全部文档](docs/README.md)
 
-**▶ 查看演示**：[加载演示快照](https://kk444444444444.cloud/#/lab/demo)，免登录、不调用模型，查看一次真实 FAIL 的门禁结论、逐句证据与换裁判对比。 · **一键起站**：[Docker 三行](#快速启动) · **全部文档**：[docs/](docs/README.md)
+演示页的标题是「端侧引用版本核验系统」。无需登录或密钥，选中「问题 01」，向下查看「逐句判定」，就能对照回答中的融资金额和「原始判定证据」。页面展示的是三个模型已保存的结果。
 
-**使用教程与核心实测**：[视频（GitHub）](https://github.com/4444wjt/RAG_Evaluation_Demo/raw/refs/heads/master/docs/videos/veriscope-evaluation-tutorial-20261102.mp4) · [视频（Gitee）](https://gitee.com/kkbushishou/rag-hallucination-evaluator/raw/master/docs/videos/veriscope-evaluation-tutorial-20261102.mp4)
+**使用教程与核心实测**：[视频（GitHub）](https://github.com/wjt-dev/RAG_Evaluation_Demo/raw/refs/heads/master/docs/videos/veriscope-evaluation-tutorial-20261102.mp4) · [视频（Gitee）](https://gitee.com/kkbushishou/rag-hallucination-evaluator/raw/master/docs/videos/veriscope-evaluation-tutorial-20261102.mp4)
 
-代码仓库：[Gitee（主）](https://gitee.com/kkbushishou/rag-hallucination-evaluator) · [GitHub（镜像，运行 CI 与 Pages 备用站）](https://github.com/4444wjt/RAG_Evaluation_Demo)
+[GitHub 源码与 CI](https://github.com/wjt-dev/RAG_Evaluation_Demo) · [Gitee 主仓库](https://gitee.com/kkbushishou/rag-hallucination-evaluator)
+
+## 测试源码导读
+
+| 要验证的问题 | 实现和回归用例 |
+|---|---|
+| 两次评测请求会重复执行吗？ | [接口测试](tests/test_api.py)用事件控制首个请求，分别在执行和序列化阶段验证第二个请求返回 `409`。模拟异常后检查 `500` 响应隐藏内部信息，重试返回 `200`。 |
+| CI 实际跑了多少项？ | [pytest 钩子](tests/conftest.py)按用例汇总执行结果，单列准备、清理阶段的异常和缺少本地材料的跳过项。[统计回归](tests/test_ci_coverage_reporting.py) · [CI 工作流](.github/workflows/ci.yml) |
+| 测试通过时，模型为什么仍会被拦截？ | [回放测试](tests/test_gate_replay.py)检查[门禁判定](backend/core/gate.py)、退出码和 JUnit 报告是否一致。[25 题归档](docs/competition/evidence/20261005T144504Z-full-39511424/README.md)的正向忠实度为 `0.7375`，低于 `0.80`，正确重现 `FAIL` 就通过了这项测试。 |
+
+<details>
+<summary>在本地运行这组测试（无需模型密钥）</summary>
+
+在仓库根目录用 Python 3.11 虚拟环境运行。首次安装依赖需要联网。
+
+```powershell
+python -m pip install -r tests/requirements.txt
+python -m pytest -q tests/test_ci_coverage_reporting.py tests/test_api.py::test_post_evaluate_busy_returns_409_until_execution_and_serialization_finish tests/test_api.py::test_post_evaluate_runtime_failure_is_safe_and_releases_lock tests/test_gate_replay.py
+```
+
+对照阅读：[25 题修复后重跑](docs/competition/evidence/20261014T073859Z-full-1c6f091f/README.md)记录了跨版本变化。[另取 24 题做对照](docs/competition/heldout-fix/20261014-deepseek/README.md)时，两组只差一句提示，14 道错误前提题的纠正数从 9 道增至 14 道。
+
+</details>
 
 ## 项目价值与对照验证
 
@@ -61,7 +83,7 @@
 
 ## 快速启动
 
-**直接在线使用：** 打开[评测工作区](https://kk444444444444.cloud/#/lab/workspace)，上传自己的资料，选择自动生成题目或上传自定义题集；到「模型配置」填写 OpenAI 兼容接口地址、模型名和自己的 API Key，返回工作区选择被测模型与裁判，点击「开始评测」。完成后查看指标、逐句证据和报告，点击「保存记录」下载结果。只看已有案例时，点击页头「加载演示」。
+**查看示例**　打开 [GitHub Pages 静态演示](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/trace)，切换模型或问题，查看逐句判定和检索原文。浏览快照不会调用模型。
 
 **一键起站（Docker，Windows / macOS / Linux 同一套命令）。** 需要 Docker Desktop，或 Docker Engine + Compose v2.24 以上。三行跑完，默认只监听本机：
 
@@ -73,7 +95,7 @@ cp .env.example .env && docker compose up -d --build
 
 打开 `http://127.0.0.1:8080/`，默认启动为只读演示：可查看演示快照，不能发起评测。Linux 与 macOS 也可以直接跑 `./deploy.sh`（多一步健康检查轮询）。首次构建要拉镜像、装依赖，需要几分钟；完整选项见 [部署说明](deploy/README.md)。
 
-不想装 Docker、只想在浏览器里看：[GitHub Pages 备用站](https://4444wjt.github.io/RAG_Evaluation_Demo/) 是纯静态只读版本，由 `pages.yml` 自动构建。
+**评测自己的资料**　按下方步骤获取项目、启动前端，再[配置真实评测环境](#3-配置真实评测环境)并启动后端。在本机工作台选择资料、题集和模型后运行评测。
 
 **只装法条诊断 CLI（不装整个平台）。** Python 3.11+，零第三方依赖，装完不联网。适合只想要「条号 / 数额期限核对」这一个能力的人：
 
@@ -83,7 +105,7 @@ python -m venv venv-cli
 ./venv-cli/bin/veriscope-statute --example --json
 ```
 
-Windows 把路径里的 `venv-cli/bin` 换成 `venv-cli` 下的 `Scripts` 目录即可。包版本 [0.1.0](https://pypi.org/project/veriscope/0.1.0/)，与主项目 v1.2.0 分开编号；只含 base/extended 法条诊断，不含 Web 或模型评测。[GitHub Release](https://github.com/4444wjt/RAG_Evaluation_Demo/releases/tag/cli-v0.1.0) 也提供可离线安装的 wheel。示例预期退出 1；退出 0 只表示现有规则未检出，退出 2 表示输入无效或待复核。Windows Python 3.11 / 3.12 本地安装及 GitHub Actions Ubuntu / Python 3.11 安装自检已验证。
+Windows 把路径里的 `venv-cli/bin` 换成 `venv-cli` 下的 `Scripts` 目录即可。包版本 [0.1.0](https://pypi.org/project/veriscope/0.1.0/)，与主项目 v1.2.0 分开编号；只含 base/extended 法条诊断，不含 Web 或模型评测。[GitHub Release](https://github.com/wjt-dev/RAG_Evaluation_Demo/releases/tag/cli-v0.1.0) 也提供可离线安装的 wheel。示例预期退出 1；退出 0 只表示现有规则未检出，退出 2 表示输入无效或待复核。Windows Python 3.11 / 3.12 本地安装及 GitHub Actions Ubuntu / Python 3.11 安装自检已验证。
 
 **在本机分步跑。** 建议 Python 3.11、Node.js 24（24.15.0 及以上，可用 `node --version` 查看）。依赖版本以 `requirements.txt` 和 `frontend/package-lock.json` 为准。
 
@@ -98,7 +120,7 @@ git clone https://gitee.com/kkbushishou/rag-hallucination-evaluator.git RAG-Reli
 也可使用 GitHub 镜像，克隆命令任选其一：
 
 ```powershell
-git clone https://github.com/4444wjt/RAG_Evaluation_Demo.git RAG-Reliability-Lab
+git clone https://github.com/wjt-dev/RAG_Evaluation_Demo.git RAG-Reliability-Lab
 ```
 
 Windows 上请克隆到较短的路径，例如 `C:\src`。归档证据的目录嵌套较深，克隆目录本身超过约 118 个字符时，检出会报 `Filename too long`；这时在克隆命令里加 `-c core.longpaths=true`，只对这个仓库生效。
@@ -175,7 +197,7 @@ Gradio 默认端口为 7860。当前 CLI 和 Gradio 经 `main.py.run_pipeline` �
 
 ### 6. 接入 CI 门禁
 
-已归档的评测结果可离线重放门禁裁决，不调用模型、不需要密钥，不通过时以非零退出码结束。门禁已打包为 GitHub Action（[action.yml](action.yml)，Action 托管在 GitHub 镜像），其他仓库加一步 `uses: 4444wjt/RAG_Evaluation_Demo@master` 即可接入，CI 页面会显示哪个指标没过、差多少（作业摘要与 JUnit 报告）。指定基线（`--baseline` / `baseline`）后还会逐题对比上一次运行，区分「确定退步」和「在题目抽样与裁判波动范围内的下降」，只有前者拦截；接入示例见 [quality-gate-example.yml](.github/workflows/quality-gate-example.yml)，用法见 [门禁回放](docs/gate-replay.md)。
+已归档的评测结果可离线重放门禁裁决，不调用模型、不需要密钥，不通过时以非零退出码结束。门禁已打包为 GitHub Action（[action.yml](action.yml)，Action 托管在 GitHub 镜像），其他仓库加一步 `uses: wjt-dev/RAG_Evaluation_Demo@master` 即可接入，CI 页面会显示哪个指标没过、差多少（作业摘要与 JUnit 报告）。指定基线（`--baseline` / `baseline`）后还会逐题对比上一次运行，区分「确定退步」和「在题目抽样与裁判波动范围内的下降」，只有前者拦截；接入示例见 [quality-gate-example.yml](.github/workflows/quality-gate-example.yml)，用法见 [门禁回放](docs/gate-replay.md)。
 
 ## 创新与能力证据
 
@@ -207,7 +229,7 @@ Gradio 默认端口为 7860。当前 CLI 和 Gradio 经 `main.py.run_pipeline` �
 | 门禁自身 | 门禁审计 | 集中展示：门禁可信度四问的结论、失败归因（问题出在检索还是生成）、逐句核对的外部基准（ANAH / RGB）、门禁代码自检（性质测试、变异测试）与回归对比样例；数据由 `tools/competition/build_audit_fixture.py` 从冻结证据生成并核对哈希 |
 | 鲁棒性 | 鲁棒性体检 | 对任意 RAG 应用改动检索资料（打乱、加噪、移除依据、反事实），检验应用会不会被资料带偏、逐句核对是否跟着证据走；可接入被测应用的 HTTP 接口 |
 | 裁判误差 | 人工标注 | 请非作者盲标门禁所用的逐条判定，估计裁判判错的程度，给出同时计入题目抽样与裁判判错的区间 |
-| 引文版本 | 引用版本检查（CLML） | 在线或本地上传 XML、填写版本需求、修改后重查、HTML/JSON 导出与源码 CLI 离线复算；不调用模型 |
+| 引文版本 | 引用版本检查（CLML） | 在本地导入 XML、填写版本需求、修改后重查、HTML/JSON 导出与源码 CLI 离线复算；不调用模型 |
 
 **裁判与外部应用接入：** 评测工作区、API 和 CLI 支持[单独配置裁判](docs/integrations/independent-judge.md)，回答生成与五项指标／Trace 核对可使用不同模型，并记录裁判请求名和实际响应名。[外部 RAG 端到端接入](docs/integrations/external-rag.md)只发送题号与问题，由应用返回回答和实际生成资料，结果独立归档。
 
@@ -219,7 +241,7 @@ Ragas 指标包含忠实度、上下文精度、答案相关性、事实一致�
 
 | 形态 | 一句话说明 | 怎么接 |
 |---|---|---|
-| 独立质检平台 | 上线前对 RAG 应用做一次完整评测：逐句核对、多模型对比、门禁结论和报告 | [在线工作区](https://kk444444444444.cloud/#/lab/workspace)、本机工作台，或 [Docker Compose 部署](deploy/README.md) 到内网 |
+| 独立质检平台 | 上线前对 RAG 应用做一次完整评测，查看逐句证据、多模型对比、门禁结果和报告 | [本机运行](#快速启动)或按[部署说明](deploy/README.md)配置内网服务 |
 | 嵌入现有系统 | 在已有平台里调用逐句核对和门禁，或把自己 RAG 应用的接口交给平台检验 | HTTP 接口、Python 函数、`--generator-endpoint`，见 [落地与接入](docs/DEPLOYMENT.md#嵌入现有系统) |
 | CI 门禁 | 每次改提示词、换模型、调检索后自动回归，门禁不通过则构建失败 | GitHub Action，见 [门禁回放](docs/gate-replay.md) |
 
@@ -376,7 +398,7 @@ python -I -S -B -X utf8 scripts/statute_diagnostic.py --input examples/statute_c
 
 ### 开源上游贡献
 
-作者以 `4444wjt` 向本项目使用的 PDF 解析库 pypdf 提交了两项修复，附复现用例与回归测试，均已获上游合并：
+作者以 `wjt-dev` 向本项目使用的 PDF 解析库 pypdf 提交了两项修复，附复现用例与回归测试，均已获上游合并：
 
 | 贡献 | 解决的问题 | 合并与发布证据 |
 |---|---|---|
@@ -423,7 +445,7 @@ RAG-Reliability-Lab/
 - **裁判与人工校准**：裁判配置、V/A/B 同包 52 条标注及区间方法／模拟已完成；真实校正结论因未决样本保留，0.8 门槛的业务校准待完成。
 - **材料扩展与外部使用**：政务留出题、未见医疗法规规则诊断与 AnythingLLM 接入已有记录；同一操作者 O 的 [10-27 远程操作](docs/competition/external-repro-20261027/README.md)与 [10-29 本人电脑验收及反馈](docs/competition/external-use-20261029/README.md)均可回查。正式端到端门禁仍集中金融场景。
 - **历史更新（2026-10-29）**：工作台 r5 上线四步修复导览与正式运行回放，当时公开站为只读演示。
-- **在线使用（2026-11-02）**：上传自有资料和题集，配置自己的 API，运行评测并下载完整记录；保留演示快照与13步使用引导。
+- **历史更新（2026-11-02）**　当时的在线工作区支持上传资料和题集、配置模型及下载完整记录，并提供演示快照和 13 步使用引导。
 - **后续工程**：任务队列、取消、账户管理，扩大独立样本与持续浏览器验收。
 
 ## 开源贡献
@@ -449,13 +471,13 @@ python -m venv venv
 .\venv\Scripts\python.exe -m pytest -q tests
 ```
 
-Gitee 不运行 GitHub Actions；CI、CodeQL、Scorecard 的运行记录在 [GitHub 镜像的 Actions 页面](https://github.com/4444wjt/RAG_Evaluation_Demo/actions)查看。
+Gitee 不运行 GitHub Actions；CI、CodeQL、Scorecard 的运行记录在 [GitHub 镜像的 Actions 页面](https://github.com/wjt-dev/RAG_Evaluation_Demo/actions)查看。
 
 GitHub Actions 的 CI 在向 GitHub 镜像推送或向其 master／main 发起 Pull Request 时执行 Python 离线测试与前端单元测试（含类型检查），两项均自提交 `c66de7b` 起通过；另有 `gate-action` 任务自检根目录的门禁 Action（演示快照应放行、25 题正式运行应拦截）；门禁代码变动时，`mutation.yml` 在 Linux 上对其做变异测试（本地结果：42 个变异抓住 39 个，见 [门禁可信度](docs/competition/gate-credibility.md) 附录）；浏览器端用例需本地运行，未纳入 CI。演示步骤和结果解释边界见 [演示指南](docs/demo/README.md)。
 
 ## 限制与边界
 
-默认门禁阈值为 0.8，业务校准待完成；裁判可单独配置，默认使用被测模型。在线评测使用访客自己的 API，GitHub Pages 与默认 Docker 部署保留只读演示。
+默认门禁阈值为 0.8，业务校准待完成。裁判可单独配置，默认使用被测模型。GitHub Pages 可浏览已有评测快照，Docker 默认以只读模式启动。使用自己的资料运行完整评测，请按[快速启动](#快速启动)配置本地环境。
 
 各组实验的材料、样本规模与人工复核情况分别列于上文。完整测算口径见 [评测可信度与限制](docs/evaluation-credibility.md)。
 
@@ -466,7 +488,7 @@ GitHub Actions 的 CI 在向 GitHub 镜像推送或向其 master／main 发起 P
 代码仓库与维护者远端名称：
 
 - Gitee 主仓库：[`kkbushishou/rag-hallucination-evaluator`](https://gitee.com/kkbushishou/rag-hallucination-evaluator)，remote 为 `origin`。
-- GitHub 镜像：[`4444wjt/RAG_Evaluation_Demo`](https://github.com/4444wjt/RAG_Evaluation_Demo)，remote 为 `github`，用于 CI、GitHub Pages 备用站与门禁 Action。
+- GitHub 镜像：[`wjt-dev/RAG_Evaluation_Demo`](https://github.com/wjt-dev/RAG_Evaluation_Demo)，remote 为 `github`，用于 CI、GitHub Pages 静态演示与门禁 Action。
 
 发布步骤和检查结果见 [发布检查](docs/release-checklist.md)；实际发布版本以仓库提交与 CI 记录为准。历史归档的公开缺项及校验边界见 [复现说明](docs/competition/reproducibility.md#公开检出校验边界)。
 

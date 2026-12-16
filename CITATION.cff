@@ -11,7 +11,7 @@ abstract: >-
   evidence, gate decisions, and human-review archives bound to frozen snapshots.
 authors:
   - alias: Ll
-repository-code: "https://github.com/4444wjt/RAG_Evaluation_Demo"
+repository-code: "https://github.com/wjt-dev/RAG_Evaluation_Demo"
 license: Apache-2.0
 version: 1.2.0
 date-released: "2026-10-13"

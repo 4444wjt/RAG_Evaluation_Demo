@@ -55,7 +55,7 @@
 在其他仓库的工作流里加一步：
 
 ```yaml
-- uses: 4444wjt/RAG_Evaluation_Demo@master
+- uses: wjt-dev/RAG_Evaluation_Demo@master
   with:
     result: path/to/api-response.json   # 一次评测的结果 JSON
     baseline: path/to/baseline.json     # 可选：上一次结果，逐题对比

@@ -109,7 +109,7 @@ python scripts/gate_replay.py docs/competition/evidence/20261005T131353Z-pilot-3
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: 4444wjt/RAG_Evaluation_Demo@master   # 有新发布后建议改为固定的 tag
+- uses: wjt-dev/RAG_Evaluation_Demo@master   # 有新发布后建议改为固定的 tag
   with:
     result: path/to/evaluation-result.json   # 本次评测输出的 JSON
     faith: "0.8"                             # 可选，正向忠实度阈值

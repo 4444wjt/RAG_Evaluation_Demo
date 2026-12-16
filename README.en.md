@@ -1,11 +1,11 @@
-<a href="https://kk444444444444.cloud/">
+<a href="https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/trace">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme-banner-dark.gif">
     <img src="docs/images/readme-banner.gif" alt="VeriScope AI — sentence verification, evidence tracing and quality gates" width="1400">
   </picture>
 </a>
 
-<a href="CHANGELOG.md"><img src="docs/images/badge-version.png" alt="version v1.2.0" height="20"></a> <a href="#quick-start"><img src="docs/images/badge-platform.png" alt="platform Python 3.11+" height="20"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="license Apache-2.0" height="20"></a> <a href="https://github.com/4444wjt/RAG_Evaluation_Demo/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/4444wjt/RAG_Evaluation_Demo/ci.yml?label=CI" alt="CI"></a> <a href="https://github.com/4444wjt/RAG_Evaluation_Demo/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/4444wjt/RAG_Evaluation_Demo/codeql.yml?label=CodeQL" alt="CodeQL"></a>
+<a href="CHANGELOG.md"><img src="docs/images/badge-version.png" alt="version v1.2.0" height="20"></a> <a href="#quick-start"><img src="docs/images/badge-platform.png" alt="platform Python 3.11+" height="20"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="license Apache-2.0" height="20"></a> <a href="https://github.com/wjt-dev/RAG_Evaluation_Demo/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/wjt-dev/RAG_Evaluation_Demo/ci.yml?label=CI" alt="CI"></a> <a href="https://github.com/wjt-dev/RAG_Evaluation_Demo/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/wjt-dev/RAG_Evaluation_Demo/codeql.yml?label=CodeQL" alt="CodeQL"></a>
 
 [简体中文](README.md) · [English](README.en.md)
 
@@ -13,13 +13,13 @@
 
 **Check RAG answers sentence by sentence, return to the source, replay the release gate, and compare the fix.**
 
-**[Use online](https://kk444444444444.cloud/)**: upload materials → add your own API → run evaluation → view and download results.
+**[Explore the sentence-level demo](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/trace)** · [View screenshots](docs/images/demo-overview-4up.png) · [Read the tests](#reading-the-tests) · [Run locally](#quick-start) · [Replay an archived gate](docs/gate-replay.md)
 
-[Load the demo snapshot](https://kk444444444444.cloud/#/lab/demo): no login or model calls; inspect a real FAIL verdict, sentence evidence and judge comparison. · [Run locally](#quick-start) · [Replay an archived gate](docs/gate-replay.md)
+The demo opens in Chinese under the title 端侧引用版本核验系统 and shows saved results from three models. No login or API key is required. Select 问题 01, scroll to 逐句判定 and compare the funding amount in the answer with the passage under 原始判定证据.
 
-**Usage tutorial and feature tests:** [Video (GitHub)](https://github.com/4444wjt/RAG_Evaluation_Demo/raw/refs/heads/master/docs/videos/veriscope-evaluation-tutorial-20261102.mp4) · [Video (Gitee)](https://gitee.com/kkbushishou/rag-hallucination-evaluator/raw/master/docs/videos/veriscope-evaluation-tutorial-20261102.mp4)
+**Usage tutorial and feature tests:** [Video (GitHub)](https://github.com/wjt-dev/RAG_Evaluation_Demo/raw/refs/heads/master/docs/videos/veriscope-evaluation-tutorial-20261102.mp4) · [Video (Gitee)](https://gitee.com/kkbushishou/rag-hallucination-evaluator/raw/master/docs/videos/veriscope-evaluation-tutorial-20261102.mp4)
 
-Repositories: [Gitee (primary)](https://gitee.com/kkbushishou/rag-hallucination-evaluator) · [GitHub (mirror, CI and Pages fallback)](https://github.com/4444wjt/RAG_Evaluation_Demo)
+[GitHub source and CI](https://github.com/wjt-dev/RAG_Evaluation_Demo) · [Gitee primary repository](https://gitee.com/kkbushishou/rag-hallucination-evaluator)
 
 [Gate credibility (Chinese)](docs/competition/gate-credibility.md) · [Gate replay](docs/gate-replay.md) · [Deploy](deploy/README.md) · [Adoption & integration (Chinese)](docs/DEPLOYMENT.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
@@ -34,6 +34,28 @@ The separate statute diagnostic is compared with stronger judge prompts, equal s
 Most project documents are written in Chinese; this page summarises them in English.
 
 **Judge configuration and external applications:** the workbench, API and CLI support a [separately configured judge](docs/integrations/independent-judge.md), used for all five metrics and Trace while the tested model generates the answer. Requested and observed judge identities are recorded separately. The [external RAG end-to-end tool](docs/integrations/external-rag.md) sends only an ID and question; the application returns its answer and the actual contexts used for generation. Runs have separate archives. Each was run once for real on 2026-10-14 (authorized): a [25-question rerun with an independent judge](docs/competition/evidence/20261014T125415Z-full-a5002d4f/README.md) and an [end-to-end run against a self-written example app](docs/competition/external-rag/20261014-example-app-qwen72b/README.md), both in Chinese. Both gates FAIL; see "With an independent judge" below. Historical results are unchanged.
+
+## Reading the tests
+
+| Question | Code and expected behavior |
+|---|---|
+| Can two evaluations run at once? | [API tests](tests/test_api.py) hold the first request during execution and serialization. The second gets `409` in both cases. After a simulated failure, the `500` response hides internal details and a retry returns `200`. |
+| How many cases actually ran? | [pytest hooks](tests/conftest.py) track outcomes by case, report setup and teardown errors, and separate skips caused by missing local files. [Reporting tests](tests/test_ci_coverage_reporting.py) · [CI workflow](.github/workflows/ci.yml) |
+| Why can CI pass when an evaluation fails? | [Replay tests](tests/test_gate_replay.py) compare the [gate verdict](backend/core/gate.py), exit code and JUnit report. The [archived 25-question run](docs/competition/evidence/20261005T144504Z-full-39511424/README.md) scored `0.7375` on positive-case faithfulness, below `0.80`. A correct replay reproduces `FAIL`. |
+
+<details>
+<summary>Run these tests locally without model credentials</summary>
+
+Run from the repository root in a Python 3.11 virtual environment. The initial dependency installation needs network access.
+
+```powershell
+python -m pip install -r tests/requirements.txt
+python -m pytest -q tests/test_ci_coverage_reporting.py tests/test_api.py::test_post_evaluate_busy_returns_409_until_execution_and_serialization_finish tests/test_api.py::test_post_evaluate_runtime_failure_is_safe_and_releases_lock tests/test_gate_replay.py
+```
+
+The [25-question rerun](docs/competition/evidence/20261014T073859Z-full-1c6f091f/README.md) compared different versions. In a [separate 24-question check](docs/competition/heldout-fix/20261014-deepseek/README.md), the two prompts differed by one sentence. Corrections on the 14 false-premise questions rose from 9 to 14.
+
+</details>
 
 ## Engineering and capability evidence
 
@@ -60,7 +82,7 @@ The example deliberately cites a nonexistent paragraph, so exit 1 is expected. E
 
 | Form | In one sentence | How to adopt |
 |---|---|---|
-| Stand-alone QA platform | Evaluate a RAG application before release: sentence-level checks, model comparison, gate verdict and reports | [Online workspace](https://kk444444444444.cloud/#/lab/workspace), local workbench, or [Docker Compose](deploy/README.md) on an internal network |
+| Stand-alone QA platform | Check individual claims, compare models and review the gate verdict before release | [Run locally](#quick-start) or [configure an internal deployment](deploy/README.md) |
 | Embedded in an existing system | Call the sentence check and gate from your own platform, or point the platform at your RAG application's endpoint | HTTP API, Python function, `--generator-endpoint` ([integration guide](docs/DEPLOYMENT.md), Chinese) |
 | CI gate | Re-check after every prompt, model or retrieval change; a blocked gate fails the build | GitHub Action, below |
 
@@ -82,11 +104,11 @@ The platform blocks a release that falls short, before launch and after every ch
 
 Before a RAG application goes live, wire VeriScope AI into CI as a regression gate: if the gate blocks, the build fails. Archived evaluation results can be replayed offline — no model calls, no API keys — and a blocked verdict exits non-zero.
 
-The gate is packaged as a GitHub composite action ([action.yml](action.yml)), hosted in the GitHub mirror. Keep the `uses: 4444wjt/RAG_Evaluation_Demo@master` reference pointing there:
+The gate is packaged as a GitHub composite action ([action.yml](action.yml)), hosted in the GitHub mirror. Keep the `uses: wjt-dev/RAG_Evaluation_Demo@master` reference pointing there:
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: 4444wjt/RAG_Evaluation_Demo@master   # pin to a release tag once one includes action.yml
+- uses: wjt-dev/RAG_Evaluation_Demo@master   # pin to a release tag once one includes action.yml
   with:
     result: path/to/evaluation-result.json
     faith: "0.8"                             # optional, positive-sample faithfulness threshold
@@ -112,7 +134,7 @@ python scripts/gate_replay.py docs/competition/evidence/20261005T144504Z-full-39
 | Multi-model comparison | Built-in DeepSeek, Qwen2.5-7B, GLM-5.2-Fast, plus any OpenAI-compatible model registered locally, on the same test set |
 | Reports | CSV, HTML, Excel, PDF and charts |
 | Human review | Human conclusions stored next to machine verdicts, never overwriting them, bound to a frozen snapshot by SHA-256 ([archive format](docs/review-archive-format.md)) |
-| Citation version (CLML) | [Upload XML and check version requirements](docs/integrations/citation-version.md) online or locally, export HTML/JSON and recompute with the source CLI; no model calls |
+| Citation version (CLML) | [Import XML locally and check version requirements](docs/integrations/citation-version.md), export HTML or JSON, and reproduce the checks with the CLI without calling a model |
 
 **Interpretation limits.** The sentence check has three layers that do not substitute for one another: **citation located** (the quoted evidence appears verbatim in the retrieved text, checked by code), **semantic support** (the statement follows from that text, judged by a model and subject to error), and **factual correctness** (whether the statement is true in the world, which the platform does not check). PASS only means the sampled cases met the configured thresholds; it does not mean every metric is good or every answer is correct. Missing metrics are never filled with zero, and an empty trace does not mean "no hallucination". See [evaluation credibility](docs/evaluation-credibility.md) (Chinese).
 
@@ -127,7 +149,7 @@ Neither threshold gates nor statement-level checking is unique to this project. 
 
 ## Upstream open-source contributions
 
-The author, `4444wjt`, contributed two PDF decoding fixes with regression tests to pypdf, a dependency used by this project:
+The author, `wjt-dev`, contributed two PDF decoding fixes with regression tests to pypdf, a dependency used by this project:
 
 | Contribution | Problem addressed | Merge and release evidence |
 |---|---|---|
@@ -215,7 +237,7 @@ See [independent-judge rerun](docs/competition/evidence/20261014T125415Z-full-a5
 
 ## Quick start
 
-**Use online:** open the [evaluation workspace](https://kk444444444444.cloud/#/lab/workspace), upload your materials, and choose generated questions or upload a custom test set. In Model configuration (模型配置), enter an OpenAI-compatible base URL, model name and your own API Key. Return to the workspace, select the tested models and judge, then start evaluation. Review metrics, sentence evidence and the report; use Save record (保存记录) to download the result. Load demo (加载演示) opens the archived snapshot.
+**Browse a saved evaluation.** Open the [GitHub Pages demo](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/trace) and select a model and a question to compare each claim with its retrieved evidence. Viewing the snapshot does not call a model.
 
 Python 3.11 and Node.js 24 are recommended.
 
@@ -227,7 +249,7 @@ python -m venv venv-cli
 ./venv-cli/bin/veriscope-statute --example --json
 ```
 
-On Windows use the `Scripts` directory inside `venv-cli` instead of `bin`. CLI package [0.1.0](https://pypi.org/project/veriscope/0.1.0/) is versioned separately from main project v1.2.0. It includes only base/extended statute diagnostics, not the Web workbench or model evaluation. [GitHub Release](https://github.com/4444wjt/RAG_Evaluation_Demo/releases/tag/cli-v0.1.0) also provides an offline wheel. The example deliberately exits 1. Exit 0 means no error detected by the current rules; exit 2 means invalid input or manual review. Local installation on Windows Python 3.11 and 3.12 and the GitHub Actions Ubuntu / Python 3.11 installation self-check were verified. See [packaging sources](packaging/veriscope/README.md); Release assets include hashes and source bindings.
+On Windows use the `Scripts` directory inside `venv-cli` instead of `bin`. CLI package [0.1.0](https://pypi.org/project/veriscope/0.1.0/) is versioned separately from main project v1.2.0. It includes only base/extended statute diagnostics, not the Web workbench or model evaluation. [GitHub Release](https://github.com/wjt-dev/RAG_Evaluation_Demo/releases/tag/cli-v0.1.0) also provides an offline wheel. The example deliberately exits 1. Exit 0 means no error detected by the current rules; exit 2 means invalid input or manual review. Local installation on Windows Python 3.11 and 3.12 and the GitHub Actions Ubuntu / Python 3.11 installation self-check were verified. See [packaging sources](packaging/veriscope/README.md); Release assets include hashes and source bindings.
 
 
 **Demo only (no API keys):**
@@ -241,7 +263,7 @@ git clone https://gitee.com/kkbushishou/rag-hallucination-evaluator.git RAG-Reli
 Alternatively, clone from the GitHub mirror; choose one of the two clone commands:
 
 ```bash
-git clone https://github.com/4444wjt/RAG_Evaluation_Demo.git RAG-Reliability-Lab
+git clone https://github.com/wjt-dev/RAG_Evaluation_Demo.git RAG-Reliability-Lab
 ```
 
 Then start the front end:
@@ -254,8 +276,6 @@ npm run dev
 
 Open `http://127.0.0.1:5173/` and click the demo button. The front end loads a frozen snapshot (6 questions, 3 models, 18 answers) — demo data, not a business result.
 
-**Static fallback on GitHub Pages:** https://4444wjt.github.io/RAG_Evaluation_Demo/ serves the same read-only snapshot as a static front end (no back end, no API calls), built by `.github/workflows/pages.yml`.
-
 **Local Docker demo (read-only by default):** run `./deploy.sh` in `deploy/` ([deploy guide](deploy/README.md)). By default it listens on 127.0.0.1 only and rejects online evaluation (HTTP 423) at both nginx and the back end.
 
 **Real evaluation:** install `requirements.txt` into a virtual environment, copy `.env.example` to `.env` and fill in provider keys (`OPENAI_API_KEY` for DeepSeek, `SILICONFLOW_API_KEY`, `DASHSCOPE_API_KEY`), prepare the local embedding model `BAAI/bge-small-zh-v1.5`, then start the API:
@@ -264,7 +284,7 @@ Open `http://127.0.0.1:5173/` and click the demo button. The front end loads a f
 python -m uvicorn backend.api.app:create_app --factory --host 127.0.0.1 --port 8000 --workers 1
 ```
 
-For this local setup, keys stay in `.env` or the back-end environment, and evaluation uses synchronous requests. The online workspace instead uses the API configuration you supply and displays background-task progress. Model calls are billed by the selected service; one task runs at a time.
+Keep API keys in the local `.env` file or the back-end environment. Choose your documents, test set and models in the local workbench. The back end handles one evaluation at a time. Your model provider may charge for API calls.
 
 ## Tests and CI
 
@@ -274,13 +294,13 @@ python -m pytest -q tests
 cd frontend && npm test && npm run typecheck
 ```
 
-Gitee does not run GitHub Actions. View CI, CodeQL and Scorecard runs on the [GitHub mirror's Actions page](https://github.com/4444wjt/RAG_Evaluation_Demo/actions).
+Gitee does not run GitHub Actions. View CI, CodeQL and Scorecard runs on the [GitHub mirror's Actions page](https://github.com/wjt-dev/RAG_Evaluation_Demo/actions).
 
 On pushes and pull requests to master/main in the GitHub mirror, GitHub Actions runs the Python tests, the front-end unit tests with type checking, and a self-test of the gate action; mutation testing of the gate runs when the gate code or its tests change.
 
 ## Limitations
 
-The default gate threshold is 0.8; business calibration remains open. The judge can be configured separately and defaults to the evaluated model. Online evaluation uses your own API; GitHub Pages and default Docker deployments retain the read-only demo.
+The default gate threshold is 0.8 and still needs calibration for each use case. The judge defaults to the evaluated model and can be configured separately. GitHub Pages displays saved results. Docker starts in read-only mode by default. Follow the [quick start](#quick-start) to evaluate your own documents locally.
 
 Materials, sample sizes and human review are reported with each experiment above. Full evaluation scope is in the [credibility guide](docs/evaluation-credibility.md) (Chinese).
 
@@ -290,7 +310,7 @@ Materials, sample sizes and human review are reported with each experiment above
 - **Calibration:** judge configuration, V/A/B annotations and interval methods/simulations are complete; unresolved cases prevent a corrected conclusion, and business calibration of the 0.8 threshold remains open.
 - **Broader materials and use:** government held-out questions, medical-fund rule diagnostics and AnythingLLM have records, alongside the same operator O's [10-27 remote use](docs/competition/external-repro-20261027/README.md) and [10-29 use and feedback from O's own computer](docs/competition/external-use-20261029/README.md). Formal end-to-end gates still focus on finance.
 - **Historical update (2026-10-29):** workbench r5 introduced the four-step fix tour and formal-run replay. The public site was read-only at that time.
-- **Online use (2026-11-02):** upload your own materials and test set, configure your own API, run evaluation and download the complete record. Demo snapshots and the 13-step guide remain available.
+- **Historical update (2026-11-02)**  The hosted workspace supported document and test set uploads, model configuration, evaluation and record downloads. It also included snapshots and a 13-step guide.
 - **Next engineering work:** task queues, cancellation, account management, more independent samples and continued browser acceptance checks.
 
 Milestones, original target dates and the issue response commitment (first reply within 3 working days) are in the [roadmap](ROADMAP.md) (Chinese).
@@ -300,4 +320,4 @@ Milestones, original target dates and the issue response commitment (first reply
 The project's own code is released under the [Apache License 2.0](LICENSE). Third-party code and dependencies keep their own licenses; see [third-party notices](frontend/THIRD_PARTY_NOTICES.md). Citation metadata is in [CITATION.cff](CITATION.cff).
 
 - Primary repository: [Gitee — kkbushishou/rag-hallucination-evaluator](https://gitee.com/kkbushishou/rag-hallucination-evaluator), maintainer remote `origin`.
-- Mirror: [GitHub — 4444wjt/RAG_Evaluation_Demo](https://github.com/4444wjt/RAG_Evaluation_Demo), maintainer remote `github`; hosts CI, the GitHub Pages fallback and the gate Action.
+- Mirror: [GitHub — wjt-dev/RAG_Evaluation_Demo](https://github.com/wjt-dev/RAG_Evaluation_Demo), maintainer remote `github`; hosts CI, the GitHub Pages demo and the gate Action.

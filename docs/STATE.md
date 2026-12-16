@@ -2,7 +2,7 @@
 
 > 本文件只记「现在做到哪」，不记规则——规则见 [工程约束](ENGINEERING-CONSTRAINTS.md)。
 > 每次有实质进展时同步更新，并改掉下方日期。
-> **最后更新：2026-11-02**
+> **最后更新：2026-12-16**
 
 ---
 
@@ -10,6 +10,7 @@
 
 | 范围 | 已核实状态与边界 |
 |---|---|
+| 12-16 公开演示与测试入口 | GitHub 仓库为 [`wjt-dev/RAG_Evaluation_Demo`](https://github.com/wjt-dev/RAG_Evaluation_Demo)。中英文 README 从 [逐句核验快照](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/trace)进入，提供仓库截图和本地评测步骤。以 `dbf6488` 为基线，接口并发与异常恢复、pytest 汇总、门禁回放共 34 项定向测试通过。下方云部署记录反映当时状态。 |
 | 11-02 主流程语言验收与 CI 修复 | Claude Code 审阅云端说明，并补核结果页、父条准备和逐句证据等 8 处文字，改为直接说明检查范围及操作步骤；相关 4 文件 141 项测试、类型检查与构建通过。`6bd42b0` 的远程 CI 三个 job 全部通过：Python 2241 通过、103 跳过、92 子测试通过，前端 542 通过；此前两项失败为测试夹具漏装 `_evaluate_run`，已补齐，断言保持不变。后续纯文案提交状态见对应 Actions。 |
 | 11-02 访客自带 API 云部署（正式网站已发布） | 基于 `4a20ffbb`，默认只读部署保留，另提供独立 BYOK 配置。前端 27 文件 542/542、后端专项及知识更新回归 353/353、compileall、类型检查与构建通过。云预览用访客 API 完成一次真实评测，自动生成 6 题（3 正向、3 负向），后端 112.26 秒、浏览器 116.424 秒；保存完整 JSON 305970 字节，演示后返回及历史恢复通过。另有 4/4 桌面流程、8 份实际下载、23/23 绑定与边界检查通过。正式入口已切换，公网首页及资源、上传、父条处理均实测通过；9 份上传与云端原件哈希一致，7 份有效材料可解析、2 份畸形材料被拒绝。Git 同步与 CI 按本轮提交核验；未验收手机端；旧正式 FAIL、历史记录与冻结证据保留，新增研究证据分 [0,0]。 |
 | 11-02 评测使用引导（与本轮 BYOK 一并提交） | 基于 master 的 4a20ffbb，新增13步高亮教程，覆盖新建、资料、题集、模型与裁判、阈值、运行、证据、报告和保存返回；沿用 ErgalicsStudio MIT 部分实现并附许可，无新依赖。最终前端523项、类型检查与构建通过；Astra提出的大区域提示卡越界和演示保存说明已修复并复核。桌面1280×720、1440×900逐步操作及Esc/重开通过；真实200%缩放和操作系统减少动画偏好未实测。gstack浏览器自动索引仍为inconclusive，逐步观察另存；2026-11-02 已同步云站，临时预览与公网各13步实测通过、120个部署文件哈希一致，后端容器与配置未改；引导阶段未调用评测模型、当时公开站保持只读；源码纳入本轮 BYOK 提交。 |
@@ -101,8 +102,8 @@ git ls-remote github refs/heads/master refs/heads/next
 
 | 项目 | 已核实记录与边界 |
 |---|---|
-| CI 修复 | `396304036dddd18916c0f52bd7c500fec5fb7514`，9 个精确 CI/测试路径；来源登记修正已在前置 `07bf7bdfb8993d9eee71ccdbf7d46495061647fa`。GitHub CI [40278113103](https://github.com/4444wjt/RAG_Evaluation_Demo/actions/runs/40278113103) 的 test、gate-action、frontend 全部成功，精确 headSha 已核对。 |
-| 未见法规包 | `5cdfea149a086bfc995981607a95b1f4b7c26d65` 在上述 CI 成功后发布；仅13份包文件及13条显式LF规则。CI [40278985598](https://github.com/4444wjt/RAG_Evaluation_Demo/actions/runs/40278985598) 三 job 全部成功，真实 pytest 为1649通过/101跳过。公开包与本地13/13逐字节一致，SHA清单11/11、标准库派生重计2906/2906通过。 |
+| CI 修复 | `396304036dddd18916c0f52bd7c500fec5fb7514`，9 个精确 CI/测试路径；来源登记修正已在前置 `07bf7bdfb8993d9eee71ccdbf7d46495061647fa`。GitHub CI [40278113103](https://github.com/wjt-dev/RAG_Evaluation_Demo/actions/runs/40278113103) 的 test、gate-action、frontend 全部成功，精确 headSha 已核对。 |
+| 未见法规包 | `5cdfea149a086bfc995981607a95b1f4b7c26d65` 在上述 CI 成功后发布；仅13份包文件及13条显式LF规则。CI [40278985598](https://github.com/wjt-dev/RAG_Evaluation_Demo/actions/runs/40278985598) 三 job 全部成功，真实 pytest 为1649通过/101跳过。公开包与本地13/13逐字节一致，SHA清单11/11、标准库派生重计2906/2906通过。 |
 | 跳过与门禁 | 101项本地材料依赖未被本次CI验证：onboarding97、labeled1、pinpoint1、blindspot既有2；执行数、跳过数、原因在CI日志公开。现存组部分缺失或绑定损坏继续失败；正式25题的业务门禁真实FAIL（0.7375<0.8）保留。 |
 | 研究边界 | 一部新法规、作者构造与操作；原始schema检查、登记抽签、官方DOCX与作者计时未由公开包审计独立重验。公开派生复计不升级为独立确认性验证，不重复计分或宣称算法优势。 |
 | 治理 | 新增GOVERNANCE.md：确认维护者增补、决策留痕、逐批授权与精确提交CI、无自动移交/归档、生效与修订五项流程。助手在作者本轮明确授权下起草，不声称作者逐字审阅或既往已履约；该独立文档提交的CI须另按精确SHA核对，不预写成功。 |
@@ -115,9 +116,9 @@ git ls-remote github refs/heads/master refs/heads/next
 |---|---|
 | 范围 | README 中英文、路线图、变更说明和本状态摘要；新增六区能力图，并原字节同步既有 O 公开记录。其它研究候选、内部评分标准、快捷方式与会话材料不在本批。 |
 | 表述 | 用户任务与可核查证据并列；明确已交付、局部完成和待验收。V/A/B 标注同一包各 52 条，不相加为独立样本；A/B 6 条未决保留。方法实现与 0.8 业务校准分开，不把门禁绿色等同可靠性保证。 |
-| 上游贡献 | 项目作者 GitHub 账号 4444wjt 提交的 pypdf #4231/#4236 均获上游合并；#4231 已随 6.21.2 发布。本项目仍锁定 pypdf 6.19.0，本批不升级依赖；上游贡献不替代 VeriScope 核心效果验证。 |
+| 上游贡献 | 项目作者 GitHub 账号 wjt-dev 提交的 pypdf #4231/#4236 均获上游合并；#4231 已随 6.21.2 发布。本项目仍锁定 pypdf 6.19.0，本批不升级依赖；上游贡献不替代 VeriScope 核心效果验证。 |
 | 图表 | 原创静态六区环图用于能力与证据导航，六区等分；没有自评百分比、评分或同类排名。PNG 用于两站 README 兼容展示，SVG 保留可查看原图。 |
-| 历史 CI | 补核 `15896e4` 的 [CI 40327051961](https://github.com/4444wjt/RAG_Evaluation_Demo/actions/runs/40327051961) 已完成且 success；下方原 `3963040`/`5cdfea1` 的发布、跳过统计及治理记录继续保留。新文档提交的 CI 以其精确 SHA 的实际运行结果为准，不预写成功。 |
+| 历史 CI | 补核 `15896e4` 的 [CI 40327051961](https://github.com/wjt-dev/RAG_Evaluation_Demo/actions/runs/40327051961) 已完成且 success；下方原 `3963040`/`5cdfea1` 的发布、跳过统计及治理记录继续保留。新文档提交的 CI 以其精确 SHA 的实际运行结果为准，不预写成功。 |
 | 评分与保护 | 本批不产生新研究实验或新贡献，新增研究证据 [0,0]。既有证据、fixture、PDF/HTML 和 O 公开件字节保持；共享开发目录和 UI 候选不随本批覆盖。 |
 
 本批更新仓库图文，不代表生产网站已重新构建或部署。网页部署与功能代码发布分批验收。
@@ -148,7 +149,7 @@ git ls-remote github refs/heads/master refs/heads/next
 | 本地流程 | 上传英国官方 CLML XML、独立填写条款及日期/地域/语言需求，查看三轴七分项，修改后重查，导出 HTML/自包含 JSON，由对应版本源码 CLI 离线复算。输入修改后撤下当前报告；历史包仍绑定原输入。 |
 | 公开入口范围 | `#/lab/citation-version` 在公开只读/静态构建中禁用上传，不预置示例检查结果；完整文件处理在本地使用。known_by 始终待复核，不判断引文语义、来源真实性或法律适用，不改变旧 RAG 门禁。 |
 | 本次验收 | 合并版前端 378/378、20 个测试文件通过；类型检查、只读生产构建与 compileall 通过。预览及公网各 13 项桌面检查通过：新入口刷新、禁用上传、程序触发上传无效，旧四步导览、正式回放 FAIL 与复核卡保持一致。干净发布副本 Python 全量收集 1873，实际执行并通过 1772，缺少本地研究材料跳过 101，失败/错误 0；完整 Windows 运行 786.33 秒。源候选历史结果不替代本轮验收。 |
-| 发布状态 | 2026-10-29 已同步公开站前端，index SHA-256 `39b130f531f1f3a5a1ec4ed6f32919b32833a02695c069b120b9796856e038e0`，120 个构建文件逐一核对；线上应用写请求 0，Cloudflare RUM 12 次另计。未重启前后端、未改 nginx；源码通过 PR [#19](https://github.com/4444wjt/RAG_Evaluation_Demo/pull/19) 同步；远程 CI 以该 PR 最终提交和合入后 master 的实际运行核对，既有发布记录保留。 |
+| 发布状态 | 2026-10-29 已同步公开站前端，index SHA-256 `39b130f531f1f3a5a1ec4ed6f32919b32833a02695c069b120b9796856e038e0`，120 个构建文件逐一核对；线上应用写请求 0，Cloudflare RUM 12 次另计。未重启前后端、未改 nginx；源码通过 PR [#19](https://github.com/wjt-dev/RAG_Evaluation_Demo/pull/19) 同步；远程 CI 以该 PR 最终提交和合入后 master 的实际运行核对，既有发布记录保留。 |
 
 完整使用方式见[引用版本检查](integrations/citation-version.md)。此次仅同步已完成的限定工程工作流，未新增模型评测或依赖版本变更。
 
@@ -171,8 +172,8 @@ git ls-remote github refs/heads/master refs/heads/next
 ### Scorecard 与 CLI 发布（2026-10-31）
 
 - `9bf8b3b` 已推送至 Gitee 与 GitHub master：四份既有 workflow 与根 Action 的 15 处引用钉到实查 SHA，沿用现有每周 Dependabot；新增 CLI 构建、仓库外安装自检及 OIDC 发布工作流。手动运行默认只构建，在 master 上勾选 `publish` 才发布（0.1.0 即由此发出），新 `cli-v*` 标签也会触发发布；PyPI Trusted Publisher 与 GitHub `pypi` 环境已配置。
-- 该提交的 [CI 41177579422](https://github.com/4444wjt/RAG_Evaluation_Demo/actions/runs/41177579422) 三个 job 成功：Python **1875 收集 / 1772 通过 / 103 跳过 / 0 失败或错误**，其中 101 项依赖本地材料，2 项固定提交字节检查因浅克隆缺少历史提交而跳过；前端 **378 通过 / 20 个测试文件**。正式 25 题门禁真实 **FAIL（0.7375 < 0.8）**保留。[Pages 41177579538](https://github.com/4444wjt/RAG_Evaluation_Demo/actions/runs/41177579538)、[CodeQL 41177579488](https://github.com/4444wjt/RAG_Evaluation_Demo/actions/runs/41177579488) 与 [mutation 41177579511](https://github.com/4444wjt/RAG_Evaluation_Demo/actions/runs/41177579511) 均成功。
-- 零依赖法条诊断 CLI [0.1.0 已发布 PyPI](https://pypi.org/project/veriscope/0.1.0/)：[仅构建运行 41177598855](https://github.com/4444wjt/RAG_Evaluation_Demo/actions/runs/41177598855) 成功且跳过发布，[正式发布运行 41177996798](https://github.com/4444wjt/RAG_Evaluation_Demo/actions/runs/41177996798) 的 build、publish 均成功，精确源码提交为 `9bf8b3b`。仓库外全新环境从官方 PyPI 安装后，`pip check` 与 help 退出 0，构造示例退出 1 且 JSON 有效；没有第三方运行依赖。
+- 该提交的 [CI 41177579422](https://github.com/wjt-dev/RAG_Evaluation_Demo/actions/runs/41177579422) 三个 job 成功：Python **1875 收集 / 1772 通过 / 103 跳过 / 0 失败或错误**，其中 101 项依赖本地材料，2 项固定提交字节检查因浅克隆缺少历史提交而跳过；前端 **378 通过 / 20 个测试文件**。正式 25 题门禁真实 **FAIL（0.7375 < 0.8）**保留。[Pages 41177579538](https://github.com/wjt-dev/RAG_Evaluation_Demo/actions/runs/41177579538)、[CodeQL 41177579488](https://github.com/wjt-dev/RAG_Evaluation_Demo/actions/runs/41177579488) 与 [mutation 41177579511](https://github.com/wjt-dev/RAG_Evaluation_Demo/actions/runs/41177579511) 均成功。
+- 零依赖法条诊断 CLI [0.1.0 已发布 PyPI](https://pypi.org/project/veriscope/0.1.0/)：[仅构建运行 41177598855](https://github.com/wjt-dev/RAG_Evaluation_Demo/actions/runs/41177598855) 成功且跳过发布，[正式发布运行 41177996798](https://github.com/wjt-dev/RAG_Evaluation_Demo/actions/runs/41177996798) 的 build、publish 均成功，精确源码提交为 `9bf8b3b`。仓库外全新环境从官方 PyPI 安装后，`pip check` 与 help 退出 0，构造示例退出 1 且 JSON 有效；没有第三方运行依赖。
 - 本次 PyPI wheel 为 23968 字节／SHA-256 `d69139563326b651381a248341fb115fcbf6871e7323a49d3047143648654a3c`，sdist 为 21697 字节／SHA-256 `941c0a1c1d4d98e38a6d9c4c87850506bb7b546d0281e86e5c01fc3f07617ce6`；文件名、大小与 SHA-256 均匹配上述发布运行产物。10-29 的 `cli-v0.1.0` GitHub Release 旧构建及归档保持原样，CLI 与主项目 v1.2.0 分开编号。
-- 配置发布后的首次、PyPI 发布前 [Scorecard 41177579428](https://github.com/4444wjt/RAG_Evaluation_Demo/actions/runs/41177579428) 总分由 4.8 到 5.0，Pinned-Dependencies 由 2 到 4；该次运行的 Packaging 为 -1。
+- 配置发布后的首次、PyPI 发布前 [Scorecard 41177579428](https://github.com/wjt-dev/RAG_Evaluation_Demo/actions/runs/41177579428) 总分由 4.8 到 5.0，Pinned-Dependencies 由 2 到 4；该次运行的 Packaging 为 -1。
 - 首轮 Windows 检出的 LF→CRLF 差异导致来源哈希检查失败；原失败保留，在命令级关闭自动换行的新副本完成上述本地全量复验，未改全局配置、测试、依赖或冻结归档。
