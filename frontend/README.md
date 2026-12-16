@@ -1,25 +1,24 @@
-# 鉴真全域 VeriScope AI · React 前端
+# RAG 问答质量评测平台 · React 前端
 
-React + TypeScript + Vite + Apache ECharts 前端，包含展示首页与评测工作台。保留现有 Gradio、CLI 和 FastAPI 合同，不修改评测引擎。
+前端用 React、TypeScript 和 Vite 构建，用 Apache ECharts 展示评测结果。[在线演示](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/trace)可以直接查看逐句核验记录。
 
 ## 本地启动
 
-建议使用 Node.js 24 与项目已有 Python 虚拟环境。在两个 PowerShell 终端分别运行：
+安装 Node.js 24，按[主文档](../README.md#快速启动)准备 Python 虚拟环境。在仓库根目录打开两个 PowerShell 终端，分别启动后端和前端。
 
 ```powershell
-cd D:\RAG_Evaluation_Demo
-.\venv\Scripts\python.exe -m uvicorn backend.api.app:create_app --factory --host 127.0.0.1 --port 8000 --workers 1
+.\.venv\Scripts\python.exe -m uvicorn backend.api.app:create_app --factory --host 127.0.0.1 --port 8000 --workers 1
 ```
 
 ```powershell
-cd D:\RAG_Evaluation_Demo\frontend
+Set-Location frontend
 npm ci
 npm run dev
 ```
 
 打开 http://127.0.0.1:5173/ 。后端未启动时，可以点击“加载演示”离线查看完整结果，不触发模型调用。
 
-后端不在默认的 `127.0.0.1:8000` 时（例如已在 8000 跑了别的检出版本，又要在旁边预览当前分支），用 `VITE_API_TARGET` 把 dev 代理指过去，无需改代码：`VITE_API_TARGET=http://127.0.0.1:8010 npm run dev`。生产构建的同源代理不受此变量影响。
+后端不在默认的 `127.0.0.1:8000` 时（例如已在 8000 跑了别的检出版本，又要在旁边预览当前分支），用 `VITE_API_TARGET` 把 dev 代理指过去，无需改代码：`$env:VITE_API_TARGET = "http://127.0.0.1:8010"`，再执行 `npm run dev`。生产构建的同源代理不受此变量影响。
 
 `/api/health`、`/api/inputs`、`/api/evaluate` 和 `/api/models` 经 Vite 代理移除 `/api` 前缀，分别调用后端 `/health`、`/inputs`、`/evaluate` 与 `/models`。「模型配置」页（`#/lab/models`）登记自有模型，只显示密钥是否已设置；只读站和纯静态站不请求该接口。生产构建的同源代理和只读拦截见 [deploy/](../deploy/README.md)。
 
@@ -58,8 +57,10 @@ API 固定单 worker、不使用 reload。API、Gradio 和 CLI 共用产物与�
 
 ## 离线验收
 
+以下两组命令分别在仓库根目录打开的 PowerShell 终端执行。
+
 ```powershell
-cd D:\RAG_Evaluation_Demo\frontend
+Set-Location frontend
 npm run typecheck
 npm test
 npm run build
@@ -68,12 +69,11 @@ npm run test:browser
 
 前端测试中的请求均为 mock，不调用真实模型。浏览器验收复用现有 Chrome / Edge，覆盖 1920×1080、1280px 与 390px 窄屏；报告只在本地导入预览。截图与结果写入已忽略的 `test-results/`。若浏览器安装在其他位置，可设置公开工具变量 `PHASE5_BROWSER_PATH` 为浏览器可执行文件路径。
 
-原 Python 验收入口保持不变：
+后端测试使用同一个 Python 虚拟环境。
 
 ```powershell
-cd D:\RAG_Evaluation_Demo
-.\venv\Scripts\python.exe -m compileall -q main.py backend tests
-.\venv\Scripts\python.exe -m pytest -q tests
+.\.venv\Scripts\python.exe -m compileall -q main.py backend tests
+.\.venv\Scripts\python.exe -m pytest -q tests
 ```
 
 ## 当前接口边界

@@ -207,7 +207,8 @@ describe('Landing page', () => {
 
   it('uses the brand mark, not the gate shield, as the logo', () => {
     render(<LandingPage onEnter={vi.fn()}/>);
-    const brand = screen.getByRole('link', { name: '端侧引用版本核验系统 首页' });
+    const brand = screen.getByRole('link', { name: 'RAG 问答质量评测平台 首页' });
+    expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/wjt-dev/RAG_Evaluation_Demo');
     expect(brand.querySelector('svg.brand-glyph .brand-glyph-stop')).not.toBeNull();
   });
 

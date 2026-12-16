@@ -1,8 +1,8 @@
-# 端侧引用版本核验系统
+# RAG 问答质量评测平台
 
 **目录**　[测试范围](#测试范围) · [回归案例](#回归案例) · [测试代码](#测试代码) · [快速启动](#快速启动) · [English](README.en.md)
 
-用 Python 和 FastAPI 搭建的 RAG 问答评测平台。平台把问题、回答和检索原文放在一起，方便排查模型答错、引文缺失和引用过期等问题。修改提示词或代码后，可以用同一批题复测，查看每道题的变化。
+给法规问答服务做回归测试。逐题对照问题、模型回答和检索原文，检查模型有没有答错、该不该拒答、引用能不能支持结论。接口测试用 Python、pytest 和 FastAPI TestClient，回答质量用 Ragas 评测。
 
 **[在线演示](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/trace)**　[25 题回归报告](docs/competition/evidence/20261014T073859Z-full-1c6f091f/README.md) · [24 道新题对照](docs/competition/heldout-fix/20261014-deepseek/README.md) · [CI 运行记录](https://github.com/wjt-dev/RAG_Evaluation_Demo/actions/workflows/ci.yml)
 
@@ -31,7 +31,7 @@
 
 > 如果问题中的说法或前提与参考资料不一致，请依据参考资料指出并纠正，不要拒答。
 
-复测时，模型答出了「投保机构」，并引用了第三条和第十条。下一题把「7 个工作日」写成了「7 个自然日」，模型仍然拒答。[查看 F03 和 F04 的回答与原文](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/fix)
+复测时，模型指出应由投保机构缴费，并引用了第三条和第十条。原先误拒答的 4 道题里，3 道得到了纠正。剩下的 F04 把「7 个工作日」写成了「7 个自然日」，模型检索到了原文，仍然拒答。[对照 F03 和 F04 的回答与原文](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/fix)
 
 ### 复测结果
 
@@ -44,14 +44,20 @@
 | 正确拒答 | 5/5 | 5/5 |
 | 质量门禁 | 拦截 | 放行 |
 
-两次运行之间还改过其他代码。为了单独看这句提示词的效果，又选了 [24 道没参与调试的新题](docs/competition/heldout-fix/20261014-deepseek/README.md)，固定检索内容，只改这一句。14 道含错误前提的题里，原来通过 9 道，改后通过 14 道。再逐句查证，其中 13 道的回答每一句都有原文支持。
+两次运行之间还改过其他代码。为了单独看这句提示词的效果，又选了 [24 道没参与调试的新题](docs/competition/heldout-fix/20261014-deepseek/README.md)，固定检索内容，只改这一句。14 道含错误前提的题，改前通过 9 道，改后通过 14 道。5 道资料不足的题，模型仍全部拒答。逐句检查后，14 道纠错回答中有 13 道的每句话都能找到依据。
+
+### 换一个模型评分，结果还一样吗？
+
+同一版本重跑 25 题，DeepSeek 自评的平均忠实度为 **0.8607**，由 Qwen2.5-72B 评分的另一轮为 **0.7992**。按 0.80 的阈值，前一轮放行，后一轮拦截。
+
+比对原始记录发现，两轮有 7 道题的回答发生了变化。只看回答逐字相同的 13 道有答案题，两个评分模型给出的均分分别为 **0.9377** 和 **0.8718**。[查看逐题评分差异](docs/competition/evidence/20261014T125415Z-full-a5002d4f/README.md)
 
 ## 测试代码
 
 后端接口用 pytest 和 FastAPI TestClient 测试。前端用 React 和 TypeScript 开发，组件测试用 Vitest，浏览器测试用 Playwright。
 
-- **[接口并发与恢复](tests/test_api.py)**　用 `Event` 控制两个请求的先后顺序。第一个请求还在执行或序列化时，第二个请求应返回 `409`。分别模拟评测、序列化、响应校验失败，检查 `500` 响应是否泄露内部信息、重试能否返回 `200`。
-- **[pytest 结果统计](tests/conftest.py)**　同一条用例会分别生成准备、执行和清理报告。插件按用例计数，单独记录准备和清理阶段的错误。[统计用例](tests/test_ci_coverage_reporting.py)
+- **[接口并发与恢复](tests/test_api.py)**　用线程池和 `Event` 控制 `/evaluate` 的请求时序。在执行和序列化阶段分别重复提交，检查第二次请求返回 `409`，引擎只执行一次。分别模拟评测、序列化和响应校验失败，检查 `500` 响应不泄露内部信息，锁释放后重试返回 `200`。
+- **[pytest 报告插件](tests/conftest.py)**　把准备、执行和清理阶段的报告按用例 ID 汇总，单独记录准备和清理阶段的错误，自动写入 [GitHub Actions](.github/workflows/ci.yml) 的运行摘要。[插件回归用例](tests/test_ci_coverage_reporting.py)
 - **[浏览器文件导入](frontend/browser-tests/workspace-inputs.spec.ts)**　用 Playwright 在两种窗口尺寸下切换示例和本地文件，拦截上传请求，逐字节核对文档和题集。
 - **[逐句核验](backend/services/trace.py)**　检查引文能否在检索片段中找到，另存模型对这句话的判断。[解析与引文测试](tests/test_trace_service.py)
 - **[质量门禁](backend/core/gate.py)**　用正式评测的判定函数回放两份记录，检查放行和拦截时的退出码与 JUnit 报告。[回放测试](tests/test_gate_replay.py)
