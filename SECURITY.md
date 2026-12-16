@@ -12,7 +12,7 @@
 
 请**不要**在公开 Issue、Pull Request 或讨论区发布漏洞细节、可利用步骤、API Key、Token 或其他凭据。
 
-- **首选**：通过 GitHub 私密漏洞报告提交：[Report a vulnerability](https://github.com/4444wjt/RAG_Evaluation_Demo/security/advisories/new)。
+- **首选**：通过 GitHub 私密漏洞报告提交：[Report a vulnerability](https://github.com/wjt-dev/RAG_Evaluation_Demo/security/advisories/new)。
 - **备用**：发送邮件至 [314071922@qq.com](mailto:314071922@qq.com)，标题以 `[SECURITY]` 开头。
 
 报告请尽量包含：受影响的版本或提交、入口（Web API、React 前端、CLI 或 Gradio）、复现步骤、影响范围，以及已脱敏的日志或最小样例。

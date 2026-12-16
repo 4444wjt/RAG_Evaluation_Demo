@@ -8,8 +8,8 @@
 
 | 版本范围 | 项目自有代码许可 | 核对依据 |
 |---|---|---|
-| 本次变更之前的版本，包括直接父提交 `7a0f691` | MIT | [父提交中的 LICENSE](https://github.com/4444wjt/RAG_Evaluation_Demo/blob/7a0f691e210c56d28f05167492601fff4b18d44a/LICENSE) |
-| 自提交 `3ca868f` 起的本次许可变更 | Apache-2.0 | [许可变更提交](https://github.com/4444wjt/RAG_Evaluation_Demo/commit/3ca868f915e11843d0a60a888b8885d57f0f11cd)、[该提交中的 LICENSE](https://github.com/4444wjt/RAG_Evaluation_Demo/blob/3ca868f915e11843d0a60a888b8885d57f0f11cd/LICENSE) |
+| 本次变更之前的版本，包括直接父提交 `7a0f691` | MIT | [父提交中的 LICENSE](https://github.com/wjt-dev/RAG_Evaluation_Demo/blob/7a0f691e210c56d28f05167492601fff4b18d44a/LICENSE) |
+| 自提交 `3ca868f` 起的本次许可变更 | Apache-2.0 | [许可变更提交](https://github.com/wjt-dev/RAG_Evaluation_Demo/commit/3ca868f915e11843d0a60a888b8885d57f0f11cd)、[该提交中的 LICENSE](https://github.com/wjt-dev/RAG_Evaluation_Demo/blob/3ca868f915e11843d0a60a888b8885d57f0f11cd/LICENSE) |
 
 变更提交时间为 **2026-10-25 23:47:15（UTC−04:00）**，即 **2026-10-26 03:47:15 UTC**。因此，“归档期截至 2026-10-25”用于识别历史材料，不能理解为按自然日统一切换；核对具体版本时，以对应提交及其随附许可为准。当前许可全文见根目录 [LICENSE](../LICENSE)。
 

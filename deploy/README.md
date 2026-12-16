@@ -7,7 +7,7 @@
 需要 Docker Engine 与 Compose v2.24 及以上版本。`deploy.sh` 是 POSIX shell 脚本，还会用到 `cp`、`grep`、`cut`、`curl`，请在 Linux 或 WSL 中执行。首次构建要拉取镜像、安装依赖，这段时间不计入脚本之后的健康检查等待。
 
 ```bash
-git clone https://github.com/4444wjt/RAG_Evaluation_Demo.git
+git clone https://github.com/wjt-dev/RAG_Evaluation_Demo.git
 cd RAG_Evaluation_Demo/deploy
 ./deploy.sh
 ```
@@ -121,10 +121,11 @@ compose 只提供 HTTP。公网部署建议在宿主机前置一层终止 TLS �
 
 ## 备用静态站：GitHub Pages
 
-服务器或隧道中断时，用 GitHub Pages 上的纯静态站兜底：[`.github/workflows/pages.yml`](../.github/workflows/pages.yml) 在 `frontend/` 变动时用同一份只读快照构建前端（`VITE_READ_ONLY=1`、`VITE_STATIC_SITE=1`、相对 base），发布到 [4444wjt.github.io/RAG_Evaluation_Demo](https://4444wjt.github.io/RAG_Evaluation_Demo/)。
+[逐句核验演示](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/trace)直接读取仓库内的三模型快照。查看问题、回答和检索原文无需登录或调用模型。要完整评测自己的资料，请按[本地运行说明](../README.md#快速启动)配置后端。
 
-- 只有前端：首页、演示快照、各工作台视图和「门禁审计」都可查看；没有后端，不探测 API，顶栏显示「静态演示站 · 无后端」，不能发起评测。
-- 首次使用前，在仓库 Settings → Pages 把 Source 设为 “GitHub Actions”；之后每次推送自动更新，也可在 Actions 页手动运行 “Pages demo”。
-- 本地预览同一产物：在 `frontend/` 执行 `VITE_READ_ONLY=1 VITE_STATIC_SITE=1 npx vite build --base=./`，再用任意静态服务器打开 `dist/`。
+[Pages 工作流](../.github/workflows/pages.yml)使用相对路径构建静态前端。评测总览另有需要访问码的评测组件，依赖独立服务。该服务不影响快照浏览。
+
+- 在仓库 Settings → Pages 中选择 GitHub Actions。向 `master` 推送 `frontend/` 或 Pages 工作流的改动时自动发布，也可在 Actions 页手动运行 “Pages demo”。
+- 本地仅预览快照：在 `frontend/` 执行 `VITE_READ_ONLY=1 VITE_STATIC_SITE=1 npx vite build --base=./`，再用任意静态服务器打开 `dist/`。
 
 本目录提供默认只读与可选 BYOK 两种部署方式；实际入口的能力以所选配置及发布后核验为准。

@@ -22,7 +22,7 @@
 |---|---|---|
 | [引用版本检查（CLML）](docs/integrations/citation-version.md) | 本地上传 XML、填写版本需求、修改后重查、HTML/JSON 导出与源码 CLI 离线复算；公开入口只读，禁用上传且无示例结果 | 只读桌面入口已上线；前端 378 项、类型检查与构建通过，预览及公网各 13 项检查通过。API/CLI 随源码交付；远程 CI 按最终提交核对。不判断引文语义或法律适用 |
 
-- **可安装的法条诊断 CLI**：包装源码已纳入仓库，CLI 0.1.0 与主项目 v1.2.0 分开编号；Windows Python 3.11/3.12 的 wheel 安装已验证，sdist 在 3.11 离线重建并安装核对，分发见 [GitHub Releases](https://github.com/4444wjt/RAG_Evaluation_Demo/releases)。只覆盖 base/extended 法条诊断；未发布 PyPI，不宣称其它平台或独立用户验收。
+- **可安装的法条诊断 CLI**：包装源码已纳入仓库，CLI 0.1.0 与主项目 v1.2.0 分开编号；Windows Python 3.11/3.12 的 wheel 安装已验证，sdist 在 3.11 离线重建并安装核对，分发见 [GitHub Releases](https://github.com/wjt-dev/RAG_Evaluation_Demo/releases)。只覆盖 base/extended 法条诊断；未发布 PyPI，不宣称其它平台或独立用户验收。
 - **Action 外部验证**：本仓 CI 自检已通过；暂无第三方仓库或协作者，真实他人仓验证仍待完成。
 
 - **演示站工作台 r5（已部署）**：2026-10-29 上线四步修复导览与正式运行回放；公开站只读。标准环境前端 339 项、Python 专项 23 项及只读生产构建通过，公网 13 项功能检查通过；不是新的模型评测或远程 CI 结果。
@@ -76,7 +76,7 @@
 - **协作入口**：维护"适合新手"的 issue 标签；新增场景、新增裁判适配器、新增报告模板均写成独立的贡献指引（扩展 [CONTRIBUTING](CONTRIBUTING.md)）。
 - **版本与变更**：按语义化版本发布，变更记录写入 CHANGELOG，破坏性变更提前一个版本标注。
 - **持续集成**：保持 CI（Python 3.11、`compileall` + `pytest`、前端 `vitest`、门禁 Action 自检）全绿作为合并前提。
-- **基础设施**：在线演示目前部署在试用期云服务器上，经免费隧道对外提供访问。计划迁移到有明确续期方案的托管环境；在此之前，**演示站可能中断，仓库内的无密钥演示快照始终可本地运行**，评审以仓库为准。在线演示地址随作品提交材料提供；服务器中断时可打开 GitHub Pages 备用站（[4444wjt.github.io/RAG_Evaluation_Demo](https://4444wjt.github.io/RAG_Evaluation_Demo/)，纯静态、只读，见 [部署说明](deploy/README.md#备用静态站github-pages)）。
+- **基础设施**　[GitHub Pages 逐句核验演示](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/trace)提供免登录快照。完整评测可[在本机运行](README.md#快速启动)。[部署说明](deploy/README.md#备用静态站github-pages)列出了快照和外部服务的边界。
 
 ## 不在路线图内
 

@@ -36,7 +36,7 @@
 
 **做到了什么**
 
-- **三种形态都有现成入口。** 独立质检平台（Docker Compose 到内网）、嵌入现有系统（HTTP 接口 / Python 函数 / `--generator-endpoint`）、CI 门禁（GitHub Action，别的仓库加一步 `uses: 4444wjt/RAG_Evaluation_Demo@master`）。
+- **三种形态都有现成入口。** 独立质检平台（Docker Compose 到内网）、嵌入现有系统（HTTP 接口 / Python 函数 / `--generator-endpoint`）、CI 门禁（GitHub Action，别的仓库加一步 `uses: wjt-dev/RAG_Evaluation_Demo@master`）。
 - **可运行，而且不要求你先有密钥。** 在线演示站免登录、不调用模型；仓库内的无密钥快照可本地打开；法条诊断 CLI 已单独打包发布，Windows Python 3.11 / 3.12 的 wheel 安装验证过；6 个零依赖脚本不装评测库就能跑。
 - **可测试，两条命令当场复算。** 一条复算门禁裁决，一条校验文件没被改过，见[复算入口](#复算入口)。
 - **需求有条款对照与实测反馈。** 作品介绍的行业要求对照列出六条要求、对应能力与证据；外部实测还发现：银行公开问答 11 题门禁 PASS，但 6 道负向题全部给出了节选外内容 —— 只看正向题的门禁，拦不住不拒答的应用。
@@ -64,7 +64,7 @@
 - **协议干净。** 自有代码 Apache-2.0，第三方依赖适用各自许可；许可从 Commons Clause 转到 Apache-2.0 的范围与理由单独成文。
 - **依赖不为了变绿而放宽。** pypdf 钉在 6.19.0，这个版本把预定义 CMap `UniGB-UTF16-H/V` 按 GB18030 解，缺 ToUnicode 的中文 PDF 会解出乱码，测试夹具在它下面判 FAIL。项目没有升依赖、没有改阈值来把这条变绿，而是把修复提交到上游；本地判定暂时保持不变，原因写在根目录 README。
 - **贡献与治理写成了文件。** [CONTRIBUTING](../../CONTRIBUTING.md)、PR 模板、两个 Issue 模板、[SECURITY](../../SECURITY.md)、[CODE_OF_CONDUCT](../../CODE_OF_CONDUCT.md)、[GOVERNANCE](../../GOVERNANCE.md)——维护者增补、决策记录、分支与发布、写入授权、维护连续性各成一节。
-- **上游有实际合并记录。** 作者 `4444wjt` 向 pypdf 提交的两项修复都已合并：`UniGB-UTF16-H/V` 按 UTF-16BE 解码；奇数长度、末字节小于 `0x80` 的 UTF-16BE 字符串在解码回退时不再抛错。前者随 6.21.2 发布。
+- **上游有实际合并记录。** 作者 `wjt-dev` 向 pypdf 提交的两项修复都已合并：`UniGB-UTF16-H/V` 按 UTF-16BE 解码；奇数长度、末字节小于 `0x80` 的 UTF-16BE 字符串在解码回退时不再抛错。前者随 6.21.2 发布。
 - **CI 与自动化。** 6 个 workflow（`ci` / `codeql` / `mutation` / `pages` / `quality-gate-example` / `scorecard`）加 dependabot；合并前要求 CI 全绿，同时写明「CI 通过只证明该提交的自动检查结果」。
 - **真实反馈形成文档回应。** O 提出数额是否按所引条款核对，并建议明确范围；[反馈与确认摘要](external-use-20261029/confirmation-feedback.md)说明当前规则按 contexts 汇总数额、本次提供全文，保留 002 未发现的原结果。
 
