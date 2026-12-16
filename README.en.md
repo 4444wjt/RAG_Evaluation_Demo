@@ -1,10 +1,25 @@
 # On-device citation and version verification
 
-**[Inspect an answer](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/trace)** · [Compare two runs](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/fix) · [Review a policy draft](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/editorial) · [简体中文](README.md)
+**Contents** · [Test coverage](#test-coverage) · [Regression example](#regression-example) · [Test code](#test-code) · [Quick start](#quick-start) · [简体中文](README.md)
 
-This project helps you run regression tests on a retrieval-augmented generation (RAG) system. Pick a question to see the passages the model received and the evidence for each claim. After a code or prompt change, rerun the same questions to see which answers changed.
+This Python and FastAPI project tests retrieval-augmented generation (RAG) systems for incorrect answers, missing citations and outdated sources. It shows the question, the answer and the retrieved passages together. After a code or prompt change, you can rerun the same questions and compare individual answers.
 
-## A question the model could have answered
+**[Static demo](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/trace)** · [25-question regression report](docs/competition/evidence/20261014T073859Z-full-1c6f091f/README.md) · [24 held-out questions](docs/competition/heldout-fix/20261014-deepseek/README.md) · [CI runs](https://github.com/wjt-dev/RAG_Evaluation_Demo/actions/workflows/ci.yml)
+
+## Test coverage
+
+| Scenario | What to check |
+| --- | --- |
+| [Citation review](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/trace) | Does the quoted passage appear in the retrieved text, and does it support the claim? |
+| [Model comparison](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/comparison) | How do three models compare on answers, scores and elapsed time across the same six questions? |
+| [Release audit](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/audit) | Which metric blocked the run? Which judgments changed when a different model scored the answers? |
+| [Policy review](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/editorial) | Compare each draft's date with two editions of the Charity Law. Record edits and export decisions with source versions as JSON. |
+
+The demo displays saved results without a login or API key. The interface and examples are in Chinese. Start with question 01 and scroll to 逐句判定 to find the source of the fictional company's RMB 500 million funding figure.
+
+## Regression example
+
+### The model declined to answer even though it had the passage
 
 > **Question**　Do depositors have to pay a premium to the administrator every six months to get deposit insurance?
 >
@@ -29,18 +44,9 @@ Both runs used the same 25 questions and retrieved passages. The release gate re
 
 Other code changed between runs. To isolate the effect of that one instruction, we ran a [paired test on 24 unseen questions](docs/competition/heldout-fix/20261014-deepseek/README.md). Each pair used identical retrieved passages. Of the 14 questions with false premises, 9 passed before the change and 14 passed after it. A separate check found evidence for every claim in 13 of those 14 answers.
 
-## Try the demo
-
-These pages show saved runs. Viewing them requires no login or API key. The interface and example documents are in Chinese.
-
-- [Check a claim](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/trace). In question 01, find the passage that supports the fictional company's RMB 500 million funding round.
-- [Compare models](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/comparison). Compare scores and elapsed time for three models on a separate set of six questions.
-- [Audit the gate](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/audit). See why the first 25-question run was blocked and which judgments changed with a different evaluator.
-- [Review a policy draft](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/editorial). Check a registration requirement against the editions of the Charity Law relevant to a 2018 retrospective and a 2024 article. Record what to revise or keep and export the decisions as JSON.
-
 ## Test code
 
-The backend uses Python and FastAPI. The frontend uses React and TypeScript.
+The backend tests use pytest and FastAPI TestClient. The React and TypeScript frontend uses Vitest for components and Playwright for browser tests.
 
 - **[Concurrency and recovery](tests/test_api.py)**. Coordinate requests with `Event`. Check that the second request returns `409` while the first is running or being serialized. Inject three kinds of failures and verify that `500` responses hide internal details and a retry returns `200`.
 - **[pytest reporting](tests/conftest.py)**. Count each case once across setup, execution and teardown. Report setup and teardown errors separately. [Plugin tests](tests/test_ci_coverage_reporting.py)
@@ -106,4 +112,4 @@ Use the virtual environment above from the repository root. No model keys are re
 
 </details>
 
-[CI](https://github.com/wjt-dev/RAG_Evaluation_Demo/actions/workflows/ci.yml) · [Architecture](docs/architecture/README.md) · [Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md) · [Apache 2.0 license](LICENSE)
+[Architecture](docs/architecture/README.md) · [Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md) · [Apache 2.0 license](LICENSE)

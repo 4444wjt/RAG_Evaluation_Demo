@@ -1,18 +1,33 @@
 # 端侧引用版本核验系统
 
-**[逐句核验演示](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/trace)** · [查看两次评测](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/fix) · [政策稿复核](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/editorial) · [English](README.en.md)
+**目录**　[测试范围](#测试范围) · [回归案例](#回归案例) · [测试代码](#测试代码) · [快速启动](#快速启动) · [English](README.en.md)
 
-这套工具用于 RAG 问答系统的回归测试。选一道题，就能看到模型拿到了哪些资料、回答里的每句话有什么依据。改完代码或提示词，可以用同一批题重跑，逐题看哪些回答变了。
+用 Python 和 FastAPI 搭建的 RAG 问答评测平台。平台把问题、回答和检索原文放在一起，方便排查模型答错、引文缺失和引用过期等问题。修改提示词或代码后，可以用同一批题复测，查看每道题的变化。
 
-## 一次错误拒答
+**[在线演示](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/trace)**　[25 题回归报告](docs/competition/evidence/20261014T073859Z-full-1c6f091f/README.md) · [24 道新题对照](docs/competition/heldout-fix/20261014-deepseek/README.md) · [CI 运行记录](https://github.com/wjt-dev/RAG_Evaluation_Demo/actions/workflows/ci.yml)
+
+## 测试范围
+
+| 测试场景 | 检查内容 |
+| --- | --- |
+| [逐句核验](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/trace) | 模型引用的文字能否在检索结果中找到，原文能否支持这句话 |
+| [多模型对比](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/comparison) | 在同一组 6 道题上，比较 3 个模型的回答、各项得分和耗时 |
+| [门禁审计](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/audit) | 哪项指标导致拦截，换一个模型评分后哪些题的判定发生了变化 |
+| [政策稿复核](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/editorial) | 根据稿件日期对照两版《慈善法》，逐条记录修改意见，导出含来源版本的 JSON |
+
+在线演示使用已保存的评测结果，无需登录或填写 API Key。第一次看可以打开「问题 01」，往下找到「逐句判定」，核对示例中「5 亿元」这笔融资的原文出处。
+
+## 回归案例
+
+### 检索到了原文，模型仍然拒答
 
 > **问题**　为获得存款保险保障，存款人必须每 6 个月向管理机构缴纳一次保费，对吗？
 >
 > **模型回答**　根据提供的文档，无法回答该问题。
 
-检索记录里已经有了《存款保险条例》第十条。原文写的是「投保机构」，题目却把缴费人换成了「存款人」。
+在检索记录里能找到《存款保险条例》第十条。原文写的是「投保机构」，题目却把缴费人换成了「存款人」。
 
-原来的提示词只说了在资料不足时拒答，没说遇到错误前提该怎么办。修改时在[问答提示词](backend/services/answering.py)里补了一句。
+原来的提示词要求模型在资料不足时拒答，却没说遇到错误前提该怎么办。修改后的[问答逻辑](backend/services/answering.py)多了一条指令。
 
 > 如果问题中的说法或前提与参考资料不一致，请依据参考资料指出并纠正，不要拒答。
 
@@ -20,7 +35,7 @@
 
 ### 复测结果
 
-两次评测都用了相同的 25 道题和检索片段。其中 20 道有答案，回答的平均忠实度和检索的平均上下文精度都要达到 **0.80** 才能放行。另 5 道没有答案，单独检查模型是否正确拒答。
+两次评测使用同一组 25 道题，每道题检索到的片段也相同。其中 20 道有答案，回答的平均忠实度和检索的平均上下文精度都要达到 **0.80** 才能放行。另 5 道没有答案，单独检查模型是否正确拒答。
 
 | 指标 | [首次评测](docs/competition/evidence/20261005T144504Z-full-39511424/README.md) | [同题复测](docs/competition/evidence/20261014T073859Z-full-1c6f091f/README.md) |
 | --- | --- | --- |
@@ -31,18 +46,9 @@
 
 两次运行之间还改过其他代码。为了单独看这句提示词的效果，又选了 [24 道没参与调试的新题](docs/competition/heldout-fix/20261014-deepseek/README.md)，固定检索内容，只改这一句。14 道含错误前提的题里，原来通过 9 道，改后通过 14 道。再逐句查证，其中 13 道的回答每一句都有原文支持。
 
-## 在线试用
-
-下面的示例读取已保存的结果，免登录，也不用填 API Key。
-
-- [逐句核验](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/trace)　打开「问题 01」，在「逐句判定」里看虚构企业的融资金额「5 亿元」出自哪句话。
-- [多模型对比](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/comparison)　比较 3 个模型在同一组 6 道题上的得分和耗时。
-- [门禁审计](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/audit)　查看首次评测未通过的原因，再对比换一个模型评分后哪些题的判定变了。
-- [政策稿复核](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/editorial)　对照两版《慈善法》，判断一篇回顾 2018 年的稿件和一篇 2024 年的解读稿能否都写「依法登记满二年」。复核意见和来源版本可以一起导出为 JSON。
-
 ## 测试代码
 
-后端用 Python 和 FastAPI，前端用 React 和 TypeScript。
+后端接口用 pytest 和 FastAPI TestClient 测试。前端用 React 和 TypeScript 开发，组件测试用 Vitest，浏览器测试用 Playwright。
 
 - **[接口并发与恢复](tests/test_api.py)**　用 `Event` 控制两个请求的先后顺序。第一个请求还在执行或序列化时，第二个请求应返回 `409`。分别模拟评测、序列化、响应校验失败，检查 `500` 响应是否泄露内部信息、重试能否返回 `200`。
 - **[pytest 结果统计](tests/conftest.py)**　同一条用例会分别生成准备、执行和清理报告。插件按用例计数，单独记录准备和清理阶段的错误。[统计用例](tests/test_ci_coverage_reporting.py)
@@ -108,4 +114,4 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 
 </details>
 
-[持续集成](https://github.com/wjt-dev/RAG_Evaluation_Demo/actions/workflows/ci.yml) · [架构](docs/architecture/README.md) · [文档索引](docs/README.md) · [贡献指南](CONTRIBUTING.md) · [Apache 2.0 许可](LICENSE)
+[架构](docs/architecture/README.md) · [文档索引](docs/README.md) · [贡献指南](CONTRIBUTING.md) · [Apache 2.0 许可](LICENSE)
