@@ -1,6 +1,6 @@
 # Third-party notices
 
-The 端侧引用版本核验系统 source code is offered under the repository's Apache License 2.0. Third-party code and packages keep their own licenses; the root Apache-2.0 License does not replace them.
+The RAG Answer Quality Evaluation Platform source code is offered under the repository's Apache License 2.0. Third-party code and packages keep their own licenses; the root Apache-2.0 License does not replace them.
 
 ## Adapted source included in the frontend
 

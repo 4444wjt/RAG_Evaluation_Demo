@@ -3,7 +3,7 @@ import { AutoPageOutline } from '../../components/SectionOutline';
 import { BrandMark } from '../../components/BrandMark';
 import { Icon } from '../../components/Icon';
 import { SlideArrow } from '../../components/SlideArrow';
-import { DEEPSEEK_VERSION, REPO_URL } from '../../config';
+import { DEEPSEEK_VERSION, PROJECT_NAME, REPO_URL } from '../../config';
 import { EvidenceFlow } from './EvidenceFlow';
 import { EvidenceJourney } from './EvidenceJourney';
 import { ResearchField } from './ResearchField';
@@ -41,7 +41,7 @@ export function LandingPage({ onEnter }: { onEnter: (target: LabTarget, view?: L
   };
   return <div className="landing-page" data-motion={motionEnabled ? 'on' : 'off'}>
     <a className="landing-skip" href="#landing-content">跳到主要内容</a>
-    <header className="landing-header"><a href="#/" className="landing-brand" aria-label="端侧引用版本核验系统 首页"><BrandMark size={32}/><span><strong>端侧引用版本核验系统</strong></span></a><nav aria-label="首页导航"><a className="landing-bim-link" href="#/lab/bim" onClick={enter('lab', 'bim')}><Icon name="layers" size={16}/>K1 建筑案例</a><a href={REPO_URL} target="_blank" rel="noopener noreferrer">Gitee</a><a className="btn btn-secondary" href="#/lab" onClick={enter('lab')}>进入工作台<Icon name="arrow" size={16}/></a></nav></header>
+    <header className="landing-header"><a href="#/" className="landing-brand" aria-label={`${PROJECT_NAME} 首页`}><BrandMark size={32}/><span><strong>{PROJECT_NAME}</strong></span></a><nav aria-label="首页导航"><a className="landing-bim-link" href="#/lab/bim" onClick={enter('lab', 'bim')}><Icon name="layers" size={16}/>K1 建筑案例</a><a href={REPO_URL} target="_blank" rel="noopener noreferrer">GitHub</a><a className="btn btn-secondary" href="#/lab" onClick={enter('lab')}>进入工作台<Icon name="arrow" size={16}/></a></nav></header>
     <main id="landing-content" ref={mainRef} className="landing-main" tabIndex={-1}>
       <AutoPageOutline main={mainRef}/>
       <ResearchField enabled={motionEnabled}/>
@@ -63,6 +63,6 @@ export function LandingPage({ onEnter }: { onEnter: (target: LabTarget, view?: L
       <section className="landing-capabilities" id="platform" aria-labelledby="platform-title"><div className="landing-section-heading"><h2 id="platform-title" data-outline="平台能力">从选题到出报告，就四步。</h2></div><dl>{capabilities.map((item, index) => <div key={item.title}><dt><span className="landing-capability-node" aria-hidden="true"><Icon name={item.icon} size={22}/><span>{String(index + 1).padStart(2, '0')}</span></span><span>{item.title}</span></dt><dd>{item.description}</dd></div>)}</dl></section>
       <section className="landing-closing"><div><h2 id="landing-replay-title" data-outline="体验演示">一次真实评测，原样呈现。</h2><p>不用注册，打开就能逐句核对。</p></div><a className="btn btn-primary" href="#/lab/demo" onClick={enter('demo')}>查看演示<Icon name="arrow" size={17}/></a></section>
     </main>
-    <footer className="landing-footer"><span>端侧引用版本核验系统</span><span>逐句核对 / 证据溯源 / 质量门禁</span><span className="landing-footer-links"><a href={REPO_URL} target="_blank" rel="noopener noreferrer"><Icon name="link" size={14}/>Gitee 源码</a><a href={`${REPO_URL}/blob/master/LICENSE`} target="_blank" rel="noopener noreferrer">Apache License 2.0</a><a href="#/lab/workspace" onClick={enter('workspace')}>配置评测<Icon name="arrow" size={14}/></a></span></footer>
+    <footer className="landing-footer"><span>{PROJECT_NAME}</span><span>逐句核对 / 证据溯源 / 质量门禁</span><span className="landing-footer-links"><a href={REPO_URL} target="_blank" rel="noopener noreferrer"><Icon name="link" size={14}/>GitHub 源码</a><a href={`${REPO_URL}/blob/master/LICENSE`} target="_blank" rel="noopener noreferrer">Apache License 2.0</a><a href="#/lab/workspace" onClick={enter('workspace')}>配置评测<Icon name="arrow" size={14}/></a></span></footer>
   </div>;
 }

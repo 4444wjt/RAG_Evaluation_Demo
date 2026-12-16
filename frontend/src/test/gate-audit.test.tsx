@@ -85,7 +85,7 @@ describe('Gate audit view', () => {
     expect(links.length).toBeGreaterThan(0);
     const inApp = links.filter((link) => link.getAttribute('href')?.startsWith('#'));
     expect(inApp.map((link) => link.getAttribute('href'))).toEqual(['#/lab/annotate']);
-    for (const link of links.filter((link) => !inApp.includes(link))) expect(link.getAttribute('href')).toMatch(/^https:\/\/gitee\.com\/kkbushishou\/rag-hallucination-evaluator\/blob\/master\/[\w./-]+$/);
+    for (const link of links.filter((link) => !inApp.includes(link))) expect(link.getAttribute('href')).toMatch(/^https:\/\/github\.com\/wjt-dev\/RAG_Evaluation_Demo\/blob\/master\/[\w./-]+$/);
     expect(parseLabHash('#/lab/audit')).toEqual({ target: 'lab', view: 'audit' });
     expect(parseLabHash('#/lab/demo/audit')).toEqual({ target: 'demo', view: 'audit' });
   });

@@ -20,6 +20,8 @@ describe('GitHub Pages static build', () => {
   it('never probes an API and still serves the frozen demo and the gate audit', async () => {
     render(<App/>);
     expect(screen.getByText('静态演示站 · 无后端')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'RAG 问答质量评测平台' })).toBeVisible();
+    expect(screen.getByRole('link', { name: /GitHub 源码/ })).toHaveAttribute('href', 'https://github.com/wjt-dev/RAG_Evaluation_Demo');
     expect(screen.queryByRole('button', { name: '重新检查服务连接' })).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: '加载演示' }));
     expect(screen.getByRole('region', { name: '当前模型质量门禁' })).toHaveTextContent('PASS');

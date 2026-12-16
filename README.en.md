@@ -1,8 +1,8 @@
-# On-device citation and version verification
+# RAG Answer Quality Evaluation Platform
 
 **Contents** · [Test coverage](#test-coverage) · [Regression example](#regression-example) · [Test code](#test-code) · [Quick start](#quick-start) · [简体中文](README.md)
 
-This Python and FastAPI project tests retrieval-augmented generation (RAG) systems for incorrect answers, missing citations and outdated sources. It shows the question, the answer and the retrieved passages together. After a code or prompt change, you can rerun the same questions and compare individual answers.
+This project tests a retrieval-augmented question answering service for legal texts. Each case pairs the question and answer with the retrieved passages so you can check unsupported claims, incorrect refusals and scoring differences. The API tests use Python, pytest and FastAPI TestClient. Ragas scores the answers.
 
 **[Static demo](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/trace)** · [25-question regression report](docs/competition/evidence/20261014T073859Z-full-1c6f091f/README.md) · [24 held-out questions](docs/competition/heldout-fix/20261014-deepseek/README.md) · [CI runs](https://github.com/wjt-dev/RAG_Evaluation_Demo/actions/workflows/ci.yml)
 
@@ -29,7 +29,7 @@ The retrieval log showed that the model had received Article 10 of China's depos
 
 > If the question contains a statement or premise that conflicts with the reference material, point out the discrepancy and correct it using the material instead of declining to answer.
 
-On the next run, the model identified the payer and cited Articles 3 and 10. It still declined another question that substituted “seven calendar days” for “seven working days.” Look for F03 and F04 in the [side-by-side review](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/fix).
+On the next run, the model identified the payer and cited Articles 3 and 10. It corrected three of the four false premises it had previously declined to address. It still declined F04, which substituted “seven calendar days” for “seven working days.” [Compare the answers and passages for F03 and F04](https://wjt-dev.github.io/RAG_Evaluation_Demo/#/lab/demo/fix).
 
 ### What changed on the rerun
 
@@ -42,14 +42,20 @@ Both runs used the same 25 questions and retrieved passages. The release gate re
 | Correct abstentions | 5/5 | 5/5 |
 | Release gate | Blocked | Passed |
 
-Other code changed between runs. To isolate the effect of that one instruction, we ran a [paired test on 24 unseen questions](docs/competition/heldout-fix/20261014-deepseek/README.md). Each pair used identical retrieved passages. Of the 14 questions with false premises, 9 passed before the change and 14 passed after it. A separate check found evidence for every claim in 13 of those 14 answers.
+Other code changed between runs. To isolate the effect of that one instruction, we ran a [paired test on 24 unseen questions](docs/competition/heldout-fix/20261014-deepseek/README.md). Each pair used identical retrieved passages. Of the 14 questions with false premises, 9 passed before the change and 14 passed after it. The model still abstained on all five unanswerable questions. A separate check found evidence for every claim in 13 of the 14 corrected answers.
+
+### How much does the choice of judge matter?
+
+We ran the same version twice on 25 questions. Mean faithfulness was **0.8607** when DeepSeek scored its own answers and **0.7992** when Qwen2.5-72B scored a second run. The first run cleared the 0.80 threshold and the second fell short.
+
+Seven answers changed between runs. To compare judges on identical text, we isolated the 13 answerable questions with exactly the same answers. DeepSeek gave them a mean score of **0.9377** and Qwen **0.8718**. [See the individual scores](docs/competition/evidence/20261014T125415Z-full-a5002d4f/README.md).
 
 ## Test code
 
 The backend tests use pytest and FastAPI TestClient. The React and TypeScript frontend uses Vitest for components and Playwright for browser tests.
 
-- **[Concurrency and recovery](tests/test_api.py)**. Coordinate requests with `Event`. Check that the second request returns `409` while the first is running or being serialized. Inject three kinds of failures and verify that `500` responses hide internal details and a retry returns `200`.
-- **[pytest reporting](tests/conftest.py)**. Count each case once across setup, execution and teardown. Report setup and teardown errors separately. [Plugin tests](tests/test_ci_coverage_reporting.py)
+- **[Concurrency and recovery](tests/test_api.py)**. Use a thread pool and `Event` to submit a second `/evaluate` request during execution and serialization. Assert that the second request returns `409` and the engine runs only once. Simulate failures in execution, serialization and response validation. Verify that `500` responses hide internal details and a retry returns `200` after the lock is released.
+- **[pytest reporting plugin](tests/conftest.py)**. Group setup, call and teardown reports by test ID, flag setup and teardown errors separately and write the summary to [GitHub Actions](.github/workflows/ci.yml). [Plugin tests](tests/test_ci_coverage_reporting.py)
 - **[File imports](frontend/browser-tests/workspace-inputs.spec.ts)**. Use Playwright to switch between sample and local files at two viewport sizes. Intercept uploads and compare the document and test set byte for byte.
 - **[Trace verification](backend/services/trace.py)**. Locate quotes in the retrieved passages and record the model's judgment separately. [Trace tests](tests/test_trace_service.py)
 - **[Release gate](backend/core/gate.py)**. Replay both records with the same function used in evaluation. Verify exit codes and JUnit reports. [Replay tests](tests/test_gate_replay.py)

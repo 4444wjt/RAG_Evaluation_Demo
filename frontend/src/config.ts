@@ -1,4 +1,5 @@
-export const REPO_URL = 'https://gitee.com/kkbushishou/rag-hallucination-evaluator';
+export const PROJECT_NAME = 'RAG 问答质量评测平台';
+export const REPO_URL = 'https://github.com/wjt-dev/RAG_Evaluation_Demo';
 
 /** Public demo builds set VITE_READ_ONLY=1: the workbench shows snapshots only and never starts a paid evaluation. */
 export const READ_ONLY = import.meta.env.VITE_READ_ONLY === '1';

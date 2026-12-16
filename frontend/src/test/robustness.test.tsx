@@ -64,7 +64,7 @@ describe('Robustness check-up view', () => {
 
   it('links sources to the public repository and is reachable by deep link', () => {
     render(<RobustnessView/>);
-    for (const link of screen.getAllByRole('link')) expect(link.getAttribute('href')).toMatch(/^https:\/\/gitee\.com\/kkbushishou\/rag-hallucination-evaluator\/blob\/master\/[\w./-]+$/);
+    for (const link of screen.getAllByRole('link')) expect(link.getAttribute('href')).toMatch(/^https:\/\/github\.com\/wjt-dev\/RAG_Evaluation_Demo\/blob\/master\/[\w./-]+$/);
     expect(parseLabHash('#/lab/robustness')).toEqual({ target: 'lab', view: 'robustness' });
     expect(parseLabHash('#/lab/demo/robustness')).toEqual({ target: 'demo', view: 'robustness' });
   });

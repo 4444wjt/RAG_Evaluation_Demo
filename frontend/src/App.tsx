@@ -34,7 +34,7 @@ import type { ModelEntry } from './api/models';
 import { byokEntries } from './api/byok';
 import demoData from './fixtures/demo.json';
 import sourceRegistry from './fixtures/source-registry.json';
-import { BYOK, MODEL_COLORS, MODELS, READ_ONLY, REPO_URL, REVIEWER_EVAL, STATIC_SITE } from './config';
+import { BYOK, MODEL_COLORS, MODELS, PROJECT_NAME, READ_ONLY, REPO_URL, REVIEWER_EVAL, STATIC_SITE } from './config';
 import { guideSeen, startGuide } from './features/guide';
 import { labHash, parseLabHash } from './labRoute';
 import type { LabView } from './labRoute';
@@ -387,7 +387,7 @@ export default function App({ entryRequest, onHome }: { entryRequest?: EntryRequ
   } : null;
 
   return <div className={isBuildingCase ? 'app-shell bim-shell' : 'app-shell'}>
-    <aside className={!menuOpen ? 'sidebar workspace-menu-closed' : 'sidebar'}><a className="brand" href={labHash('overview', isDemo)} onClick={(event) => { event.preventDefault(); navigate('overview'); }}><span className="brand-mark"><BrandMark size={26}/></span><span><strong style={isBuildingCase ? undefined : { fontSize: 'clamp(11.5px, .96vw, 14px)' }}>端侧引用版本核验系统</strong></span></a>
+    <aside className={!menuOpen ? 'sidebar workspace-menu-closed' : 'sidebar'}><a className="brand" href={labHash('overview', isDemo)} onClick={(event) => { event.preventDefault(); navigate('overview'); }}><span className="brand-mark"><BrandMark size={26}/></span><span><strong style={isBuildingCase ? undefined : { fontSize: 'clamp(11.5px, .96vw, 14px)' }}>{PROJECT_NAME}</strong></span></a>
       <button type="button" className="btn btn-ghost workspace-menu-toggle" aria-expanded={menuOpen} aria-controls="workspace-navigation" onClick={() => setMenuOpen(open => !open)}>
         工作台菜单<Icon name="chevron" size={15}/>
       </button>
@@ -396,9 +396,9 @@ export default function App({ entryRequest, onHome }: { entryRequest?: EntryRequ
         {group.views.map((id) => navigation.find((item) => item.id === id)!).map((item, index) => <button key={item.id} data-guide={`nav-${item.id}`} className={`nav-item ${view === item.id ? 'active' : ''}`} style={{ '--nav-order': index } as CSSProperties} title={item.description} onClick={() => navigate(item.id)} aria-current={view === item.id ? 'page' : undefined}><span className="nav-icon" aria-hidden="true"><Icon name={item.icon} size={17}/></span><span>{item.label}</span></button>)}
       </div>)}</nav>
       {!isCaseWorkbench && (run.result ? <SidebarRun result={run.result} source={isDemo ? `演示快照 ${demoVersion}` : run.source === 'history' ? '来源 · 历史评测记录' : '来源 · 本次接口返回'}/> : <p className="sidebar-run-empty">尚未载入评测结果</p>)}
-      <div className="sidebar-foot"><span className="sidebar-rule"/><a className="sidebar-repo" href={REPO_URL} target="_blank" rel="noopener noreferrer"><Icon name="link" size={14}/>Gitee 源码 · Apache-2.0</a></div>
+      <div className="sidebar-foot"><span className="sidebar-rule"/><a className="sidebar-repo" href={REPO_URL} target="_blank" rel="noopener noreferrer"><Icon name="link" size={14}/>GitHub 源码 · Apache-2.0</a></div>
     </aside>
-    <div className="main-shell"><header className="topbar"><div className="breadcrumb">{onHome ? <button className="btn btn-ghost" onClick={onHome}>返回首页</button> : <span>端侧引用版本核验系统</span>}<Icon name="chevron" size={13}/><strong>{current.label}</strong></div>
+    <div className="main-shell"><header className="topbar"><div className="breadcrumb">{onHome ? <button className="btn btn-ghost" onClick={onHome}>返回首页</button> : <span>{PROJECT_NAME}</span>}<Icon name="chevron" size={13}/><strong>{current.label}</strong></div>
         <div className="nav-tabs" data-guide="groups" role="tablist" aria-label="导航分组" data-tone={NAV_GROUPS[groupIndex].tone} style={{ '--nav-tab-index': groupIndex } as CSSProperties} onKeyDown={moveGroupFocus}>
           <span className="nav-tabs-indicator" aria-hidden="true"/>
           {NAV_GROUPS.map((group, index) => <button key={group.id} ref={(element) => { groupTabs.current[index] = element; }} type="button" role="tab" id={`${group.id}-tab`} className={`nav-tab nav-tab--${group.tone}`} aria-selected={index === groupIndex} aria-controls={`${group.id}-panel`} tabIndex={index === groupIndex ? 0 : -1} onClick={() => setNavGroup(group.id)}>{group.label}{index !== groupIndex && group.views.includes(view) && <span className="nav-tab-mark" aria-hidden="true"/>}</button>)}
@@ -434,7 +434,7 @@ export default function App({ entryRequest, onHome }: { entryRequest?: EntryRequ
         {view === 'answer-improvement' && <AnswerImprovementView result={run.result} source={run.source} initialModel={improvementModel}/>}
         {run.source === 'demo' && view !== 'workspace' && view !== 'models' && view !== 'audit' && view !== 'fix' && view !== 'robustness' && view !== 'blindspot' && view !== 'annotate' && view !== 'parent-context' && view !== 'citation-version' && view !== 'knowledge-update' && <details className="demo-provenance"><summary>查看演示数据来源</summary><p>{demo.provenance.description}</p><p>快照仅用于离线展示，加载时未执行模型评测。</p><ul>{demo.provenance.files.map((file) => <li key={file}>{file}</li>)}</ul></details>}
         </>}
-        <footer className="page-footer"><span>端侧引用版本核验系统</span><span>逐句核对 / 证据溯源 / 质量门禁</span></footer>
+        <footer className="page-footer"><span>{PROJECT_NAME}</span><span>逐句核对 / 证据溯源 / 质量门禁</span></footer>
       </main>
     </div>
   </div>;

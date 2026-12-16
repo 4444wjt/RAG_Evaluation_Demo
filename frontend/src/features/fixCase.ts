@@ -1,3 +1,4 @@
+import { PROJECT_NAME } from '../config';
 import fixData from '../fixtures/fix-verification.json';
 import caseData from '../fixtures/fix-case.json';
 
@@ -68,7 +69,7 @@ export function reviewCard(): string {
   const contrast = rowOf(CONTRAST.id);
   const rerun = fixData.judgeRerun;
   const marks = (item: CaseItem) => item.highlights.map((mark) => `${quote(mark.text)}（第 ${mark.context + 1} 段，登记依据 ${mark.referenceIds.join('、')}）`).join('；');
-  return `# VeriScope 复核卡 · ${MAIN.id}「${MAIN.title}」
+  return `# ${PROJECT_NAME} 复核卡 · ${MAIN.id}「${MAIN.title}」
 
 > **${caseData.purpose}。** 本卡只整理两次已归档运行的原始记录；本案例不发起模型评测，复核卡在浏览器本地生成；这不描述其他工作区功能的联网行为。
 
